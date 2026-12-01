@@ -9,7 +9,7 @@ medianCI(
   x,
   conf.level = 0.95,
   sides = c("two.sided", "left", "right"),
-  method = c("exact", "boot"),
+  method = c("exact", "boot", "hd"),
   na.rm = FALSE,
   ...
 )
@@ -35,7 +35,7 @@ medianCI(
 - method:
 
   defining the type of interval that should be calculated (one out of
-  `"exact"`, `"boot"`). Default is `"exact"`. See Details.
+  `"exact"`, `"boot"`, `"hd"`). Default is `"exact"`. See Details.
 
 - na.rm:
 
@@ -46,7 +46,8 @@ medianCI(
   the dots are passed on to
   [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html). In
   particular, the type of bootstrap confidence interval can be defined
-  via this. The defaults are `R=999` and `type="perc"`.
+  via this. The defaults are `R=999` and `type="bca"` for
+  `method = "boot"`, `type="perc"` for `method = "hd"`.
 
 ## Value
 
@@ -70,7 +71,9 @@ The `"exact"` method is the way SAS is said to calculate the confidence
 interval. This is also implemented in [`signTest()`](signTest.md). The
 boot confidence interval type is calculated by means of
 [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html) with
-default type `"perc"`.  
+default type `"bca"`.  
+`method = "hd"` reports the Harrell-Davis estimate of the median with a
+percentile bootstrap interval, see [`quantileCI()`](quantileCI.md).  
 Use [`sapply()`](https://rdrr.io/r/base/lapply.html),
 resp.[`apply()`](https://rdrr.io/r/base/apply.html), to get the
 confidence intervals from a data.frame or from a matrix.
@@ -140,5 +143,10 @@ medianCI(x, method="boot", type="stud")
 medianCI(x, method="boot", sides="right")
 #>      median         lci         uci 
 #> -0.01987842        -Inf  0.13130127 
+
+# Harrell-Davis median
+medianCI(x, method="hd")
+#>     median        lci        uci 
+#> -0.0360098 -0.3068852  0.1909695 
 
 ```

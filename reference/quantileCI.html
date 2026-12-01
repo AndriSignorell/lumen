@@ -19,7 +19,7 @@ one."><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,7 +61,7 @@ one.</p>
 <span>  <span class="va">x</span>,</span>
 <span>  conf.level <span class="op">=</span> <span class="fl">0.95</span>,</span>
 <span>  sides <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"two.sided"</span>, <span class="st">"left"</span>, <span class="st">"right"</span><span class="op">)</span>,</span>
-<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"boot"</span><span class="op">)</span>,</span>
+<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"boot"</span>, <span class="st">"hd"</span><span class="op">)</span>,</span>
 <span>  probs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0.25</span><span class="op">)</span>,</span>
 <span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
@@ -89,7 +89,7 @@ to a <code>"greater"</code> hypothesis in a <code>t.test</code>.</p></dd>
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>defining the type of interval that should be calculated (one
-out of <code>"exact"</code>, <code>"boot"</code>). Default is <code>"exact"</code>. See
+out of <code>"exact"</code>, <code>"boot"</code>, <code>"hd"</code>). Default is <code>"exact"</code>. See
 Details.</p></dd>
 
 
@@ -105,15 +105,16 @@ nearby endpoint.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>bootstrap arguments can be provided by the dots argument. See
-<code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code> for details.</p></dd>
+<dd><p>bootstrap arguments for the methods <code>"boot"</code> and <code>"hd"</code>:
+<code>R</code>, <code>type</code>, <code>parallel</code> and <code>ncpus</code>. See <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code> for details.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A numeric matrix with one row per element of <code>probs</code> and
 columns:</p><dl><dt><code>est</code></dt>
-<dd><p>estimated quantile.</p></dd>
+<dd><p>estimated quantile: the sample quantile (type 7 of
+<code><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile()</a></code>), with <code>method = "hd"</code> the Harrell-Davis estimate.</p></dd>
 
 <dt><code>lci</code></dt>
 <dd><p>lower confidence interval bound.</p></dd>
@@ -132,7 +133,26 @@ requested level).</p>
 quantiles for the interval whose coverage is closest to, but not below,
 <code>conf.level</code>; the achieved coverage is reported. <br> The boot confidence interval type is
 calculated by means of <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code> with default type
-<code>"basic"</code>.</p>
+<code>"bca"</code>.</p>
+<p><code>method = "hd"</code> uses the Harrell-Davis estimator (Harrell &amp; Davis 1982)
+instead of the sample quantile, both for the point estimate in <code>est</code>
+and for the interval. The estimator is a weighted average of all order
+statistics, see <code>DescToolsX::quantileX(type = "hd")</code>. The interval is
+the bootstrap distribution of the estimator, by default the percentile
+interval (Wilcox's <code>qcipb()</code>, which he recommends for all levels and
+in particular with tied values; Wilcox 2022, sec. 4.5). The weights of
+the order statistics depend only on \(n\) and <code>probs</code>, so they are
+computed once and each resample costs one sort. <code>type</code> may be <code>"perc"</code>
+(default), <code>"basic"</code>, <code>"norm"</code> or <code>"bca"</code>; <code>R</code> defaults to 999.
+At <code>probs</code> 0 and 1 the estimate is the sample extreme and no bootstrap
+interval exists; <code>lci</code> and <code>uci</code> are <code>NA</code> there.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
+    <p>Harrell, F. E. and Davis, C. E. (1982). A new distribution-free quantile
+estimator. <em>Biometrika</em>, 69(3), 635–640. <a href="https://doi.org/10.1093/biomet/69.3.635" class="external-link">doi:10.1093/biomet/69.3.635</a></p>
+<p>Wilcox, R. R. (2022) <em>Introduction to Robust Estimation and Hypothesis
+Testing</em>, 5th ed. Academic Press.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -191,6 +211,19 @@ calculated by means of <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html"
 <span class="r-out co"><span class="r-pr">#&gt;</span> 80% 80.20 72.20000 87.20</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95% 95.05 90.00000 98.05</span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Harrell-Davis estimator with percentile bootstrap interval</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">quantileCI</span><span class="op">(</span><span class="va">x</span>, method <span class="op">=</span> <span class="st">"hd"</span>, probs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          est      lci      uci</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10% 13.21366 10.87787 15.19380</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50% 19.28385 16.80127 21.33751</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 90% 29.80512 24.48154 32.68771</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># works with ties, where the exact interval is conservative</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">quantileCI</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"hd"</span>, probs <span class="op">=</span> <span class="fl">0.5</span>, R <span class="op">=</span> <span class="fl">1999</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         est      lci     uci</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50% 19.2698 16.90769 21.3325</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

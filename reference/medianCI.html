@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,7 +52,7 @@
 <span>  <span class="va">x</span>,</span>
 <span>  conf.level <span class="op">=</span> <span class="fl">0.95</span>,</span>
 <span>  sides <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"two.sided"</span>, <span class="st">"left"</span>, <span class="st">"right"</span><span class="op">)</span>,</span>
-<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"boot"</span><span class="op">)</span>,</span>
+<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"boot"</span>, <span class="st">"hd"</span><span class="op">)</span>,</span>
 <span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -79,7 +79,7 @@ be analogue to a hypothesis of <code>"greater"</code> in a <code>t.test</code>.<
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>defining the type of interval that should be calculated (one
-out of <code>"exact"</code>, <code>"boot"</code>). Default is <code>"exact"</code>. See
+out of <code>"exact"</code>, <code>"boot"</code>, <code>"hd"</code>). Default is <code>"exact"</code>. See
 Details.</p></dd>
 
 
@@ -91,7 +91,8 @@ Details.</p></dd>
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>the dots are passed on to <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code>. In particular,
 the type of bootstrap confidence interval can be defined via this. The
-defaults are <code>R=999</code> and <code>type="perc"</code>.</p></dd>
+defaults are <code>R=999</code> and <code>type="bca"</code> for <code>method = "boot"</code>, <code>type="perc"</code>
+for <code>method = "hd"</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -112,7 +113,9 @@ defaults are <code>R=999</code> and <code>type="perc"</code>.</p></dd>
     <p>The <code>"exact"</code> method is the way SAS is said to calculate the confidence
 interval. This is also implemented in <code><a href="signTest.html">signTest()</a></code>. The boot
 confidence interval type is calculated by means of <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code>
-with default type <code>"perc"</code>.<br> Use <code><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply()</a></code>,
+with default type <code>"bca"</code>.<br><code>method = "hd"</code> reports the
+Harrell-Davis estimate of the median with a percentile bootstrap
+interval, see <code><a href="quantileCI.html">quantileCI()</a></code>. <br> Use <code><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply()</a></code>,
 resp.<code><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply()</a></code>, to get the confidence intervals from a data.frame
 or from a matrix.</p>
     </div>
@@ -183,6 +186,11 @@ or from a matrix.</p>
 <span class="r-in"><span><span class="fu">medianCI</span><span class="op">(</span><span class="va">x</span>, method<span class="op">=</span><span class="st">"boot"</span>, sides<span class="op">=</span><span class="st">"right"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      median         lci         uci </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -0.01987842        -Inf  0.13130127 </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Harrell-Davis median</span></span></span>
+<span class="r-in"><span><span class="fu">medianCI</span><span class="op">(</span><span class="va">x</span>, method<span class="op">=</span><span class="st">"hd"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     median        lci        uci </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -0.0360098 -0.3068852  0.1909695 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

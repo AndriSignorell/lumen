@@ -117,13 +117,13 @@ Source:
 [`DESCRIPTION`](https://github.com/AndriSignorell/lumen/blob/main/DESCRIPTION)
 
 Signorell A (2026). *lumen: Statistical Tests, Confidence Intervals, and
-Distributions*. R package version 0.1.2,
+Distributions*. R package version 0.1.4,
 <https://andrisignorell.github.io/lumen/>.
 
     @Manual{,
       title = {lumen: Statistical Tests, Confidence Intervals, and Distributions},
       author = {Andri Signorell},
       year = {2026},
-      note = {R package version 0.1.2},
+      note = {R package version 0.1.4},
       url = {https://andrisignorell.github.io/lumen/},
     }

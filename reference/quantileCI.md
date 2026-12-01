@@ -12,7 +12,7 @@ quantileCI(
   x,
   conf.level = 0.95,
   sides = c("two.sided", "left", "right"),
-  method = c("exact", "boot"),
+  method = c("exact", "boot", "hd"),
   probs = seq(0, 1, 0.25),
   na.rm = FALSE,
   ...
@@ -39,7 +39,7 @@ quantileCI(
 - method:
 
   defining the type of interval that should be calculated (one out of
-  `"exact"`, `"boot"`). Default is `"exact"`. See Details.
+  `"exact"`, `"boot"`, `"hd"`). Default is `"exact"`. See Details.
 
 - probs:
 
@@ -53,7 +53,8 @@ quantileCI(
 
 - ...:
 
-  bootstrap arguments can be provided by the dots argument. See
+  bootstrap arguments for the methods `"boot"` and `"hd"`: `R`, `type`,
+  `parallel` and `ncpus`. See
   [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html) for
   details.
 
@@ -63,7 +64,9 @@ A numeric matrix with one row per element of `probs` and columns:
 
 - `est`:
 
-  estimated quantile.
+  estimated quantile: the sample quantile (type 7 of
+  [`quantile()`](https://rdrr.io/r/stats/quantile.html)), with
+  `method = "hd"` the Harrell-Davis estimate.
 
 - `lci`:
 
@@ -83,7 +86,29 @@ quantiles for the interval whose coverage is closest to, but not below,
 `conf.level`; the achieved coverage is reported.  
 The boot confidence interval type is calculated by means of
 [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html) with
-default type `"basic"`.
+default type `"bca"`.
+
+`method = "hd"` uses the Harrell-Davis estimator (Harrell & Davis 1982)
+instead of the sample quantile, both for the point estimate in `est` and
+for the interval. The estimator is a weighted average of all order
+statistics, see `DescToolsX::quantileX(type = "hd")`. The interval is
+the bootstrap distribution of the estimator, by default the percentile
+interval (Wilcox's `qcipb()`, which he recommends for all levels and in
+particular with tied values; Wilcox 2022, sec. 4.5). The weights of the
+order statistics depend only on \\n\\ and `probs`, so they are computed
+once and each resample costs one sort. `type` may be `"perc"` (default),
+`"basic"`, `"norm"` or `"bca"`; `R` defaults to 999. At `probs` 0 and 1
+the estimate is the sample extreme and no bootstrap interval exists;
+`lci` and `uci` are `NA` there.
+
+## References
+
+Harrell, F. E. and Davis, C. E. (1982). A new distribution-free quantile
+estimator. *Biometrika*, 69(3), 635–640.
+[doi:10.1093/biomet/69.3.635](https://doi.org/10.1093/biomet/69.3.635)
+
+Wilcox, R. R. (2022) *Introduction to Robust Estimation and Hypothesis
+Testing*, 5th ed. Academic Press.
 
 ## See also
 
@@ -140,4 +165,17 @@ quantileCI(1:100, method="boot" , probs = c(0.25, 0.75, .80, 0.95))
 #> 80% 80.20 72.20000 87.20
 #> 95% 95.05 90.00000 98.05
 
+# Harrell-Davis estimator with percentile bootstrap interval
+set.seed(1)
+quantileCI(x, method = "hd", probs = c(0.1, 0.5, 0.9))
+#>          est      lci      uci
+#> 10% 13.21366 10.87787 15.19380
+#> 50% 19.28385 16.80127 21.33751
+#> 90% 29.80512 24.48154 32.68771
+
+# works with ties, where the exact interval is conservative
+set.seed(1)
+quantileCI(round(x), method = "hd", probs = 0.5, R = 1999)
+#>         est      lci     uci
+#> 50% 19.2698 16.90769 21.3325
 ```

@@ -1,6 +1,19 @@
 # Changelog
 
-## lumen 0.1.2
+## lumen (development version)
+
+- [`quantileCI()`](../reference/quantileCI.md) and
+  [`medianCI()`](../reference/medianCI.md) gain `method = "hd"`:
+  Harrell-Davis estimate with a bootstrap interval (percentile by
+  default, as Wilcox’s `qcipb()`). The estimator lives in
+  `R/hdQuantile.R`, shared byte-for-byte with DescToolsX
+  (`quantileX(type = "hd")`).
+- Documentation: the default bootstrap type of
+  [`quantileCI()`](../reference/quantileCI.md) and
+  [`medianCI()`](../reference/medianCI.md) (`method = "boot"`) is
+  `"bca"`, not `"basic"` resp. `"perc"` as stated before.
+
+## lumen 0.1.3
 
 First release on CRAN.
 

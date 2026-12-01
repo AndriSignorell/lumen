@@ -11,7 +11,7 @@ solution. The t distribution is used.
 meanCIn(
   ci,
   sd,
-  interval = c(2, 100000),
+  interval = c(2, 1e+05),
   conf.level = 0.95,
   norm = FALSE,
   tol = .Machine$double.eps^0.5
