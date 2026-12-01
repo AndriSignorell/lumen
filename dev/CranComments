@@ -1,0 +1,17 @@
+## New submission
+
+lumen is the inferential layer of the DescToolsX package suite
+(statistical tests, confidence intervals and distributions). It depends
+on bedrock and pharos, both by the same maintainer and already on CRAN.
+
+## R CMD check results
+
+0 errors | 0 warnings | 1 note
+
+* New submission.
+
+## Test environments
+
+* local Windows 11, R 4.6.x
+* win-builder: R-devel
+* macOS builder: R-release (arm64)

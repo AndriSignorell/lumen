@@ -8,7 +8,7 @@ quantileCI(
   x,
   conf.level = 0.95,
   sides = c("two.sided", "left", "right"),
-  method = c("exact", "boot"),
+  method = c("exact", "boot", "hd"),
   probs = seq(0, 1, 0.25),
   na.rm = FALSE,
   ...
@@ -25,7 +25,7 @@ interval, must be one of \code{"two.sided"} (default), \code{"left"} or
 to a \code{"greater"} hypothesis in a \code{t.test}.}
 
 \item{method}{defining the type of interval that should be calculated (one
-out of \code{"exact"}, \code{"boot"}). Default is \code{"exact"}. See
+out of \code{"exact"}, \code{"boot"}, \code{"hd"}). Default is \code{"exact"}. See
 Details.}
 
 \item{probs}{numeric vector of probabilities with values in \emph{\verb{[0,1]}}.
@@ -35,14 +35,15 @@ nearby endpoint.}
 \item{na.rm}{logical. Should missing values be removed? Defaults to
 \code{FALSE}.}
 
-\item{\dots}{bootstrap arguments can be provided by the dots argument. See
-\code{\link[boot:boot.ci]{boot::boot.ci()}} for details.}
+\item{\dots}{bootstrap arguments for the methods \code{"boot"} and \code{"hd"}:
+\code{R}, \code{type}, \code{parallel} and \code{ncpus}. See \code{\link[boot:boot.ci]{boot::boot.ci()}} for details.}
 }
 \value{
 A numeric matrix with one row per element of \code{probs} and
 columns:
 \describe{
-\item{\code{est}}{estimated quantile.}
+\item{\code{est}}{estimated quantile: the sample quantile (type 7 of
+\code{\link[=quantile]{quantile()}}), with \code{method = "hd"} the Harrell-Davis estimate.}
 \item{\code{lci}}{lower confidence interval bound.}
 \item{\code{uci}}{upper confidence interval bound.}
 }
@@ -62,7 +63,20 @@ The \code{"exact"} method searches the order statistics near the binomial
 quantiles for the interval whose coverage is closest to, but not below,
 \code{conf.level}; the achieved coverage is reported. \cr The boot confidence interval type is
 calculated by means of \code{\link[boot:boot.ci]{boot::boot.ci()}} with default type
-\code{"basic"}.
+\code{"bca"}.
+
+\code{method = "hd"} uses the Harrell-Davis estimator (Harrell & Davis 1982)
+instead of the sample quantile, both for the point estimate in \code{est}
+and for the interval. The estimator is a weighted average of all order
+statistics, see \code{DescToolsX::quantileX(type = "hd")}. The interval is
+the bootstrap distribution of the estimator, by default the percentile
+interval (Wilcox's \code{qcipb()}, which he recommends for all levels and
+in particular with tied values; Wilcox 2022, sec. 4.5). The weights of
+the order statistics depend only on \eqn{n} and \code{probs}, so they are
+computed once and each resample costs one sort. \code{type} may be \code{"perc"}
+(default), \code{"basic"}, \code{"norm"} or \code{"bca"}; \code{R} defaults to 999.
+At \code{probs} 0 and 1 the estimate is the sample extreme and no bootstrap
+interval exists; \code{lci} and \code{uci} are \code{NA} there.
 }
 \examples{
 
@@ -76,18 +90,32 @@ quantileCI(x, conf.level=0.99, na.rm=TRUE)
 quantileCI(1:100, method="exact" , probs = c(0.25, 0.75, .80, 0.95))
 quantileCI(1:100, method="boot" , probs = c(0.25, 0.75, .80, 0.95))
 
+# Harrell-Davis estimator with percentile bootstrap interval
+set.seed(1)
+quantileCI(x, method = "hd", probs = c(0.1, 0.5, 0.9))
 
+# works with ties, where the exact interval is conservative
+set.seed(1)
+quantileCI(round(x), method = "hd", probs = 0.5, R = 1999)
+
+}
+\references{
+Harrell, F. E. and Davis, C. E. (1982). A new distribution-free quantile
+estimator. \emph{Biometrika}, 69(3), 635–640. \doi{10.1093/biomet/69.3.635}
+
+Wilcox, R. R. (2022) \emph{Introduction to Robust Estimation and Hypothesis
+Testing}, 5th ed. Academic Press.
 }
 \seealso{
 \code{DescToolsX::quantileX}, \code{\link[=quantile]{quantile()}},
 
-Other ci.location:
-\code{\link[=meanCI]{meanCI()}},
-\code{\link[=meanCIn]{meanCIn()}},
-\code{\link[=meanDiffCI]{meanDiffCI()}},
-\code{\link[=medianCI]{medianCI()}},
-\code{\link[=medianDiffCI]{medianDiffCI()}},
-\code{\link[=sumCI]{sumCI()}}
+Other ci.location: 
+\code{\link{meanCI}()},
+\code{\link{meanCIn}()},
+\code{\link{meanDiffCI}()},
+\code{\link{medianCI}()},
+\code{\link{medianDiffCI}()},
+\code{\link{sumCI}()}
 }
 \concept{ci.location}
 \concept{confidence-interval}

@@ -8,7 +8,7 @@ medianCI(
   x,
   conf.level = 0.95,
   sides = c("two.sided", "left", "right"),
-  method = c("exact", "boot"),
+  method = c("exact", "boot", "hd"),
   na.rm = FALSE,
   ...
 )
@@ -24,7 +24,7 @@ interval, must be one of \code{"two.sided"} (default), \code{"left"} or
 be analogue to a hypothesis of \code{"greater"} in a \code{t.test}.}
 
 \item{method}{defining the type of interval that should be calculated (one
-out of \code{"exact"}, \code{"boot"}). Default is \code{"exact"}. See
+out of \code{"exact"}, \code{"boot"}, \code{"hd"}). Default is \code{"exact"}. See
 Details.}
 
 \item{na.rm}{logical. Should missing values be removed? Defaults to
@@ -32,7 +32,8 @@ Details.}
 
 \item{\dots}{the dots are passed on to \code{\link[boot:boot.ci]{boot::boot.ci()}}. In particular,
 the type of bootstrap confidence interval can be defined via this. The
-defaults are \code{R=999} and \code{type="perc"}.}
+defaults are \code{R=999} and \code{type="bca"} for \code{method = "boot"}, \code{type="perc"}
+for \code{method = "hd"}.}
 }
 \value{
 A named numeric vector with elements:
@@ -49,7 +50,9 @@ Calculate the confidence interval for the median.
 The \code{"exact"} method is the way SAS is said to calculate the confidence
 interval. This is also implemented in \code{\link[=signTest]{signTest()}}. The boot
 confidence interval type is calculated by means of \code{\link[boot:boot.ci]{boot::boot.ci()}}
-with default type \code{"perc"}.\cr Use \code{\link[=sapply]{sapply()}},
+with default type \code{"bca"}.\cr \code{method = "hd"} reports the
+Harrell-Davis estimate of the median with a percentile bootstrap
+interval, see \code{\link[=quantileCI]{quantileCI()}}. \cr Use \code{\link[=sapply]{sapply()}},
 resp.\code{\link[=apply]{apply()}}, to get the confidence intervals from a data.frame
 or from a matrix.
 }
@@ -78,19 +81,22 @@ medianCI(x, method="boot", type="stud")
 
 medianCI(x, method="boot", sides="right")
 
+# Harrell-Davis median
+medianCI(x, method="hd")
+
 
 }
 \seealso{
 \code{\link[=wilcox.test]{wilcox.test()}},
 \code{\link[=median]{median()}}, \code{DescToolsX::hodgesLehmann}
 
-Other ci.location:
-\code{\link[=meanCI]{meanCI()}},
-\code{\link[=meanCIn]{meanCIn()}},
-\code{\link[=meanDiffCI]{meanDiffCI()}},
-\code{\link[=medianDiffCI]{medianDiffCI()}},
-\code{\link[=quantileCI]{quantileCI()}},
-\code{\link[=sumCI]{sumCI()}}
+Other ci.location: 
+\code{\link{meanCI}()},
+\code{\link{meanCIn}()},
+\code{\link{meanDiffCI}()},
+\code{\link{medianDiffCI}()},
+\code{\link{quantileCI}()},
+\code{\link{sumCI}()}
 }
 \concept{ci.location}
 \concept{confidence-interval}

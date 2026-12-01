@@ -6,7 +6,9 @@
 #' The `"exact"` method is the way SAS is said to calculate the confidence
 #' interval. This is also implemented in [signTest()]. The boot
 #' confidence interval type is calculated by means of [boot::boot.ci()]
-#' with default type `"perc"`.\cr Use [sapply()],
+#' with default type `"bca"`.\cr `method = "hd"` reports the
+#' Harrell-Davis estimate of the median with a percentile bootstrap
+#' interval, see [quantileCI()]. \cr Use [sapply()],
 #' resp.[apply()], to get the confidence intervals from a data.frame
 #' or from a matrix.
 #' 
@@ -23,12 +25,13 @@
 #' `FALSE`.
 #' 
 #' @param method defining the type of interval that should be calculated (one
-#' out of `"exact"`, `"boot"`). Default is `"exact"`. See
+#' out of `"exact"`, `"boot"`, `"hd"`). Default is `"exact"`. See
 #' Details.
 #' 
 #' @param \dots the dots are passed on to [boot::boot.ci()]. In particular,
 #' the type of bootstrap confidence interval can be defined via this. The
-#' defaults are `R=999` and `type="perc"`.
+#' defaults are `R=999` and `type="bca"` for `method = "boot"`, `type="perc"`
+#' for `method = "hd"`.
 #' 
 #' @return A named numeric vector with elements:
 #' \describe{
@@ -61,6 +64,9 @@
 #' medianCI(x, method="boot", type="stud")
 #' 
 #' medianCI(x, method="boot", sides="right")
+#'
+#' # Harrell-Davis median
+#' medianCI(x, method="hd")
 #' 
 #' 
 #' @seealso [wilcox.test()], 
@@ -74,7 +80,7 @@
 #' @export
 medianCI <- function(x, 
                      conf.level=0.95, sides = c("two.sided","left","right"), 
-                     method=c("exact","boot"),
+                     method=c("exact","boot","hd"),
                      na.rm=FALSE, ...) {
   
   if(na.rm) x <- na.omit(x)
@@ -88,7 +94,7 @@ medianCI <- function(x,
   # binomial CIs natively (see below), and .medianCI.boot() applies its
   # own transform internally -- applying it here too would double it.
 
-  method <- match.arg(arg=method, choices=c("exact","boot"))
+  method <- match.arg(arg=method, choices=c("exact","boot","hd"))
 
   switch( method
           , "exact" = { # this is the SAS-way to do it
@@ -97,9 +103,17 @@ medianCI <- function(x,
           }
           , "boot" = {
             r <- .medianCI.boot(x, conf.level = conf.level, sides=sides, ...)
+          }
+          , "hd" = {
+            # NA without na.rm: undefined, as for the other methods below
+            r <- if (anyNA(x)) c(NA_real_, NA_real_) else
+              .quantileCI.hd(x, probs = 0.5, conf.level = conf.level,
+                             sides = sides, ...)[1L, ]
           } )
-  
-  med <- median(x, na.rm=na.rm)
+
+  med <- if (method != "hd") median(x, na.rm=na.rm)
+         else if (anyNA(x)) NA_real_
+         else .hdQuantile(x, 0.5)
   if(is.na(med)) {   # do not report a CI if the median is not defined...
     res <- rep(NA, 3)
     names(res) <- c("median","lci","uci")

@@ -10,7 +10,20 @@
 #' quantiles for the interval whose coverage is closest to, but not below,
 #' `conf.level`; the achieved coverage is reported. \cr The boot confidence interval type is
 #' calculated by means of [boot::boot.ci()] with default type
-#' `"basic"`. 
+#' `"bca"`.
+#'
+#' `method = "hd"` uses the Harrell-Davis estimator (Harrell & Davis 1982)
+#' instead of the sample quantile, both for the point estimate in `est`
+#' and for the interval. The estimator is a weighted average of all order
+#' statistics, see `DescToolsX::quantileX(type = "hd")`. The interval is
+#' the bootstrap distribution of the estimator, by default the percentile
+#' interval (Wilcox's `qcipb()`, which he recommends for all levels and
+#' in particular with tied values; Wilcox 2022, sec. 4.5). The weights of
+#' the order statistics depend only on \eqn{n} and `probs`, so they are
+#' computed once and each resample costs one sort. `type` may be `"perc"`
+#' (default), `"basic"`, `"norm"` or `"bca"`; `R` defaults to 999.
+#' At `probs` 0 and 1 the estimate is the sample extreme and no bootstrap
+#' interval exists; `lci` and `uci` are `NA` there.
 #' 
 #' @param x a (non-empty) numeric vector of data values.
 #' @param conf.level confidence level of the interval.
@@ -19,20 +32,21 @@
 #' `"right"` (abbreviations allowed). \cr`"left"` would be analogue
 #' to a `"greater"` hypothesis in a `t.test`.
 #' @param method defining the type of interval that should be calculated (one
-#' out of `"exact"`, `"boot"`). Default is `"exact"`. See
+#' out of `"exact"`, `"boot"`, `"hd"`). Default is `"exact"`. See
 #' Details.
 #' @param probs numeric vector of probabilities with values in \emph{\verb{[0,1]}}.
 #' Values up to `2e-14` outside that range are accepted and moved to the
 #' nearby endpoint.
 #' @param na.rm logical. Should missing values be removed? Defaults to
 #' `FALSE`.
-#' @param \dots bootstrap arguments can be provided by the dots argument. See
-#' [boot::boot.ci()] for details.
+#' @param \dots bootstrap arguments for the methods `"boot"` and `"hd"`:
+#' `R`, `type`, `parallel` and `ncpus`. See [boot::boot.ci()] for details.
 #' 
 #' @return A numeric matrix with one row per element of `probs` and
 #' columns:
 #' \describe{
-#'   \item{`est`}{estimated quantile.}
+#'   \item{`est`}{estimated quantile: the sample quantile (type 7 of
+#'     [quantile()]), with `method = "hd"` the Harrell-Davis estimate.}
 #'   \item{`lci`}{lower confidence interval bound.}
 #'   \item{`uci`}{upper confidence interval bound.}
 #' }
@@ -53,6 +67,21 @@
 #' quantileCI(1:100, method="exact" , probs = c(0.25, 0.75, .80, 0.95))
 #' quantileCI(1:100, method="boot" , probs = c(0.25, 0.75, .80, 0.95))
 #'
+#' # Harrell-Davis estimator with percentile bootstrap interval
+#' set.seed(1)
+#' quantileCI(x, method = "hd", probs = c(0.1, 0.5, 0.9))
+#'
+#' # works with ties, where the exact interval is conservative
+#' set.seed(1)
+#' quantileCI(round(x), method = "hd", probs = 0.5, R = 1999)
+#'
+#' @references
+#' Harrell, F. E. and Davis, C. E. (1982). A new distribution-free quantile
+#' estimator. *Biometrika*, 69(3), 635–640. \doi{10.1093/biomet/69.3.635}
+#'
+#' Wilcox, R. R. (2022) *Introduction to Robust Estimation and Hypothesis
+#' Testing*, 5th ed. Academic Press.
+#'
 #'
 #' @seealso `DescToolsX::quantileX`, [quantile()],
 #' 
@@ -66,7 +95,7 @@
 quantileCI <- function(x,
                        conf.level = 0.95,
                        sides = c("two.sided", "left", "right"),
-                       method = c("exact", "boot"),
+                       method = c("exact", "boot", "hd"),
                        probs = seq(0, 1, .25),
                        na.rm = FALSE,
                        ...) {
@@ -99,7 +128,7 @@ quantileCI <- function(x,
   
   method <- match.arg(
     arg = method,
-    choices = c("exact", "boot")
+    choices = c("exact", "boot", "hd")
   )
   
   r <- switch(
@@ -143,14 +172,29 @@ quantileCI <- function(x,
         sides = sides,
         ...
       )
+    },
+
+    hd = {
+
+      .quantileCI.hd(
+        x,
+        probs = probs,
+        conf.level = conf.level,
+        sides = sides,
+        ...
+      )
     }
   )
-  
-  qq <- quantile(
-    x,
-    probs = probs,
-    na.rm = FALSE
-  )
+
+  qq <- if (method == "hd")
+    setNames(.hdQuantile(x, probs),
+             names(quantile(0, probs = probs, names = TRUE)))
+  else
+    quantile(
+      x,
+      probs = probs,
+      na.rm = FALSE
+    )
   
   res <- cbind(est = qq, r)
   
@@ -343,5 +387,63 @@ quantileCI <- function(x,
     res[, "lci"] <- -Inf
   }
   
+  res
+}
+
+
+
+# Percentile (or other) bootstrap interval of the Harrell-Davis estimator,
+# all probs from ONE set of resamples. The weight matrix is computed once:
+# the HD weights depend on n and p only, so a replicate costs a sort and a
+# crossprod. A statistic called with a different sample size - the
+# jackknife inside boot.ci(type = "bca") - falls back to the full
+# computation.
+.quantileCI.hd <- function(x,
+                           probs,
+                           conf.level = 0.95,
+                           sides = c("two.sided", "left", "right"),
+                           ...) {
+
+  if (sides != "two.sided")
+    conf.level <- 1 - 2 * (1 - conf.level)
+
+  args <- .extractBootArgs(list(...),
+                           types = c("norm", "basic", "perc", "bca"),
+                           default = "perc")
+
+  n <- length(x)
+  W <- vapply(probs, function(p) .hdWeights(n, p), numeric(n))
+  dim(W) <- c(n, length(probs))
+
+  stat <- function(v, i) {
+    y <- sort.int(v[i])
+    if (length(y) == n) drop(crossprod(W, y)) else .hdQuantile(y, probs)
+  }
+
+  b <- boot::boot(x, stat,
+                  R        = args$R,
+                  parallel = args$parallel,
+                  ncpus    = args$ncpus)
+
+  # At probs 0 and 1 the estimate is the sample extreme, no replicate can
+  # fall on its far side, and BCa fails ("estimated adjustment 'w' is
+  # infinite"); the other types return an interval that cannot cover the
+  # population extreme. Either way: NA. No warning - the default probs
+  # include both ends, and a warning on every default call is noise.
+  res <- t(vapply(seq_along(probs), function(j) {
+    if (probs[j] <= 0 || probs[j] >= 1)
+      return(c(NA_real_, NA_real_))
+    ci <- boot::boot.ci(b, conf = conf.level, type = args$type, index = j)
+    .bootCIBounds(ci, args$type)
+  }, numeric(2)))
+
+  colnames(res) <- c("lci", "uci")
+
+  if (sides == "left") {
+    res[, "uci"] <- Inf
+  } else if (sides == "right") {
+    res[, "lci"] <- -Inf
+  }
+
   res
 }
