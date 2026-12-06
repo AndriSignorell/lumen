@@ -143,3 +143,7 @@ test_that("rbenford invalid n throws error", {
   expect_error(rbenford(-1))
 })
 
+test_that("pbenford: NaN propagates", {
+  expect_true(is.nan(pbenford(NaN)))
+})
+

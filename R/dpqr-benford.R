@@ -92,18 +92,17 @@
 #' @export
 dbenford <- function(x, nDigits = 1, log = FALSE) {
   .assertScalar(nDigits, lower = 1, upper = 2, integerValued = TRUE)
-  lowerlimit <- ifelse(nDigits == 1, 1, 10)
-  upperlimit <- ifelse(nDigits == 1, 9, 99)
-
-  ans <- x * NA
-  indexTF <- is.finite(x) & (x >= lowerlimit)
-
-  ans[indexTF] <- log10(1 + 1/x[indexTF])
-  ans[!is.na(x) & !is.nan(x) &
-        ((x < lowerlimit) |
-           (x > upperlimit) |
-           (x != round(x)))] <- 0.0
-  # 'log' shadows the base function of the same name
+  lowerlimit <- if (nDigits == 1) 1 else 10
+  upperlimit <- if (nDigits == 1) 9 else 99
+  
+  ans <- x * NA_real_                  # keeps names/dim
+  ans[is.nan(x)] <- NaN                # NaN propagation not guaranteed by arithmetic
+  
+  ok <- !is.na(x)
+  inSupport <- ok & is.finite(x) & x >= lowerlimit & x <= upperlimit & x == round(x)
+  ans[ok] <- 0
+  ans[inSupport] <- log10(1 + 1 / x[inSupport])
+  
   if (log) base::log(ans) else ans
 }
 
@@ -112,18 +111,18 @@ dbenford <- function(x, nDigits = 1, log = FALSE) {
 #' @export
 pbenford <- function(q, nDigits = 1, lower.tail = TRUE, log.p = FALSE) {
   .assertScalar(nDigits, lower = 1, upper = 2, integerValued = TRUE)
-
-  lowerlimit <- ifelse(nDigits == 1, 1, 10)
-  upperlimit <- ifelse(nDigits == 1, 9, 99)
-
-  ans <- q * NA
-  floorq <- floor(q)
-  indexTF <- is.finite(q) & (floorq >= lowerlimit)
-  ans[indexTF] <- log10(1 + floorq[indexTF]) -
-    ifelse(nDigits == 1, 0, 1)
-  ans[!is.na(q) & !is.nan(q) & (q >= upperlimit)] <- 1
-  ans[!is.na(q) & !is.nan(q) & (q <  lowerlimit)] <- 0
-
+  lowerlimit <- if (nDigits == 1) 1 else 10
+  upperlimit <- if (nDigits == 1) 9 else 99
+  
+  ans <- q * NA_real_
+  ans[is.nan(q)] <- NaN
+  
+  ok <- !is.na(q)
+  mid <- ok & q >= lowerlimit & q < upperlimit
+  ans[mid] <- log10(1 + floor(q[mid])) - (nDigits - 1)
+  ans[ok & q >= upperlimit] <- 1
+  ans[ok & q <  lowerlimit] <- 0
+  
   if (!lower.tail) ans <- 1 - ans
   if (log.p) log(ans) else ans
 }
