@@ -31,6 +31,16 @@ signifDiff(
   ...
 )
 
+# S3 method for class 'WallerDuncanTest'
+signifDiff(
+  x,
+  direction = TRUE,
+  labels = "numbers",
+  minlength = 3L,
+  sep = ", ",
+  ...
+)
+
 # S3 method for class 'signifDiff'
 print(x, legend = TRUE, ...)
 ```
@@ -40,8 +50,9 @@ print(x, legend = TRUE, ...)
 - x:
 
   an object of class `PostHocTest` as returned by
-  [`postHocTest()`](postHoc.md), or of class `pairwise.htest` as
-  returned by
+  [`postHocTest()`](postHoc.md), of class `WallerDuncanTest` as returned
+  by [`wallerDuncanTest()`](wallerDuncanTest.md), or of class
+  `pairwise.htest` as returned by
   [`pairwise.t.test()`](https://rdrr.io/r/stats/pairwise.t.test.html)
   and friends
 
@@ -52,7 +63,8 @@ print(x, legend = TRUE, ...)
 - sig.level:
 
   the significance level; defaults to `1 - conf.level` of the object, or
-  to 0.05 where no confidence level is stored
+  to 0.05 where no confidence level is stored. Not used for
+  `WallerDuncanTest` objects, whose decisions are fixed by the k-ratio
 
 - direction:
 
@@ -103,6 +115,7 @@ significant difference.
 ## See also
 
 [`postHocTest()`](postHoc.md),
+[`wallerDuncanTest()`](wallerDuncanTest.md),
 [`pairwise.t.test()`](https://rdrr.io/r/stats/pairwise.t.test.html)
 
 Other test.posthoc: [`conoverTest()`](conoverTest.md),
@@ -111,7 +124,8 @@ Other test.posthoc: [`conoverTest()`](conoverTest.md),
 [`gamesHowellTest()`](gamesHowellTest.md),
 [`nemenyiTest()`](nemenyiTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),
-[`scheffeTest()`](scheffeTest.md), [`steelTest()`](steelTest.md)
+[`scheffeTest()`](scheffeTest.md), [`steelTest()`](steelTest.md),
+[`wallerDuncanTest()`](wallerDuncanTest.md)
 
 ## Examples
 
@@ -189,5 +203,21 @@ signifDiff(pairwise.t.test(warpbreaks$breaks, warpbreaks$tension))
 #> L 1     2, 3
 #> M 2     1   
 #> H 3     1   
+#> 
+
+# Bayesian decisions of the Waller-Duncan test
+signifDiff(wallerDuncanTest(r.aov))
+#> 
+#>   Posthoc multiple comparisons of means: Waller-Duncan k-ratio t test (k-ratio = 100)
+#>     levels a level differs from, at k-ratio = 100
+#> 
+#> $tension
+#>   label diff  
+#> L 1     2+, 3+
+#> M 2     1-    
+#> H 3     1-    
+#> 
+#> ---
+#> Sign codes:  '+' mean of the row level is higher than the listed one, '-' lower
 #> 
 ```

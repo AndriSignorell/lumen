@@ -45,4 +45,5 @@ Other test.posthoc: [`conoverTest()`](conoverTest.md),
 [`gamesHowellTest()`](gamesHowellTest.md),
 [`nemenyiTest()`](nemenyiTest.md), [`postHoc`](postHoc.md),
 [`scheffeTest()`](scheffeTest.md), [`signifDiff()`](signifDiff.md),
-[`steelTest()`](steelTest.md)
+[`steelTest()`](steelTest.md),
+[`wallerDuncanTest()`](wallerDuncanTest.md)

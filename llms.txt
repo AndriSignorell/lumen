@@ -272,6 +272,8 @@ Parametric, nonparametric, robust, multivariate, and correlation tests.
   for Comparing Stochastic Dominance Between Two Independent Samples
 - [`hotellingT2Test()`](hotellingT2Test.md) : Hotelling's T2 Test for
   Comparing Multivariate Mean Vectors
+- [`skillingsMackTest()`](skillingsMackTest.md) : Skillings-Mack Test
+  for Block Designs with Missing Values
 - [`moodMedianTest()`](moodMedianTest.md) : Mood's Median Test for
   Comparing Medians Across Independent Groups
 - [`signTest()`](signTest.md) : Sign Test for Testing a Median or Paired
@@ -415,6 +417,9 @@ helpers.
   Contrasts Following Anova
 - [`steelTest()`](steelTest.md) : Steel Test for Nonparametric
   Comparisons With a Common Control
+- [`wallerDuncanTest()`](wallerDuncanTest.md)
+  [`print(`*`<WallerDuncanTest>`*`)`](wallerDuncanTest.md) :
+  Waller-Duncan k-Ratio t Test Following Anova
 - [`plot(`*`<PostHocTest>`*`)`](plot.PostHocTest.md) : Plot Routine for
   Posthoc Tests Results
 - [`print(`*`<rankTest>`*`)`](print.rankTest.md) : Print Method for

@@ -131,7 +131,8 @@ Other test.posthoc: [`conoverTest()`](conoverTest.md),
 [`gamesHowellTest()`](gamesHowellTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),
 [`scheffeTest()`](scheffeTest.md), [`signifDiff()`](signifDiff.md),
-[`steelTest()`](steelTest.md)
+[`steelTest()`](steelTest.md),
+[`wallerDuncanTest()`](wallerDuncanTest.md)
 
 ## Examples
 

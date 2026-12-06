@@ -229,6 +229,7 @@ Data Analysis*, **51**(10), 5192-5204.
 
 Other test.location: [`hotellingT2Test()`](hotellingT2Test.md),
 [`moodMedianTest()`](moodMedianTest.md), [`signTest()`](signTest.md),
+[`skillingsMackTest()`](skillingsMackTest.md),
 [`tTestSummary()`](tTestSummary.md),
 [`vanDerWaerdenTest()`](vanDerWaerdenTest.md),
 [`yuenTTest()`](yuenTTest.md), [`zTest()`](zTest.md)

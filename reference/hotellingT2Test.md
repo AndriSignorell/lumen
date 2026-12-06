@@ -139,6 +139,7 @@ Tools for Multivariate Nonparametrics*. R package version 1.0-9.
 
 Other test.location: [`brunnerMunzelTest()`](brunnerMunzelTest.md),
 [`moodMedianTest()`](moodMedianTest.md), [`signTest()`](signTest.md),
+[`skillingsMackTest()`](skillingsMackTest.md),
 [`tTestSummary()`](tTestSummary.md),
 [`vanDerWaerdenTest()`](vanDerWaerdenTest.md),
 [`yuenTTest()`](yuenTTest.md), [`zTest()`](zTest.md)

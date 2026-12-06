@@ -127,6 +127,7 @@ context.
 Other test.location: [`brunnerMunzelTest()`](brunnerMunzelTest.md),
 [`hotellingT2Test()`](hotellingT2Test.md),
 [`moodMedianTest()`](moodMedianTest.md), [`signTest()`](signTest.md),
+[`skillingsMackTest()`](skillingsMackTest.md),
 [`tTestSummary()`](tTestSummary.md), [`yuenTTest()`](yuenTTest.md),
 [`zTest()`](zTest.md)
 

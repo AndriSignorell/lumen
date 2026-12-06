@@ -134,6 +134,7 @@ confidence intervals).
 Other test.location: [`brunnerMunzelTest()`](brunnerMunzelTest.md),
 [`hotellingT2Test()`](hotellingT2Test.md),
 [`moodMedianTest()`](moodMedianTest.md),
+[`skillingsMackTest()`](skillingsMackTest.md),
 [`tTestSummary()`](tTestSummary.md),
 [`vanDerWaerdenTest()`](vanDerWaerdenTest.md),
 [`yuenTTest()`](yuenTTest.md), [`zTest()`](zTest.md)

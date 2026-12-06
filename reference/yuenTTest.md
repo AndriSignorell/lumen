@@ -151,6 +151,7 @@ variances. *Biometrika*, 61, 165–170.
 Other test.location: [`brunnerMunzelTest()`](brunnerMunzelTest.md),
 [`hotellingT2Test()`](hotellingT2Test.md),
 [`moodMedianTest()`](moodMedianTest.md), [`signTest()`](signTest.md),
+[`skillingsMackTest()`](skillingsMackTest.md),
 [`tTestSummary()`](tTestSummary.md),
 [`vanDerWaerdenTest()`](vanDerWaerdenTest.md), [`zTest()`](zTest.md)
 

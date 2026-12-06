@@ -2,6 +2,18 @@
 
 ## lumen (development version)
 
+- New [`skillingsMackTest()`](../reference/skillingsMackTest.md):
+  Friedman-type rank test for block designs with an arbitrary pattern of
+  missing values (Skillings and Mack, 1981). Reproduces
+  [`friedman.test()`](https://rdrr.io/r/stats/friedman.test.html) on
+  complete data, including its tie correction, and Durbin’s test on
+  balanced incomplete block designs. `method = "permutation"` gives a
+  Monte Carlo p-value.
+- New [`wallerDuncanTest()`](../reference/wallerDuncanTest.md): Bayesian
+  k-ratio t test for all pairwise comparisons of main-effect means
+  (Waller and Duncan, 1969). Critical values agree with SAS
+  (`MEANS / WALLER`) and stay finite for large error degrees of freedom.
+  [`signifDiff()`](../reference/signifDiff.md) accepts its result.
 - [`quantileCI()`](../reference/quantileCI.md) and
   [`medianCI()`](../reference/medianCI.md) gain `method = "hd"`:
   Harrell-Davis estimate with a bootstrap interval (percentile by

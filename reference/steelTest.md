@@ -153,7 +153,8 @@ Other test.posthoc: [`conoverTest()`](conoverTest.md),
 [`gamesHowellTest()`](gamesHowellTest.md),
 [`nemenyiTest()`](nemenyiTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),
-[`scheffeTest()`](scheffeTest.md), [`signifDiff()`](signifDiff.md)
+[`scheffeTest()`](scheffeTest.md), [`signifDiff()`](signifDiff.md),
+[`wallerDuncanTest()`](wallerDuncanTest.md)
 
 ## Examples
 

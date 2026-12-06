@@ -15,7 +15,7 @@ significantly from, based on the pairwise comparisons of a post hoc test."><meta
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,6 +75,16 @@ significantly from, based on the pairwise comparisons of a post hoc test.</p>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># S3 method for class 'WallerDuncanTest'</span></span>
+<span><span class="fu">signifDiff</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  direction <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  labels <span class="op">=</span> <span class="st">"numbers"</span>,</span>
+<span>  minlength <span class="op">=</span> <span class="fl">3L</span>,</span>
+<span>  sep <span class="op">=</span> <span class="st">", "</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
+<span></span>
 <span><span class="co"># S3 method for class 'signifDiff'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, legend <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -85,7 +95,8 @@ significantly from, based on the pairwise comparisons of a post hoc test.</p>
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>an object of class <code>PostHocTest</code> as returned by
-<code><a href="postHoc.html">postHocTest()</a></code>, or of class <code>pairwise.htest</code> as returned
+<code><a href="postHoc.html">postHocTest()</a></code>, of class <code>WallerDuncanTest</code> as returned by
+<code><a href="wallerDuncanTest.html">wallerDuncanTest()</a></code>, or of class <code>pairwise.htest</code> as returned
 by <code><a href="https://rdrr.io/r/stats/pairwise.t.test.html" class="external-link">pairwise.t.test()</a></code> and friends</p></dd>
 
 
@@ -95,7 +106,8 @@ by <code><a href="https://rdrr.io/r/stats/pairwise.t.test.html" class="external-
 
 <dt id="arg-sig-level">sig.level<a class="anchor" aria-label="anchor" href="#arg-sig-level"></a></dt>
 <dd><p>the significance level; defaults to <code>1 - conf.level</code> of
-the object, or to 0.05 where no confidence level is stored</p></dd>
+the object, or to 0.05 where no confidence level is stored. Not used for
+<code>WallerDuncanTest</code> objects, whose decisions are fixed by the k-ratio</p></dd>
 
 
 <dt id="arg-direction">direction<a class="anchor" aria-label="anchor" href="#arg-direction"></a></dt>
@@ -147,7 +159,7 @@ significant difference.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="postHoc.html">postHocTest()</a></code>, <code><a href="https://rdrr.io/r/stats/pairwise.t.test.html" class="external-link">pairwise.t.test()</a></code></p>
+    <div class="dont-index"><p><code><a href="postHoc.html">postHocTest()</a></code>, <code><a href="wallerDuncanTest.html">wallerDuncanTest()</a></code>, <code><a href="https://rdrr.io/r/stats/pairwise.t.test.html" class="external-link">pairwise.t.test()</a></code></p>
 <p>Other test.posthoc:
 <code><a href="conoverTest.html">conoverTest()</a></code>,
 <code><a href="dscfTest.html">dscfTest()</a></code>,
@@ -158,7 +170,8 @@ significant difference.</p>
 <code><a href="plot.PostHocTest.html">plot.PostHocTest()</a></code>,
 <code><a href="postHoc.html">postHoc</a></code>,
 <code><a href="scheffeTest.html">scheffeTest()</a></code>,
-<code><a href="steelTest.html">steelTest()</a></code></p></div>
+<code><a href="steelTest.html">steelTest()</a></code>,
+<code><a href="wallerDuncanTest.html">wallerDuncanTest()</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -236,6 +249,22 @@ significant difference.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> L 1     2, 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> M 2     1   </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> H 3     1   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Bayesian decisions of the Waller-Duncan test</span></span></span>
+<span class="r-in"><span><span class="fu">signifDiff</span><span class="op">(</span><span class="fu"><a href="wallerDuncanTest.html">wallerDuncanTest</a></span><span class="op">(</span><span class="va">r.aov</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Posthoc multiple comparisons of means: Waller-Duncan k-ratio t test (k-ratio = 100)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     levels a level differs from, at k-ratio = 100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $tension</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   label diff  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> L 1     2+, 3+</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> M 2     1-    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> H 3     1-    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Sign codes:  '+' mean of the row level is higher than the listed one, '-' lower</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

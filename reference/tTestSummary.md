@@ -150,6 +150,7 @@ the two means) an error is generated.
 Other test.location: [`brunnerMunzelTest()`](brunnerMunzelTest.md),
 [`hotellingT2Test()`](hotellingT2Test.md),
 [`moodMedianTest()`](moodMedianTest.md), [`signTest()`](signTest.md),
+[`skillingsMackTest()`](skillingsMackTest.md),
 [`vanDerWaerdenTest()`](vanDerWaerdenTest.md),
 [`yuenTTest()`](yuenTTest.md), [`zTest()`](zTest.md)
 
