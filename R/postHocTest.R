@@ -98,8 +98,10 @@
 #' @concept post-hoc
 #'
 #' @export
-postHocTest <- function (x, ...)
+postHocTest <- function (x, ...) {
+  .stopIfWeighted(NULL, ...)
   UseMethod("postHocTest")
+}
 
 
 
@@ -116,9 +118,7 @@ postHocTest.aov <- function (x, which = NULL,
   .stopIfCovariates(x)
 
   # the MSE below comes from unweighted residuals
-  w <- x$weights
-  if (!is.null(w) && !isTRUE(all.equal(as.vector(w), rep(1, length(w)))))
-    stop("weighted models are not supported", call. = FALSE)
+  .stopIfWeighted(x)
   
   FUN_MAP <- list(
     bonferroni = .bonferroni,

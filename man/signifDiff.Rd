@@ -4,6 +4,7 @@
 \alias{signifDiff}
 \alias{signifDiff.PostHocTest}
 \alias{signifDiff.pairwise.htest}
+\alias{signifDiff.WallerDuncanTest}
 \alias{print.signifDiff}
 \title{Significantly Different Levels per Group}
 \usage{
@@ -29,17 +30,28 @@ signifDiff(x, ...)
   ...
 )
 
+\method{signifDiff}{WallerDuncanTest}(
+  x,
+  direction = TRUE,
+  labels = "numbers",
+  minlength = 3L,
+  sep = ", ",
+  ...
+)
+
 \method{print}{signifDiff}(x, legend = TRUE, ...)
 }
 \arguments{
 \item{x}{an object of class \code{PostHocTest} as returned by
-\code{\link[=postHocTest]{postHocTest()}}, or of class \code{pairwise.htest} as returned
+\code{\link[=postHocTest]{postHocTest()}}, of class \code{WallerDuncanTest} as returned by
+\code{\link[=wallerDuncanTest]{wallerDuncanTest()}}, or of class \code{pairwise.htest} as returned
 by \code{\link[=pairwise.t.test]{pairwise.t.test()}} and friends}
 
 \item{\dots}{further arguments, not used so far}
 
 \item{sig.level}{the significance level; defaults to \code{1 - conf.level} of
-the object, or to 0.05 where no confidence level is stored}
+the object, or to 0.05 where no confidence level is stored. Not used for
+\code{WallerDuncanTest} objects, whose decisions are fixed by the k-ratio}
 
 \item{direction}{logical; if \code{TRUE}, a sign is appended to every
 label, giving the direction of the row level's mean relative to the
@@ -98,9 +110,12 @@ signifDiff(postHocTest(r.aov, method = "hsd", conf.level = NA))
 
 signifDiff(pairwise.t.test(warpbreaks$breaks, warpbreaks$tension))
 
+# Bayesian decisions of the Waller-Duncan test
+signifDiff(wallerDuncanTest(r.aov))
+
 }
 \seealso{
-\code{\link[=postHocTest]{postHocTest()}}, \code{\link[=pairwise.t.test]{pairwise.t.test()}}
+\code{\link[=postHocTest]{postHocTest()}}, \code{\link[=wallerDuncanTest]{wallerDuncanTest()}}, \code{\link[=pairwise.t.test]{pairwise.t.test()}}
 
 Other test.posthoc:
 \code{\link[=conoverTest]{conoverTest()}},
@@ -112,7 +127,8 @@ Other test.posthoc:
 \code{\link[=plot.PostHocTest]{plot.PostHocTest()}},
 \code{\link{postHoc}},
 \code{\link[=scheffeTest]{scheffeTest()}},
-\code{\link[=steelTest]{steelTest()}}
+\code{\link[=steelTest]{steelTest()}},
+\code{\link[=wallerDuncanTest]{wallerDuncanTest()}}
 }
 \concept{multiple-comparisons}
 \concept{post-hoc}

@@ -79,6 +79,7 @@ reference:
   # test.location -- Location and stochastic-order comparisons
   - brunnerMunzelTest
   - hotellingT2Test
+  - skillingsMackTest
   - moodMedianTest
   - signTest
   - tTestSummary
@@ -166,6 +167,7 @@ reference:
   - postHoc
   - scheffeTest
   - steelTest
+  - wallerDuncanTest
   # posthoc.results -- Display and interpretation helpers
   - plot.PostHocTest
   - print.rankTest

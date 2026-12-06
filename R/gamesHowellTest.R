@@ -83,7 +83,10 @@
 #' TukeyHSD(aov(breaks ~ tension, data = warpbreaks))
 #'
 #' @export
-gamesHowellTest <- function(x, ...) UseMethod("gamesHowellTest")
+gamesHowellTest <- function(x, ...) {
+  .stopIfWeighted(NULL, ...)
+  UseMethod("gamesHowellTest")
+}
 
 
 #' @rdname gamesHowellTest
@@ -204,8 +207,7 @@ gamesHowellTest.aov <- function(x, conf.level = 0.95, ...) {
   if(length(tl) != 1L)
     stop("the Games-Howell procedure needs a one-way model, ",
          "without covariates or further terms")
-  if(!is.null(stats::weights(x)))
-    stop("weighted models are not supported")
+  .stopIfWeighted(x)
 
   frame <- stats::model.frame(x)
   # an offset need not appear among the term labels and would be dropped silently

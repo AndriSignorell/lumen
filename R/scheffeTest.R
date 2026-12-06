@@ -75,8 +75,10 @@
 #' @concept parametric
 #'
 #' @export
-scheffeTest <- function (x, ...)
+scheffeTest <- function (x, ...) {
+  .stopIfWeighted(NULL, ...)
   UseMethod("scheffeTest")
+}
 
 
 #' @rdname scheffeTest
@@ -122,9 +124,7 @@ scheffeTest.aov <- function(x, which=NULL, contrasts = NULL, conf.level=0.95, ..
   checkConfLevel(conf.level)
 
   # the MSE below comes from unweighted residuals
-  w <- x$weights
-  if (!is.null(w) && !isTRUE(all.equal(as.vector(w), rep(1, length(w)))))
-    stop("weighted models are not supported", call. = FALSE)
+  .stopIfWeighted(x)
 
   mm <- model.tables(x, "means")
   if (is.null(mm$n))

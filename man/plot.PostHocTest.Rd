@@ -40,7 +40,8 @@ Other test.posthoc:
 \code{\link{postHoc}},
 \code{\link[=scheffeTest]{scheffeTest()}},
 \code{\link[=signifDiff]{signifDiff()}},
-\code{\link[=steelTest]{steelTest()}}
+\code{\link[=steelTest]{steelTest()}},
+\code{\link[=wallerDuncanTest]{wallerDuncanTest()}}
 }
 \concept{multiple-comparisons}
 \concept{test.posthoc}

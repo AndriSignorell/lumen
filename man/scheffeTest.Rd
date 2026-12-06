@@ -124,7 +124,8 @@ Other test.posthoc:
 \code{\link[=plot.PostHocTest]{plot.PostHocTest()}},
 \code{\link{postHoc}},
 \code{\link[=signifDiff]{signifDiff()}},
-\code{\link[=steelTest]{steelTest()}}
+\code{\link[=steelTest]{steelTest()}},
+\code{\link[=wallerDuncanTest]{wallerDuncanTest()}}
 }
 \concept{parametric}
 \concept{post-hoc}

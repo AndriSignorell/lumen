@@ -109,13 +109,13 @@ Testing}, 5th ed. Academic Press.
 \seealso{
 \code{DescToolsX::quantileX}, \code{\link[=quantile]{quantile()}},
 
-Other ci.location: 
-\code{\link{meanCI}()},
-\code{\link{meanCIn}()},
-\code{\link{meanDiffCI}()},
-\code{\link{medianCI}()},
-\code{\link{medianDiffCI}()},
-\code{\link{sumCI}()}
+Other ci.location:
+\code{\link[=meanCI]{meanCI()}},
+\code{\link[=meanCIn]{meanCIn()}},
+\code{\link[=meanDiffCI]{meanDiffCI()}},
+\code{\link[=medianCI]{medianCI()}},
+\code{\link[=medianDiffCI]{medianDiffCI()}},
+\code{\link[=sumCI]{sumCI()}}
 }
 \concept{ci.location}
 \concept{confidence-interval}

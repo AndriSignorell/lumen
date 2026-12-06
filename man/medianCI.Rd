@@ -90,13 +90,13 @@ medianCI(x, method="hd")
 \code{\link[=wilcox.test]{wilcox.test()}},
 \code{\link[=median]{median()}}, \code{DescToolsX::hodgesLehmann}
 
-Other ci.location: 
-\code{\link{meanCI}()},
-\code{\link{meanCIn}()},
-\code{\link{meanDiffCI}()},
-\code{\link{medianDiffCI}()},
-\code{\link{quantileCI}()},
-\code{\link{sumCI}()}
+Other ci.location:
+\code{\link[=meanCI]{meanCI()}},
+\code{\link[=meanCIn]{meanCIn()}},
+\code{\link[=meanDiffCI]{meanDiffCI()}},
+\code{\link[=medianDiffCI]{medianDiffCI()}},
+\code{\link[=quantileCI]{quantileCI()}},
+\code{\link[=sumCI]{sumCI()}}
 }
 \concept{ci.location}
 \concept{confidence-interval}

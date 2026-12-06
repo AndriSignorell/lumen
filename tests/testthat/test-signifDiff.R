@@ -100,7 +100,7 @@ test_that("print: legend only for signed results", {
 })
 
 test_that(".pairMatrices: symmetric p, antisymmetric d", {
-  m <- lumen:::.pairMatrices(ph$tension)
+  m <- lumen:::.pairMatrices(ph$tension, shape = "interval")
   expect_equal(m$p, t(m$p))
   expect_equal(m$d, -t(m$d))
   expect_equal(m$d["M", "L"], ph$tension["M-L", "diff"])
@@ -110,10 +110,10 @@ test_that(".pairMatrices: symmetric p, antisymmetric d", {
   # levels attribute is preferred over the pair labels
   z <- ph$tension
   attr(z, "levels") <- c("L", "M", "H")
-  expect_equal(lumen:::.pairMatrices(z), m)
+  expect_equal(lumen:::.pairMatrices(z, shape = "interval"), m)
 
   attr(z, "levels") <- c("L", "M", "H", "X")
-  expect_error(lumen:::.pairMatrices(z), "does not match")
+  expect_error(lumen:::.pairMatrices(z, shape = "interval"), "does not match")
 })
 
 test_that(".deduceLevels", {
@@ -133,4 +133,23 @@ test_that(".letterSeq continues beyond the alphabet", {
   expect_identical(ls(28)[27:28], c("aa", "ab"))
   expect_identical(ls(28, LETTERS)[27:28], c("AA", "AB"))
   expect_length(unique(ls(700)), 700)
+  # after zz comes aaa, not a second aa
+  expect_identical(ls(704)[702:704], c("zz", "aaa", "aab"))
+  expect_length(unique(ls(20000)), 20000)
+})
+
+test_that("a level called 'p.value' does not change the shape", {
+  # triangle with column names L, p.value: must stay a triangle
+  set.seed(7)
+  g <- factor(rep(c("L", "p.value", "Z"), each = 10),
+              levels = c("L", "p.value", "Z"))
+  y <- rnorm(30) + 2 * as.integer(g)
+  pw <- pairwise.t.test(y, g)
+  expect_true("p.value" %in% colnames(pw$p.value))
+  s <- signifDiff(pw, labels = "names")
+  expect_identical(rownames(s[[1]]), levels(g))
+
+  ph0 <- postHocTest(aov(y ~ g), conf.level = NA)
+  s0 <- signifDiff(ph0, labels = "names")
+  expect_identical(rownames(s0$g), levels(g))
 })

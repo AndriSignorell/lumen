@@ -151,7 +151,8 @@ Other test.posthoc:
 \code{\link[=plot.PostHocTest]{plot.PostHocTest()}},
 \code{\link[=scheffeTest]{scheffeTest()}},
 \code{\link[=signifDiff]{signifDiff()}},
-\code{\link[=steelTest]{steelTest()}}
+\code{\link[=steelTest]{steelTest()}},
+\code{\link[=wallerDuncanTest]{wallerDuncanTest()}}
 }
 \concept{post-hoc}
 \concept{test.posthoc}

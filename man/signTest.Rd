@@ -120,6 +120,7 @@ Other test.location:
 \code{\link[=brunnerMunzelTest]{brunnerMunzelTest()}},
 \code{\link[=hotellingT2Test]{hotellingT2Test()}},
 \code{\link[=moodMedianTest]{moodMedianTest()}},
+\code{\link[=skillingsMackTest]{skillingsMackTest()}},
 \code{\link[=tTestSummary]{tTestSummary()}},
 \code{\link[=vanDerWaerdenTest]{vanDerWaerdenTest()}},
 \code{\link[=yuenTTest]{yuenTTest()}},
