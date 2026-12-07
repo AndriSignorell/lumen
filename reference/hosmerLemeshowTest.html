@@ -17,7 +17,7 @@ probabilities across grouped subsets of the data."><meta property="og:image" con
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,7 +63,7 @@ probabilities across grouped subsets of the data.</p>
 <span><span class="fu">hosmerLemeshowTest</span><span class="op">(</span><span class="va">x</span>, <span class="va">ref</span>, nGroups <span class="op">=</span> <span class="fl">10</span>, type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"C"</span>, <span class="st">"H"</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'HosmerLemeshowTest'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, digits <span class="op">=</span> <span class="fl">4</span>, details <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, digits <span class="op">=</span> <span class="fl">4</span>, output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"default"</span>, <span class="st">"extended"</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -102,9 +102,10 @@ same length as <code>x</code>, without missing values; unused for the
 <dd><p>number of significant digits to display.</p></dd>
 
 
-<dt id="arg-details">details<a class="anchor" aria-label="anchor" href="#arg-details"></a></dt>
-<dd><p>logical; if <code>TRUE</code>, prints observed and expected
-counts for both outcome classes by group. Default is <code>FALSE</code>.</p></dd>
+<dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
+<dd><p>character string, either <code>"default"</code> for the test result
+only, or <code>"extended"</code> to additionally print observed and expected counts
+for both outcome classes by group.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -142,9 +143,9 @@ group.</p></dd>
 <dd><p>a character string giving the names of the data.</p></dd>
 
 
-</dl><p>The <code>print</code> method accepts a <code>details</code> argument; if
-<code>TRUE</code>, observed and expected counts for both outcome classes are
-printed by group.</p>
+</dl><p>The <code>print</code> method accepts an <code>output</code> argument; with <code>"extended"</code>,
+observed and expected counts for both outcome classes are printed by
+group.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -212,7 +213,7 @@ Logistic Regression</em>, 3rd ed., New York: Wiley.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Number of groups: 10 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">res</span>, details <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">res</span>, output <span class="op">=</span> <span class="st">"extended"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Hosmer-Lemeshow C statistic </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>

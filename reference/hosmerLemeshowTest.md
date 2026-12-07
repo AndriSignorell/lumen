@@ -16,7 +16,7 @@ hosmerLemeshowTest(x, nGroups = 10, type = c("C", "H"), ...)
 hosmerLemeshowTest(x, ref, nGroups = 10, type = c("C", "H"), ...)
 
 # S3 method for class 'HosmerLemeshowTest'
-print(x, digits = 4, details = FALSE, ...)
+print(x, digits = 4, output = c("default", "extended"), ...)
 ```
 
 ## Arguments
@@ -50,10 +50,11 @@ print(x, digits = 4, details = FALSE, ...)
 
   number of significant digits to display.
 
-- details:
+- output:
 
-  logical; if `TRUE`, prints observed and expected counts for both
-  outcome classes by group. Default is `FALSE`.
+  character string, either `"default"` for the test result only, or
+  `"extended"` to additionally print observed and expected counts for
+  both outcome classes by group.
 
 ## Value
 
@@ -97,8 +98,9 @@ with components:
 
   a character string giving the names of the data.
 
-The `print` method accepts a `details` argument; if `TRUE`, observed and
-expected counts for both outcome classes are printed by group.
+The `print` method accepts an `output` argument; with `"extended"`,
+observed and expected counts for both outcome classes are printed by
+group.
 
 ## Details
 
@@ -168,7 +170,7 @@ res
 #> Number of groups: 10 
 #> 
 
-print(res, details = TRUE)
+print(res, output = "extended")
 #> 
 #>   Hosmer-Lemeshow C statistic 
 #> 
