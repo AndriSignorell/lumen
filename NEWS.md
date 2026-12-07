@@ -1,5 +1,5 @@
 
-# lumen 0.1.5
+# lumen 0.1.6
 
 First release on CRAN.
 

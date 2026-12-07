@@ -50,9 +50,9 @@
 #' group.}
 #' \item{data.name}{a character string giving the names of the data.}
 #'
-#' The `print` method accepts a `details` argument; if
-#' `TRUE`, observed and expected counts for both outcome classes are
-#' printed by group.
+#' The `print` method accepts an `output` argument; with `"extended"`,
+#' observed and expected counts for both outcome classes are printed by
+#' group.
 #'
 #' @references
 #' Lemeshow, S. and Hosmer, D. W. (1982) A review of goodness of fit
@@ -79,7 +79,7 @@
 #' res <- hosmerLemeshowTest(fitted(model), obs, type = "C")
 #' res
 #'
-#' print(res, details = TRUE)
+#' print(res, output = "extended")
 #'
 #' @family test.regression
 #' @concept regression-diagnostics
@@ -229,12 +229,16 @@ hosmerLemeshowTest.default <- function(x, ref, nGroups = 10,
 
 
 #' @param digits number of significant digits to display.
-#' @param details logical; if `TRUE`, prints observed and expected
-#' counts for both outcome classes by group. Default is `FALSE`.
+#' @param output character string, either `"default"` for the test result
+#' only, or `"extended"` to additionally print observed and expected counts
+#' for both outcome classes by group.
 #'
 #' @rdname hosmerLemeshowTest
 #' @export
-print.HosmerLemeshowTest <- function(x, digits = 4, details = FALSE, ...) {
+print.HosmerLemeshowTest <- function(x, digits = 4,
+                                     output = c("default", "extended"), ...) {
+
+  output <- match.arg(output)
 
   cat("\n ", x$method, "\n\n")
   cat("data: ", x$data.name, "\n")
@@ -243,7 +247,7 @@ print.HosmerLemeshowTest <- function(x, digits = 4, details = FALSE, ...) {
       ", p-value =", format.pval(x$p.value, digits = digits), "\n")
   cat("Number of groups:", x$nGroups, "\n")
 
-  if (isTRUE(details)) {
+  if (output == "extended") {
     tab <- cbind(
       "Obs 0s" = x$observed[, "0s"],
       "Exp 0s" = round(x$expected[, "0s"], digits),

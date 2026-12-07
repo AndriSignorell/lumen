@@ -13,7 +13,7 @@ hosmerLemeshowTest(x, ...)
 
 \method{hosmerLemeshowTest}{default}(x, ref, nGroups = 10, type = c("C", "H"), ...)
 
-\method{print}{HosmerLemeshowTest}(x, digits = 4, details = FALSE, ...)
+\method{print}{HosmerLemeshowTest}(x, digits = 4, output = c("default", "extended"), ...)
 }
 \arguments{
 \item{x}{either a numeric vector of fitted probabilities, each in
@@ -36,8 +36,9 @@ same length as \code{x}, without missing values; unused for the
 
 \item{digits}{number of significant digits to display.}
 
-\item{details}{logical; if \code{TRUE}, prints observed and expected
-counts for both outcome classes by group. Default is \code{FALSE}.}
+\item{output}{character string, either \code{"default"} for the test result
+only, or \code{"extended"} to additionally print observed and expected counts
+for both outcome classes by group.}
 }
 \value{
 An object of class \code{c("HosmerLemeshowTest", "htest")},
@@ -55,9 +56,9 @@ group.}
 group.}
 \item{data.name}{a character string giving the names of the data.}
 
-The \code{print} method accepts a \code{details} argument; if
-\code{TRUE}, observed and expected counts for both outcome classes are
-printed by group.
+The \code{print} method accepts an \code{output} argument; with \code{"extended"},
+observed and expected counts for both outcome classes are printed by
+group.
 }
 \description{
 Computes the Hosmer-Lemeshow C or H goodness-of-fit test for a logistic
@@ -95,7 +96,7 @@ hosmerLemeshowTest(model)
 res <- hosmerLemeshowTest(fitted(model), obs, type = "C")
 res
 
-print(res, details = TRUE)
+print(res, output = "extended")
 
 }
 \references{

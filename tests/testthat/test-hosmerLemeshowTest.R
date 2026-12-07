@@ -92,7 +92,7 @@ test_that("hosmerLemeshowTest: print method runs without error", {
 
 test_that("hosmerLemeshowTest: print with details runs without error", {
   res <- hosmerLemeshowTest(x = f, ref = obs)
-  expect_output(print(res, details = TRUE))
+  expect_output(print(res, output = "extended"))
 })
 
 
@@ -238,10 +238,12 @@ test_that("argument checks", {
   expect_error(hosmerLemeshowTest(as.character(p), o), "numeric")
 })
 
-test_that("print shows the group table with details = TRUE", {
+test_that("print shows the group table with output = 'extended'", {
   a <- suppressWarnings(hosmerLemeshowTest(hfit))
   expect_output(print(a), "Number of groups: 10")
-  expect_output(print(a, details = TRUE), "Observed vs Expected")
+  expect_output(print(a, output = "extended"), "Observed vs Expected")
+  expect_false(any(grepl("Observed vs Expected", capture.output(print(a)))))
+  expect_error(print(a, output = "all"), "should be one of")
   # print() would otherwise write to the console during the test run
   expect_output(expect_invisible(print(a)))
 })
