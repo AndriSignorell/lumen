@@ -113,6 +113,7 @@ Hollander, M., Wolfe, D. A. and Chicken, E. (2014).
 \code{\link[=kruskal.test]{kruskal.test()}}
 
 Other test.posthoc:
+\code{\link[=compactLetters]{compactLetters()}},
 \code{\link[=conoverTest]{conoverTest()}},
 \code{\link[=dscfTest]{dscfTest()}},
 \code{\link[=dunnTest]{dunnTest()}},

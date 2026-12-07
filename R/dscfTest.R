@@ -290,6 +290,9 @@ dscfTest.default <- function(
   attr(out, "main")      <- "Steel-Dwass-Critchlow-Fligner all-pairs test"
   attr(out, "method")    <- "Dwass-Steel-Critchlow-Fligner"
   attr(out, "output")    <- output
+  # the rankings are pair-specific, there are no common mean ranks
+  attr(out, "estimates") <- vapply(split(x, factor(g, levels = gn)), median, 0)
+  attr(out, "estimator") <- "median"
   attr(out, "data.name") <- DG$dataName
   
   out

@@ -62,7 +62,7 @@ remotes::install_github("AndriSignorell/lumen")
 
 ### 🔹 Multiple Comparisons and Post-hoc
 
--   `postHocTest()` with a `plot()` method, `signifDiff()`
+-   `postHocTest()` with a `plot()` method, `signifDiff()`, `compactLetters()`
 -   `dunnTest()`, `dunnettTest()`, `conoverTest()`, `nemenyiTest()`
 -   `gamesHowellTest()`, `scheffeTest()`, `steelTest()`, `dscfTest()`
 

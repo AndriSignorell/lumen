@@ -3,6 +3,7 @@
 \name{signifDiff}
 \alias{signifDiff}
 \alias{signifDiff.PostHocTest}
+\alias{signifDiff.rankTest}
 \alias{signifDiff.pairwise.htest}
 \alias{signifDiff.WallerDuncanTest}
 \alias{print.signifDiff}
@@ -13,6 +14,16 @@ signifDiff(x, ...)
 \method{signifDiff}{PostHocTest}(
   x,
   sig.level = NULL,
+  direction = TRUE,
+  labels = "numbers",
+  minlength = 3L,
+  sep = ", ",
+  ...
+)
+
+\method{signifDiff}{rankTest}(
+  x,
+  sig.level = 0.05,
   direction = TRUE,
   labels = "numbers",
   minlength = 3L,
@@ -44,8 +55,9 @@ signifDiff(x, ...)
 \arguments{
 \item{x}{an object of class \code{PostHocTest} as returned by
 \code{\link[=postHocTest]{postHocTest()}}, of class \code{WallerDuncanTest} as returned by
-\code{\link[=wallerDuncanTest]{wallerDuncanTest()}}, or of class \code{pairwise.htest} as returned
-by \code{\link[=pairwise.t.test]{pairwise.t.test()}} and friends}
+\code{\link[=wallerDuncanTest]{wallerDuncanTest()}}, of class \code{rankTest} as returned by \code{\link[=dunnTest]{dunnTest()}},
+\code{\link[=conoverTest]{conoverTest()}}, \code{\link[=nemenyiTest]{nemenyiTest()}} or \code{\link[=dscfTest]{dscfTest()}}, or of class
+\code{pairwise.htest} as returned by \code{\link[=pairwise.t.test]{pairwise.t.test()}} and friends}
 
 \item{\dots}{further arguments, not used so far}
 
@@ -54,10 +66,10 @@ the object, or to 0.05 where no confidence level is stored. Not used for
 \code{WallerDuncanTest} objects, whose decisions are fixed by the k-ratio}
 
 \item{direction}{logical; if \code{TRUE}, a sign is appended to every
-label, giving the direction of the row level's mean relative to the
-listed level. Requires the differences to be present in the object, which
-is not the case for the p-value branch and for \code{pairwise.htest}
-objects.}
+label, giving the direction of the row level's mean (or mean rank)
+relative to the listed level. Requires the differences to be present in the object, which
+is not the case for the p-value branch, for \code{pairwise.htest}
+objects and for \code{\link[=dscfTest]{dscfTest()}}.}
 
 \item{labels}{either a keyword defining how the levels are abbreviated, one
 of \code{"numbers"} (the default), \code{"letters"}, \code{"LETTERS"},
@@ -113,11 +125,16 @@ signifDiff(pairwise.t.test(warpbreaks$breaks, warpbreaks$tension))
 # Bayesian decisions of the Waller-Duncan test
 signifDiff(wallerDuncanTest(r.aov))
 
+# rank based procedures
+signifDiff(dunnTest(breaks ~ tension, data = warpbreaks))
+
 }
 \seealso{
+\code{\link[=compactLetters]{compactLetters()}} for the complementary display,
 \code{\link[=postHocTest]{postHocTest()}}, \code{\link[=wallerDuncanTest]{wallerDuncanTest()}}, \code{\link[=pairwise.t.test]{pairwise.t.test()}}
 
 Other test.posthoc:
+\code{\link[=compactLetters]{compactLetters()}},
 \code{\link[=conoverTest]{conoverTest()}},
 \code{\link[=dscfTest]{dscfTest()}},
 \code{\link[=dunnTest]{dunnTest()}},

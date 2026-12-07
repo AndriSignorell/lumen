@@ -274,6 +274,9 @@ conoverTest.default <- function(x,
   )
   attr(out, "method")    <- p.adjust.method
   attr(out, "output")    <- output
+  attr(out, "alternative") <- alternative
+  attr(out, "estimates") <- setNames(as.numeric(mrnk), names(mrnk))
+  attr(out, "estimator") <- "mean rank"
   attr(out, "data.name") <- dat$dataName
 
   out

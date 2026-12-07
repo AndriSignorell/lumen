@@ -137,6 +137,7 @@ Hoboken, NJ: Wiley.
 \code{\link[=kruskal.test]{kruskal.test()}}, \code{\link[=wilcox.test]{wilcox.test()}}, \code{\link[=p.adjust]{p.adjust()}}
 
 Other test.posthoc:
+\code{\link[=compactLetters]{compactLetters()}},
 \code{\link[=dscfTest]{dscfTest()}},
 \code{\link[=dunnTest]{dunnTest()}},
 \code{\link[=dunnettTest]{dunnettTest()}},

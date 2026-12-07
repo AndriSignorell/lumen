@@ -106,6 +106,7 @@ Educational Statistics}, \strong{1}(2), 113-125.
 \code{\link[=TukeyHSD]{TukeyHSD()}}, \link{yuenTTest}
 
 Other test.posthoc:
+\code{\link[=compactLetters]{compactLetters()}},
 \code{\link[=conoverTest]{conoverTest()}},
 \code{\link[=dscfTest]{dscfTest()}},
 \code{\link[=dunnTest]{dunnTest()}},

@@ -151,6 +151,7 @@ postHocTest.aov <- function (x, which = NULL,
   }
   
   out <- setNames(vector("list", length(tabs)), names(tabs))
+  estimates <- out
   MSE <- sum(x$residuals^2)/x$df.residual
   
   for (nm in names(tabs)) {
@@ -173,6 +174,8 @@ postHocTest.aov <- function (x, which = NULL,
       n <- n[ord]
       if (!is.null(nms)) nms <- nms[ord]
     }
+    
+    estimates[[nm]] <- setNames(means, nms)
     
     center_mat <- outer(means, means, "-")
     keep <- lower.tri(center_mat)
@@ -211,7 +214,7 @@ postHocTest.aov <- function (x, which = NULL,
       mat <- matrix(NA, nrow = length(means), ncol = length(means))
       mat[lower.tri(mat)] <- pvals
       dimnames(mat) <- list(nms, nms)
-      out[[nm]] <- mat[-1, -ncol(mat)]
+      out[[nm]] <- mat[-1, -ncol(mat), drop = FALSE]
     }
   }
   
@@ -219,6 +222,8 @@ postHocTest.aov <- function (x, which = NULL,
   attr(out, "orig.call") <- x$call
   attr(out, "conf.level") <- conf.level
   attr(out, "ordered") <- ordered
+  # kept on the list, not on its matrices, where they would be printed
+  attr(out, "estimates") <- estimates
   attr(out, "method") <- method.str
   attr(out, "method.str") <- gettextf(
     "\n  Posthoc multiple comparisons of means : %s \n",
@@ -259,7 +264,7 @@ postHocTest.matrix <- function(x, p.adjust.method = c("none","fdr","BH","BY","bo
     pvals[] <- p.adjust(pvals, method=p.adjust.method)
   
   #  pvals[] <- format.pval(pvals, digits = 2, na.form = "-")
-  pvals <- pvals[-1, -ncol(pvals)]
+  pvals <- pvals[-1, -ncol(pvals), drop = FALSE]
   out <- list()
   out[[deparse1(substitute(x))]] <- pvals
   
@@ -314,7 +319,8 @@ print.PostHocTest <- function(x, digits = getOption("digits", 3), ...) {
   
   xx <- unclass(x)
   
-  attributes(xx)[c("orig.call", "conf.level", "ordered", "method.str", "method")] <- NULL
+  attributes(xx)[c("orig.call", "conf.level", "ordered", "method.str", "method",
+                   "estimates")] <- NULL
   xx[["data.name"]] <- NULL
   
   if (!is.null(conf_level) && !is.na(conf_level)) {

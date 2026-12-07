@@ -172,6 +172,7 @@ reference:
   - plot.PostHocTest
   - print.rankTest
   - signifDiff
+  - compactLetters
 
 - title: Probability Distributions
   desc: >

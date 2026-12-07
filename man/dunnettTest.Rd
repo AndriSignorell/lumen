@@ -122,6 +122,7 @@ Statistical Association}, \strong{50}, 1096--1121.
 \code{\link[mvtnorm:qmvt]{mvtnorm::qmvt()}}
 
 Other test.posthoc:
+\code{\link[=compactLetters]{compactLetters()}},
 \code{\link[=conoverTest]{conoverTest()}},
 \code{\link[=dscfTest]{dscfTest()}},
 \code{\link[=dunnTest]{dunnTest()}},

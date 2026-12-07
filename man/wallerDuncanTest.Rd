@@ -150,6 +150,7 @@ and Procedures of Statistics, A Biometrical Approach}. McGraw-Hill.
 \code{\link[=postHocTest]{postHocTest()}}, \code{\link[=scheffeTest]{scheffeTest()}}, \code{\link[=signifDiff]{signifDiff()}}
 
 Other test.posthoc:
+\code{\link[=compactLetters]{compactLetters()}},
 \code{\link[=conoverTest]{conoverTest()}},
 \code{\link[=dscfTest]{dscfTest()}},
 \code{\link[=dunnTest]{dunnTest()}},

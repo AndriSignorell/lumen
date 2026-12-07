@@ -168,7 +168,10 @@ gamesHowellTest.default <- function(x, g, conf.level = 0.95, ...) {
   attr(res, "orig.call") <- sys.call()
   attr(res, "conf.level") <- conf.level
   attr(res, "ordered") <- FALSE
+  attr(res, "estimates") <- list(setNames(as.numeric(m), levels(g)))
   attr(res, "method") <- "Games-Howell"
+  attr(res, "method.str") <-
+    "\n  Posthoc multiple comparisons of means : Games-Howell \n"
   class(res) <- "PostHocTest"
   res
 }

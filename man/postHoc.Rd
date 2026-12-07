@@ -142,6 +142,7 @@ postHocTest(aov(breaks ~ tension, data = warpbreaks), method = "hsd",
 \code{\link[=pairwise.t.test]{pairwise.t.test()}}, \code{\link[=scheffeTest]{scheffeTest()}}
 
 Other test.posthoc:
+\code{\link[=compactLetters]{compactLetters()}},
 \code{\link[=conoverTest]{conoverTest()}},
 \code{\link[=dscfTest]{dscfTest()}},
 \code{\link[=dunnTest]{dunnTest()}},

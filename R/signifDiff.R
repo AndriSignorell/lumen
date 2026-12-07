@@ -15,16 +15,17 @@
 #'
 #' @param x an object of class `PostHocTest` as returned by
 #'   [postHocTest()], of class `WallerDuncanTest` as returned by
-#'   [wallerDuncanTest()], or of class `pairwise.htest` as returned
-#'   by [pairwise.t.test()] and friends
+#'   [wallerDuncanTest()], of class `rankTest` as returned by [dunnTest()],
+#'   [conoverTest()], [nemenyiTest()] or [dscfTest()], or of class
+#'   `pairwise.htest` as returned by [pairwise.t.test()] and friends
 #' @param sig.level the significance level; defaults to `1 - conf.level` of
 #'   the object, or to 0.05 where no confidence level is stored. Not used for
 #'   `WallerDuncanTest` objects, whose decisions are fixed by the k-ratio
 #' @param direction logical; if `TRUE`, a sign is appended to every
-#'   label, giving the direction of the row level's mean relative to the
-#'   listed level. Requires the differences to be present in the object, which
-#'   is not the case for the p-value branch and for `pairwise.htest`
-#'   objects.
+#'   label, giving the direction of the row level's mean (or mean rank)
+#'   relative to the listed level. Requires the differences to be present in the object, which
+#'   is not the case for the p-value branch, for `pairwise.htest`
+#'   objects and for [dscfTest()].
 #' @param labels either a keyword defining how the levels are abbreviated, one
 #'   of `"numbers"` (the default), `"letters"`, `"LETTERS"`,
 #'   `"abbreviate"` or `"names"`, or a character vector of labels
@@ -60,7 +61,11 @@
 #' # Bayesian decisions of the Waller-Duncan test
 #' signifDiff(wallerDuncanTest(r.aov))
 #'
-#' @seealso [postHocTest()], [wallerDuncanTest()], [pairwise.t.test()]
+#' # rank based procedures
+#' signifDiff(dunnTest(breaks ~ tension, data = warpbreaks))
+#'
+#' @seealso [compactLetters()] for the complementary display,
+#'   [postHocTest()], [wallerDuncanTest()], [pairwise.t.test()]
 #'
 #' @family test.posthoc
 #' @concept multiple-comparisons
@@ -84,41 +89,27 @@ signifDiff.PostHocTest <- function(x,
                                    sep = ", ",
                                    ...) {
 
-  if (is.null(sig.level)) {
-    conf.level <- attr(x, "conf.level")
+  .signifDiff(.pairsPostHoc(x, sig.level = sig.level),
+              direction = direction, asked = !missing(direction),
+              labels = labels, minlength = minlength, sep = sep)
+}
 
-    sig.level <- if (is.null(conf.level) || is.na(conf.level)) {
-      0.05
-    } else {
-      1 - conf.level
-    }
-  }
 
-  # the shape is known from the object: postHocTest() stores conf.level = NA
-  # exactly for the p-value triangle. Guessing it from the column names
-  # would mistake a triangle with a level called "p.value" for the interval
-  # branch
-  shape <- if (isTRUE(is.na(attr(x, "conf.level")))) "triangle" else "interval"
-  mats <- lapply(unclass(x), .pairMatrices, shape = shape)
 
-  # only complain where the direction was asked for explicitly, the p-value
-  # branch never holds differences
-  if (!missing(direction) && isTRUE(direction) &&
-      any(vapply(mats, function(m) is.null(m$d), NA))) {
-    warning("the object holds no differences, the direction is dropped",
-            call. = FALSE)
-  }
 
-  res <- lapply(mats, .diffTable, sig.level = sig.level, direction = direction,
-                labels = labels, minlength = minlength, sep = sep)
+#' @rdname signifDiff
+#' @export
+signifDiff.rankTest <- function(x,
+                                sig.level = 0.05,
+                                direction = TRUE,
+                                labels = "numbers",
+                                minlength = 3L,
+                                sep = ", ",
+                                ...) {
 
-  structure(
-    res,
-    sig.level = sig.level,
-    signed = isTRUE(attr(res[[1L]], "signed")),
-    method.str = attr(x, "method.str"),
-    class = "signifDiff"
-  )
+  .signifDiff(.pairsRankTest(x, sig.level = sig.level),
+              direction = direction, asked = !missing(direction),
+              labels = labels, minlength = minlength, sep = sep)
 }
 
 
@@ -134,25 +125,9 @@ signifDiff.pairwise.htest <- function(x,
                                       sep = ", ",
                                       ...) {
 
-  if (!missing(direction) && isTRUE(direction)) {
-    warning("a pairwise.htest holds no differences, the direction is dropped",
-            call. = FALSE)
-  }
-
-  res <- list(
-    .diffTable(.pairMatrices(x$p.value, shape = "triangle"), sig.level = sig.level, direction = FALSE,
-               labels = labels, minlength = minlength, sep = sep)
-  )
-
-  names(res) <- x$data.name
-
-  structure(
-    res,
-    sig.level = sig.level,
-    signed = FALSE,
-    method.str = gettextf("\n  Pairwise comparisons : %s \n", x$method),
-    class = "signifDiff"
-  )
+  .signifDiff(.pairsPairwiseHtest(x, sig.level = sig.level),
+              direction = direction, asked = !missing(direction),
+              labels = labels, minlength = minlength, sep = sep)
 }
 
 
@@ -167,38 +142,9 @@ signifDiff.WallerDuncanTest <- function(x,
                                         sep = ", ",
                                         ...) {
 
-  res <- lapply(unclass(x), function(z) {
-
-    lvls <- attr(z, "levels")
-    k <- length(lvls)
-
-    empty <- matrix(NA, nrow = k, ncol = k, dimnames = list(lvls, lvls))
-
-    # positions from the stored levels, not from the row order
-    idx <- cbind(match(z$level1, lvls), match(z$level2, lvls))
-    rev <- idx[, c(2L, 1L), drop = FALSE]
-
-    sig <- empty
-    sig[idx] <- z$signif
-    sig[rev] <- z$signif
-
-    d <- empty
-    d[idx] <- z$diff
-    d[rev] <- -z$diff
-
-    .diffTable(list(p = NULL, d = d, sig = sig), sig.level = NA,
-               direction = direction, labels = labels,
-               minlength = minlength, sep = sep)
-  })
-
-  structure(
-    res,
-    sig.level = NA_real_,
-    criterion = gettextf("k-ratio = %s", format(attr(x, "kRatio"))),
-    signed = isTRUE(attr(res[[1L]], "signed")),
-    method.str = attr(x, "method.str"),
-    class = "signifDiff"
-  )
+  .signifDiff(.pairsWallerDuncan(x),
+              direction = direction, asked = !missing(direction),
+              labels = labels, minlength = minlength, sep = sep)
 }
 
 
@@ -212,12 +158,7 @@ print.signifDiff <- function(x, legend = TRUE, ...) {
 
   cat(attr(x, "method.str"))
 
-  # a Bayesian procedure has no significance level, it names its criterion
-  crit <- attr(x, "criterion")
-  if (is.null(crit))
-    crit <- paste("sig.level =", format(attr(x, "sig.level")))
-
-  cat(gettextf("    levels a level differs from, at %s\n", crit))
+  cat(gettextf("    levels a level differs from, at %s\n", .criterion(x)))
 
   for (nm in names(x)) {
     cat("\n$", nm, "\n", sep = "")
@@ -227,7 +168,8 @@ print.signifDiff <- function(x, legend = TRUE, ...) {
   # constant over all terms, hence printed once, as the significance codes are
   if (legend && isTRUE(attr(x, "signed"))) {
     cat("\n---\n")
-    cat("Sign codes:  '+' mean of the row level is higher than the listed one, '-' lower\n")
+    cat(gettextf("Sign codes:  '+' %s of the row level is higher than the listed one, '-' lower\n",
+                 attr(x, "estimator")))
   }
 
   cat("\n")
@@ -241,96 +183,34 @@ print.signifDiff <- function(x, legend = TRUE, ...) {
 # == internal helper functions ================================================
 
 
-#' Symmetric matrices of the pairwise p-values and differences
+#' Build the signifDiff object from the output of a .pairs*() extractor
 #'
-#' Copes with the two shapes a post hoc result comes in: the four column array
-#' of the confidence interval branch, and the truncated triangular matrix of
-#' the p-value branch, which pairwise.htest objects share. The differences are
-#' available in the first case only, then `d[i, j]` is the mean of level
-#' `i` minus the mean of level `j`. The caller states the shape: inferring
-#' it from the column names fails for a level called "p.value".
+#' @param asked was `direction` given by the user? Only then is it worth a
+#'   warning that the object holds no differences.
 #'
 #' @keywords internal
 #' @noRd
-.pairMatrices <- function(z, shape = c("interval", "triangle")) {
+.signifDiff <- function(pairs, direction, asked, labels, minlength, sep) {
 
-  shape <- match.arg(shape)
-
-  if (shape == "interval") {
-
-    lvls <- attr(z, "levels")
-
-    if (is.null(lvls)) {
-      lvls <- .deduceLevels(rownames(z))
-    }
-
-    k <- length(lvls)
-
-    if (k * (k - 1) / 2 != nrow(z)) {
-      stop("the number of comparisons does not match the number of levels",
-           call. = FALSE)
-    }
-
-    empty <- matrix(NA_real_, nrow = k, ncol = k, dimnames = list(lvls, lvls))
-
-    # the pairs are stored in the column-wise order of lower.tri(), so the
-    # index pairs can be reconstructed without parsing any row name
-    idx <- which(lower.tri(empty), arr.ind = TRUE)
-    rev <- idx[, c(2L, 1L), drop = FALSE]
-
-    p <- empty
-    p[idx] <- z[, "p.value"]
-    p[rev] <- z[, "p.value"]
-
-    d <- empty
-    d[idx] <- z[, "diff"]
-    d[rev] <- -z[, "diff"]
-
-    return(list(p = p, d = d))
+  if (asked && isTRUE(direction) &&
+      any(vapply(pairs$terms, function(m) is.null(m$d), NA))) {
+    warning("the object holds no differences, the direction is dropped",
+            call. = FALSE)
   }
 
-  # truncated triangle: rows hold the levels 2..k, columns the levels 1..k-1
-  lvls <- c(colnames(z), rownames(z)[nrow(z)])
+  res <- lapply(pairs$terms, .diffTable, sig.level = pairs$sig.level,
+                direction = direction, labels = labels,
+                minlength = minlength, sep = sep)
 
-  k <- length(lvls)
-
-  p <- matrix(NA_real_, nrow = k, ncol = k, dimnames = list(lvls, lvls))
-
-  p[2L:k, 1L:(k - 1L)] <- as.matrix(z)
-
-  # the branch stores the lower triangle, mirror it
-  p[upper.tri(p)] <- t(p)[upper.tri(p)]
-
-  list(p = p, d = NULL)
-}
-
-
-
-
-#' Recover the level names from the pair labels
-#'
-#' Fallback for objects carrying no levels attribute. Exploits the order in
-#' which the pairs were built: the second parts run level 1 (k-1 times),
-#' level 2 (k-2 times) and so on, the last first part is the final level.
-#' Fails on level names containing the separator, which is exactly why
-#' postHocTest() should store the levels.
-#'
-#' @keywords internal
-#' @noRd
-.deduceLevels <- function(nms) {
-
-  parts <- strsplit(nms, "-", fixed = TRUE)
-
-  if (any(lengths(parts) != 2L)) {
-    stop("the level names cannot be recovered from the pair labels, ",
-         "recompute the test with the current version of postHocTest()",
-         call. = FALSE)
-  }
-
-  first <- vapply(parts, `[`, "", 1L)
-  second <- vapply(parts, `[`, "", 2L)
-
-  c(unique(second), first[length(first)])
+  structure(
+    res,
+    sig.level = pairs$sig.level,
+    criterion = pairs$criterion,
+    estimator = pairs$estimator,
+    signed = isTRUE(attr(res[[1L]], "signed")),
+    method.str = pairs$method.str,
+    class = "signifDiff"
+  )
 }
 
 
@@ -342,14 +222,8 @@ print.signifDiff <- function(x, legend = TRUE, ...) {
 #' @noRd
 .diffTable <- function(m, sig.level, direction, labels, minlength, sep) {
 
-  p <- m$p
-
-  # procedures without p-values hand in their decisions as 'sig'
-  isSignif <- if (is.null(m$sig)) {
-    !is.na(p) & p < sig.level
-  } else {
-    !is.na(m$sig) & m$sig
-  }
+  isSignif <- .isSignif(m, sig.level)
+  isSignif[is.na(isSignif)] <- FALSE
 
   lvls <- rownames(isSignif)
 

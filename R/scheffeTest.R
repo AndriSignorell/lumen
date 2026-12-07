@@ -144,6 +144,7 @@ scheffeTest.aov <- function(x, which=NULL, contrasts = NULL, conf.level=0.95, ..
     nn <- nn[!nn_na]
   }
   out <- setNamesX(vector("list", length(tabs)), names(tabs))
+  estimates <- out
   MSE <- sum(x$residuals^2)/x$df.residual
   
   autoContr <- is.null(contrasts)
@@ -176,6 +177,8 @@ scheffeTest.aov <- function(x, which=NULL, contrasts = NULL, conf.level=0.95, ..
         "'contrasts' has %d rows, but term '%s' has %d levels; select the term with 'which'",
         nrow(contrasts), nm, length(means)), domain = NA)
     }
+    
+    estimates[[nm]] <- setNames(means, nms)
     
     psi <- apply(contrasts * means, 2, sum)
     sscoeff <- apply(contrasts * contrasts / n, 2, sum)
@@ -213,14 +216,14 @@ scheffeTest.aov <- function(x, which=NULL, contrasts = NULL, conf.level=0.95, ..
       rownames(out[[nm]]) <- unname(apply(contrasts, 2, function(x)
         gettextf("%s-%s", paste(nms[x>0], collapse=","),
                  paste(nms[x<0], collapse=","))))
-      if(is.na(conf.level)) out[[nm]] <- out[[nm]][,-c(2:3)]
+      if(is.na(conf.level)) out[[nm]] <- out[[nm]][, -c(2:3), drop = FALSE]
     }
     
     if(autoContr & is.na(conf.level)) {
       out[[nm]] <- matrix(NA, nrow=length(means), ncol=length(means))
       out[[nm]][lower.tri(out[[nm]], diag = FALSE)] <- pval
       dimnames(out[[nm]]) <- list(nms, nms)
-      out[[nm]] <- out[[nm]][-1, -ncol(out[[nm]])]
+      out[[nm]] <- out[[nm]][-1, -ncol(out[[nm]]), drop = FALSE]
     }
     
   }
@@ -229,6 +232,8 @@ scheffeTest.aov <- function(x, which=NULL, contrasts = NULL, conf.level=0.95, ..
   attr(out, "orig.call") <- x$call
   attr(out, "conf.level") <- conf.level
   attr(out, "ordered") <- FALSE
+  # marks a complete set of pairwise comparisons, hence not for user contrasts
+  if (autoContr) attr(out, "estimates") <- estimates
   attr(out, "method") <- "Scheff\u00e9 Test"
   attr(out, "method.str") <- gettextf("\n  Posthoc multiple comparisons of means: %s \n", attr(out, "method"))
   

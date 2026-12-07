@@ -135,6 +135,7 @@ Dunn, O. J. (1964) Multiple comparisons using rank sums.
 \code{\link[=p.adjust]{p.adjust()}}
 
 Other test.posthoc:
+\code{\link[=compactLetters]{compactLetters()}},
 \code{\link[=conoverTest]{conoverTest()}},
 \code{\link[=dscfTest]{dscfTest()}},
 \code{\link[=dunnettTest]{dunnettTest()}},

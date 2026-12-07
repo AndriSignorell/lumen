@@ -134,6 +134,7 @@ variance.
 \code{\link[=kruskal.test]{kruskal.test()}}
 
 Other test.posthoc:
+\code{\link[=compactLetters]{compactLetters()}},
 \code{\link[=conoverTest]{conoverTest()}},
 \code{\link[=dunnTest]{dunnTest()}},
 \code{\link[=dunnettTest]{dunnettTest()}},

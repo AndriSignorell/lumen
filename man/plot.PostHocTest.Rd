@@ -31,6 +31,7 @@ is taken from the \code{"conf.level"} attribute of \code{x}.
 \code{\link[pharos:plotDot]{pharos::plotDot()}}
 
 Other test.posthoc:
+\code{\link[=compactLetters]{compactLetters()}},
 \code{\link[=conoverTest]{conoverTest()}},
 \code{\link[=dscfTest]{dscfTest()}},
 \code{\link[=dunnTest]{dunnTest()}},

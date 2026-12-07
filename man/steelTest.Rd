@@ -147,6 +147,7 @@ Improved tie correction methods for Steel-type rank tests.
 \code{\link[=wilcox.test]{wilcox.test()}}
 
 Other test.posthoc:
+\code{\link[=compactLetters]{compactLetters()}},
 \code{\link[=conoverTest]{conoverTest()}},
 \code{\link[=dscfTest]{dscfTest()}},
 \code{\link[=dunnTest]{dunnTest()}},

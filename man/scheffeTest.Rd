@@ -115,6 +115,7 @@ Procedures of Statistics, A Biometrical Approach}. McGraw-Hill
 \code{\link[=pairwise.t.test]{pairwise.t.test()}}, \code{\link[=TukeyHSD]{TukeyHSD()}}
 
 Other test.posthoc:
+\code{\link[=compactLetters]{compactLetters()}},
 \code{\link[=conoverTest]{conoverTest()}},
 \code{\link[=dscfTest]{dscfTest()}},
 \code{\link[=dunnTest]{dunnTest()}},

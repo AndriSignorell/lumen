@@ -1,5 +1,21 @@
+# lumen 0.1.8
 
-# lumen 0.1.6
+## New features
+
+- `compactLetters()` gives the compact letter display of pairwise
+  comparisons: levels sharing a letter are not significantly different.
+- `signifDiff()` supports the rank based tests `dunnTest()`,
+  `conoverTest()`, `nemenyiTest()` and `dscfTest()`.
+
+## Bug fixes
+
+- `signifDiff()` could return a wrong table for user-defined contrasts in
+  `scheffeTest()`; it now stops, as these are no complete pairwise
+  comparisons.
+- `signifDiff()` failed for `postHocTest()` and `scheffeTest()` with two
+  levels and `conf.level = NA`.
+
+# lumen 0.1.7
 
 First release on CRAN.
 

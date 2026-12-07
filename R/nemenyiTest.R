@@ -233,6 +233,8 @@ nemenyiTest.default <- function(
   )
   attr(out, "method")    <- "none"
   attr(out, "output")    <- output
+  attr(out, "estimates") <- setNames(as.numeric(mrnk), names(mrnk))
+  attr(out, "estimator") <- "mean rank"
   attr(out, "data.name") <- gd$dataName
   
   out
