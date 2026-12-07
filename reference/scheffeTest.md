@@ -115,9 +115,9 @@ Procedures of Statistics, A Biometrical Approach*. McGraw-Hill
 [`pairwise.t.test()`](https://rdrr.io/r/stats/pairwise.t.test.html),
 [`TukeyHSD()`](https://rdrr.io/r/stats/TukeyHSD.html)
 
-Other test.posthoc: [`conoverTest()`](conoverTest.md),
-[`dscfTest()`](dscfTest.md), [`dunnTest()`](dunnTest.md),
-[`dunnettTest()`](dunnettTest.md),
+Other test.posthoc: [`compactLetters()`](compactLetters.md),
+[`conoverTest()`](conoverTest.md), [`dscfTest()`](dscfTest.md),
+[`dunnTest()`](dunnTest.md), [`dunnettTest()`](dunnettTest.md),
 [`gamesHowellTest()`](gamesHowellTest.md),
 [`nemenyiTest()`](nemenyiTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),

@@ -147,9 +147,9 @@ rank tests. *Journal of Nonparametric Statistics*, **35**, 541–563.
 
 [`wilcox.test()`](https://rdrr.io/r/stats/wilcox.test.html)
 
-Other test.posthoc: [`conoverTest()`](conoverTest.md),
-[`dscfTest()`](dscfTest.md), [`dunnTest()`](dunnTest.md),
-[`dunnettTest()`](dunnettTest.md),
+Other test.posthoc: [`compactLetters()`](compactLetters.md),
+[`conoverTest()`](conoverTest.md), [`dscfTest()`](dscfTest.md),
+[`dunnTest()`](dunnTest.md), [`dunnettTest()`](dunnettTest.md),
 [`gamesHowellTest()`](gamesHowellTest.md),
 [`nemenyiTest()`](nemenyiTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),

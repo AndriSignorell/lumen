@@ -113,9 +113,9 @@ Association*, **50**, 1096–1121.
 [`mvtnorm::pmvt()`](https://rdrr.io/pkg/mvtnorm/man/pmvt.html),
 [`mvtnorm::qmvt()`](https://rdrr.io/pkg/mvtnorm/man/qmvt.html)
 
-Other test.posthoc: [`conoverTest()`](conoverTest.md),
-[`dscfTest()`](dscfTest.md), [`dunnTest()`](dunnTest.md),
-[`gamesHowellTest()`](gamesHowellTest.md),
+Other test.posthoc: [`compactLetters()`](compactLetters.md),
+[`conoverTest()`](conoverTest.md), [`dscfTest()`](dscfTest.md),
+[`dunnTest()`](dunnTest.md), [`gamesHowellTest()`](gamesHowellTest.md),
 [`nemenyiTest()`](nemenyiTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),
 [`scheffeTest()`](scheffeTest.md), [`signifDiff()`](signifDiff.md),

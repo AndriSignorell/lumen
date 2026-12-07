@@ -165,9 +165,9 @@ Procedures of Statistics, A Biometrical Approach*. McGraw-Hill.
 [`postHocTest()`](postHoc.md), [`scheffeTest()`](scheffeTest.md),
 [`signifDiff()`](signifDiff.md)
 
-Other test.posthoc: [`conoverTest()`](conoverTest.md),
-[`dscfTest()`](dscfTest.md), [`dunnTest()`](dunnTest.md),
-[`dunnettTest()`](dunnettTest.md),
+Other test.posthoc: [`compactLetters()`](compactLetters.md),
+[`conoverTest()`](conoverTest.md), [`dscfTest()`](dscfTest.md),
+[`dunnTest()`](dunnTest.md), [`dunnettTest()`](dunnettTest.md),
 [`gamesHowellTest()`](gamesHowellTest.md),
 [`nemenyiTest()`](nemenyiTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),

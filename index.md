@@ -81,7 +81,8 @@ remotes::install_github("AndriSignorell/lumen")
 
 - [`postHocTest()`](reference/postHoc.md) with a
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method,
-  [`signifDiff()`](reference/signifDiff.md)
+  [`signifDiff()`](reference/signifDiff.md),
+  [`compactLetters()`](reference/compactLetters.md)
 - [`dunnTest()`](reference/dunnTest.md),
   [`dunnettTest()`](reference/dunnettTest.md),
   [`conoverTest()`](reference/conoverTest.md),

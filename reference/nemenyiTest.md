@@ -125,9 +125,9 @@ Statistical Methods*. 3rd ed. Wiley.
 
 [`kruskal.test()`](https://rdrr.io/r/stats/kruskal.test.html)
 
-Other test.posthoc: [`conoverTest()`](conoverTest.md),
-[`dscfTest()`](dscfTest.md), [`dunnTest()`](dunnTest.md),
-[`dunnettTest()`](dunnettTest.md),
+Other test.posthoc: [`compactLetters()`](compactLetters.md),
+[`conoverTest()`](conoverTest.md), [`dscfTest()`](dscfTest.md),
+[`dunnTest()`](dunnTest.md), [`dunnettTest()`](dunnettTest.md),
 [`gamesHowellTest()`](gamesHowellTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),
 [`scheffeTest()`](scheffeTest.md), [`signifDiff()`](signifDiff.md),

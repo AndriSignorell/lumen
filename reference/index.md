@@ -218,6 +218,9 @@ helpers.
 - [`signifDiff()`](signifDiff.md)
   [`print(`*`<signifDiff>`*`)`](signifDiff.md) : Significantly Different
   Levels per Group
+- [`compactLetters()`](compactLetters.md)
+  [`print(`*`<compactLetters>`*`)`](compactLetters.md) : Compact Letter
+  Display of Pairwise Comparisons
 
 ## Probability Distributions
 

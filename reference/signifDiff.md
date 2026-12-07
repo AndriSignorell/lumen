@@ -20,6 +20,17 @@ signifDiff(
   ...
 )
 
+# S3 method for class 'rankTest'
+signifDiff(
+  x,
+  sig.level = 0.05,
+  direction = TRUE,
+  labels = "numbers",
+  minlength = 3L,
+  sep = ", ",
+  ...
+)
+
 # S3 method for class 'pairwise.htest'
 signifDiff(
   x,
@@ -51,8 +62,11 @@ print(x, legend = TRUE, ...)
 
   an object of class `PostHocTest` as returned by
   [`postHocTest()`](postHoc.md), of class `WallerDuncanTest` as returned
-  by [`wallerDuncanTest()`](wallerDuncanTest.md), or of class
-  `pairwise.htest` as returned by
+  by [`wallerDuncanTest()`](wallerDuncanTest.md), of class `rankTest` as
+  returned by [`dunnTest()`](dunnTest.md),
+  [`conoverTest()`](conoverTest.md), [`nemenyiTest()`](nemenyiTest.md)
+  or [`dscfTest()`](dscfTest.md), or of class `pairwise.htest` as
+  returned by
   [`pairwise.t.test()`](https://rdrr.io/r/stats/pairwise.t.test.html)
   and friends
 
@@ -69,9 +83,10 @@ print(x, legend = TRUE, ...)
 - direction:
 
   logical; if `TRUE`, a sign is appended to every label, giving the
-  direction of the row level's mean relative to the listed level.
-  Requires the differences to be present in the object, which is not the
-  case for the p-value branch and for `pairwise.htest` objects.
+  direction of the row level's mean (or mean rank) relative to the
+  listed level. Requires the differences to be present in the object,
+  which is not the case for the p-value branch, for `pairwise.htest`
+  objects and for [`dscfTest()`](dscfTest.md).
 
 - labels:
 
@@ -114,13 +129,14 @@ significant difference.
 
 ## See also
 
+[`compactLetters()`](compactLetters.md) for the complementary display,
 [`postHocTest()`](postHoc.md),
 [`wallerDuncanTest()`](wallerDuncanTest.md),
 [`pairwise.t.test()`](https://rdrr.io/r/stats/pairwise.t.test.html)
 
-Other test.posthoc: [`conoverTest()`](conoverTest.md),
-[`dscfTest()`](dscfTest.md), [`dunnTest()`](dunnTest.md),
-[`dunnettTest()`](dunnettTest.md),
+Other test.posthoc: [`compactLetters()`](compactLetters.md),
+[`conoverTest()`](conoverTest.md), [`dscfTest()`](dscfTest.md),
+[`dunnTest()`](dunnTest.md), [`dunnettTest()`](dunnettTest.md),
 [`gamesHowellTest()`](gamesHowellTest.md),
 [`nemenyiTest()`](nemenyiTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),
@@ -219,5 +235,21 @@ signifDiff(wallerDuncanTest(r.aov))
 #> 
 #> ---
 #> Sign codes:  '+' mean of the row level is higher than the listed one, '-' lower
+#> 
+
+# rank based procedures
+signifDiff(dunnTest(breaks ~ tension, data = warpbreaks))
+#> 
+#>   Dunn's test of multiple comparisons using rank sums : holm 
+#>     levels a level differs from, at sig.level = 0.05
+#> 
+#> $breaks ~ tension
+#>   label diff
+#> L 1     3+  
+#> M 2         
+#> H 3     1-  
+#> 
+#> ---
+#> Sign codes:  '+' mean rank of the row level is higher than the listed one, '-' lower
 #> 
 ```

@@ -134,8 +134,9 @@ Dunn, O. J. (1964) Multiple comparisons using rank sums.
 [`wilcox.test()`](https://rdrr.io/r/stats/wilcox.test.html),
 [`p.adjust()`](https://rdrr.io/r/stats/p.adjust.html)
 
-Other test.posthoc: [`conoverTest()`](conoverTest.md),
-[`dscfTest()`](dscfTest.md), [`dunnettTest()`](dunnettTest.md),
+Other test.posthoc: [`compactLetters()`](compactLetters.md),
+[`conoverTest()`](conoverTest.md), [`dscfTest()`](dscfTest.md),
+[`dunnettTest()`](dunnettTest.md),
 [`gamesHowellTest()`](gamesHowellTest.md),
 [`nemenyiTest()`](nemenyiTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),

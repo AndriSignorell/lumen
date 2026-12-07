@@ -137,8 +137,9 @@ Hoboken, NJ: Wiley.
 [`wilcox.test()`](https://rdrr.io/r/stats/wilcox.test.html),
 [`p.adjust()`](https://rdrr.io/r/stats/p.adjust.html)
 
-Other test.posthoc: [`dscfTest()`](dscfTest.md),
-[`dunnTest()`](dunnTest.md), [`dunnettTest()`](dunnettTest.md),
+Other test.posthoc: [`compactLetters()`](compactLetters.md),
+[`dscfTest()`](dscfTest.md), [`dunnTest()`](dunnTest.md),
+[`dunnettTest()`](dunnettTest.md),
 [`gamesHowellTest()`](gamesHowellTest.md),
 [`nemenyiTest()`](nemenyiTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),

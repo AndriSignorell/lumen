@@ -81,7 +81,8 @@ remotes::install_github("AndriSignorell/lumen")
 
 - [`postHocTest()`](reference/postHoc.md) with a
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method,
-  [`signifDiff()`](reference/signifDiff.md)
+  [`signifDiff()`](reference/signifDiff.md),
+  [`compactLetters()`](reference/compactLetters.md)
 - [`dunnTest()`](reference/dunnTest.md),
   [`dunnettTest()`](reference/dunnettTest.md),
   [`conoverTest()`](reference/conoverTest.md),
@@ -427,6 +428,9 @@ helpers.
 - [`signifDiff()`](signifDiff.md)
   [`print(`*`<signifDiff>`*`)`](signifDiff.md) : Significantly Different
   Levels per Group
+- [`compactLetters()`](compactLetters.md)
+  [`print(`*`<compactLetters>`*`)`](compactLetters.md) : Compact Letter
+  Display of Pairwise Comparisons
 
 ## Probability Distributions
 

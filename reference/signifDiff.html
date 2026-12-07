@@ -15,7 +15,7 @@ significantly from, based on the pairwise comparisons of a post hoc test."><meta
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,6 +64,17 @@ significantly from, based on the pairwise comparisons of a post hoc test.</p>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># S3 method for class 'rankTest'</span></span>
+<span><span class="fu">signifDiff</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  sig.level <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  direction <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  labels <span class="op">=</span> <span class="st">"numbers"</span>,</span>
+<span>  minlength <span class="op">=</span> <span class="fl">3L</span>,</span>
+<span>  sep <span class="op">=</span> <span class="st">", "</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
+<span></span>
 <span><span class="co"># S3 method for class 'pairwise.htest'</span></span>
 <span><span class="fu">signifDiff</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
@@ -96,8 +107,9 @@ significantly from, based on the pairwise comparisons of a post hoc test.</p>
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>an object of class <code>PostHocTest</code> as returned by
 <code><a href="postHoc.html">postHocTest()</a></code>, of class <code>WallerDuncanTest</code> as returned by
-<code><a href="wallerDuncanTest.html">wallerDuncanTest()</a></code>, or of class <code>pairwise.htest</code> as returned
-by <code><a href="https://rdrr.io/r/stats/pairwise.t.test.html" class="external-link">pairwise.t.test()</a></code> and friends</p></dd>
+<code><a href="wallerDuncanTest.html">wallerDuncanTest()</a></code>, of class <code>rankTest</code> as returned by <code><a href="dunnTest.html">dunnTest()</a></code>,
+<code><a href="conoverTest.html">conoverTest()</a></code>, <code><a href="nemenyiTest.html">nemenyiTest()</a></code> or <code><a href="dscfTest.html">dscfTest()</a></code>, or of class
+<code>pairwise.htest</code> as returned by <code><a href="https://rdrr.io/r/stats/pairwise.t.test.html" class="external-link">pairwise.t.test()</a></code> and friends</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -112,10 +124,10 @@ the object, or to 0.05 where no confidence level is stored. Not used for
 
 <dt id="arg-direction">direction<a class="anchor" aria-label="anchor" href="#arg-direction"></a></dt>
 <dd><p>logical; if <code>TRUE</code>, a sign is appended to every
-label, giving the direction of the row level's mean relative to the
-listed level. Requires the differences to be present in the object, which
-is not the case for the p-value branch and for <code>pairwise.htest</code>
-objects.</p></dd>
+label, giving the direction of the row level's mean (or mean rank)
+relative to the listed level. Requires the differences to be present in the object, which
+is not the case for the p-value branch, for <code>pairwise.htest</code>
+objects and for <code><a href="dscfTest.html">dscfTest()</a></code>.</p></dd>
 
 
 <dt id="arg-labels">labels<a class="anchor" aria-label="anchor" href="#arg-labels"></a></dt>
@@ -159,8 +171,10 @@ significant difference.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="postHoc.html">postHocTest()</a></code>, <code><a href="wallerDuncanTest.html">wallerDuncanTest()</a></code>, <code><a href="https://rdrr.io/r/stats/pairwise.t.test.html" class="external-link">pairwise.t.test()</a></code></p>
+    <div class="dont-index"><p><code><a href="compactLetters.html">compactLetters()</a></code> for the complementary display,
+<code><a href="postHoc.html">postHocTest()</a></code>, <code><a href="wallerDuncanTest.html">wallerDuncanTest()</a></code>, <code><a href="https://rdrr.io/r/stats/pairwise.t.test.html" class="external-link">pairwise.t.test()</a></code></p>
 <p>Other test.posthoc:
+<code><a href="compactLetters.html">compactLetters()</a></code>,
 <code><a href="conoverTest.html">conoverTest()</a></code>,
 <code><a href="dscfTest.html">dscfTest()</a></code>,
 <code><a href="dunnTest.html">dunnTest()</a></code>,
@@ -265,6 +279,22 @@ significant difference.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Sign codes:  '+' mean of the row level is higher than the listed one, '-' lower</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># rank based procedures</span></span></span>
+<span class="r-in"><span><span class="fu">signifDiff</span><span class="op">(</span><span class="fu"><a href="dunnTest.html">dunnTest</a></span><span class="op">(</span><span class="va">breaks</span> <span class="op">~</span> <span class="va">tension</span>, data <span class="op">=</span> <span class="va">warpbreaks</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Dunn's test of multiple comparisons using rank sums : holm </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     levels a level differs from, at sig.level = 0.05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $breaks ~ tension</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   label diff</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> L 1     3+  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> M 2         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> H 3     1-  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Sign codes:  '+' mean rank of the row level is higher than the listed one, '-' lower</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

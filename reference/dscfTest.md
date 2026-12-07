@@ -126,8 +126,9 @@ Statistics - Theory and Methods*, **20**, 127–139.
 
 [`kruskal.test()`](https://rdrr.io/r/stats/kruskal.test.html)
 
-Other test.posthoc: [`conoverTest()`](conoverTest.md),
-[`dunnTest()`](dunnTest.md), [`dunnettTest()`](dunnettTest.md),
+Other test.posthoc: [`compactLetters()`](compactLetters.md),
+[`conoverTest()`](conoverTest.md), [`dunnTest()`](dunnTest.md),
+[`dunnettTest()`](dunnettTest.md),
 [`gamesHowellTest()`](gamesHowellTest.md),
 [`nemenyiTest()`](nemenyiTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),

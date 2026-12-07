@@ -1,6 +1,30 @@
 # Changelog
 
-## lumen 0.1.6
+## lumen 0.1.8
+
+### New features
+
+- [`compactLetters()`](../reference/compactLetters.md) gives the compact
+  letter display of pairwise comparisons: levels sharing a letter are
+  not significantly different.
+- [`signifDiff()`](../reference/signifDiff.md) supports the rank based
+  tests [`dunnTest()`](../reference/dunnTest.md),
+  [`conoverTest()`](../reference/conoverTest.md),
+  [`nemenyiTest()`](../reference/nemenyiTest.md) and
+  [`dscfTest()`](../reference/dscfTest.md).
+
+### Bug fixes
+
+- [`signifDiff()`](../reference/signifDiff.md) could return a wrong
+  table for user-defined contrasts in
+  [`scheffeTest()`](../reference/scheffeTest.md); it now stops, as these
+  are no complete pairwise comparisons.
+- [`signifDiff()`](../reference/signifDiff.md) failed for
+  [`postHocTest()`](../reference/postHoc.md) and
+  [`scheffeTest()`](../reference/scheffeTest.md) with two levels and
+  `conf.level = NA`.
+
+## lumen 0.1.7
 
 First release on CRAN.
 

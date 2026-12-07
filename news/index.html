@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,17 +42,34 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.1.6" id="lumen-016">lumen 0.1.6<a class="anchor" aria-label="anchor" href="#lumen-016"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.1.8" id="lumen-018">lumen 0.1.8<a class="anchor" aria-label="anchor" href="#lumen-018"></a></h2>
+<div class="section level3">
+<h3 id="new-features-0-1-8">New features<a class="anchor" aria-label="anchor" href="#new-features-0-1-8"></a></h3>
+<ul><li>
+<code><a href="../reference/compactLetters.html">compactLetters()</a></code> gives the compact letter display of pairwise comparisons: levels sharing a letter are not significantly different.</li>
+<li>
+<code><a href="../reference/signifDiff.html">signifDiff()</a></code> supports the rank based tests <code><a href="../reference/dunnTest.html">dunnTest()</a></code>, <code><a href="../reference/conoverTest.html">conoverTest()</a></code>, <code><a href="../reference/nemenyiTest.html">nemenyiTest()</a></code> and <code><a href="../reference/dscfTest.html">dscfTest()</a></code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-1-8">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-1-8"></a></h3>
+<ul><li>
+<code><a href="../reference/signifDiff.html">signifDiff()</a></code> could return a wrong table for user-defined contrasts in <code><a href="../reference/scheffeTest.html">scheffeTest()</a></code>; it now stops, as these are no complete pairwise comparisons.</li>
+<li>
+<code><a href="../reference/signifDiff.html">signifDiff()</a></code> failed for <code><a href="../reference/postHoc.html">postHocTest()</a></code> and <code><a href="../reference/scheffeTest.html">scheffeTest()</a></code> with two levels and <code>conf.level = NA</code>.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.7" id="lumen-017">lumen 0.1.7<a class="anchor" aria-label="anchor" href="#lumen-017"></a></h2>
 <p>First release on CRAN.</p>
 <p>lumen is the inferential layer of the DescToolsX package suite. It brings together classical, robust, nonparametric and specialised hypothesis tests, confidence intervals for the common estimands, and probability distributions not available in base R. The package can be used on its own; it does not require the higher-level packages of the suite.</p>
 <div class="section level3">
-<h3 id="one-interface-throughout-0-1-6">One interface throughout<a class="anchor" aria-label="anchor" href="#one-interface-throughout-0-1-6"></a></h3>
+<h3 id="one-interface-throughout-0-1-7">One interface throughout<a class="anchor" aria-label="anchor" href="#one-interface-throughout-0-1-7"></a></h3>
 <ul><li>All tests return ordinary <code>"htest"</code> objects, so they print, extract and combine like the procedures in base R.</li>
 <li>Confidence intervals follow one argument convention (<code>conf.level</code>, <code>sides</code>, <code>method</code>) across proportions, counts, location, scale and correlation, and return the estimate with its bounds <code>lci</code> and <code>uci</code>.</li>
 <li>Tests with group comparisons offer both a default and a formula interface.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="highlights-0-1-6">Highlights<a class="anchor" aria-label="anchor" href="#highlights-0-1-6"></a></h3>
+<h3 id="highlights-0-1-7">Highlights<a class="anchor" aria-label="anchor" href="#highlights-0-1-7"></a></h3>
 <ul><li>
 <strong>Location and scale:</strong> Brunner-Munzel with exact and Monte Carlo permutation inference (<code><a href="../reference/brunnerMunzelTest.html">brunnerMunzelTest()</a></code>), Mood’s median test, Yuen’s trimmed t-test, Moses, Siegel-Tukey, Levene and variance tests. Confidence intervals for the difference of two medians (<code><a href="../reference/medianDiffCI.html">medianDiffCI()</a></code>) by the distribution-free method of Bonett and Price, which does not assume equally shaped distributions, or by bootstrap.</li>
 <li>
@@ -71,7 +88,7 @@
 <strong>Distributions:</strong> Benford, Dirichlet, Frechet, GEV, GPD, Gompertz, Gumbel, reverse Weibull, triangular, order statistics and more, with <code>m*()</code> functions for the moments of common distributions.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="acknowledgements-0-1-6">Acknowledgements<a class="anchor" aria-label="anchor" href="#acknowledgements-0-1-6"></a></h3>
+<h3 id="acknowledgements-0-1-7">Acknowledgements<a class="anchor" aria-label="anchor" href="#acknowledgements-0-1-7"></a></h3>
 <p>lumen builds on code and ideas from many authors, listed as contributors in the DESCRIPTION file.</p>
 <p>Parts of the code and documentation were reviewed with the help of large language models (OpenAI Codex, Anthropic Claude). Every suggestion was assessed, edited and verified by the maintainer, who remains solely responsible for the content of this package.</p>
 </div>

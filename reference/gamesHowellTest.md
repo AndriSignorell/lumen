@@ -116,9 +116,10 @@ procedures with unequal n's and/or variances: a Monte Carlo study.
 [`TukeyHSD()`](https://rdrr.io/r/stats/TukeyHSD.html),
 [yuenTTest](yuenTTest.md)
 
-Other test.posthoc: [`conoverTest()`](conoverTest.md),
-[`dscfTest()`](dscfTest.md), [`dunnTest()`](dunnTest.md),
-[`dunnettTest()`](dunnettTest.md), [`nemenyiTest()`](nemenyiTest.md),
+Other test.posthoc: [`compactLetters()`](compactLetters.md),
+[`conoverTest()`](conoverTest.md), [`dscfTest()`](dscfTest.md),
+[`dunnTest()`](dunnTest.md), [`dunnettTest()`](dunnettTest.md),
+[`nemenyiTest()`](nemenyiTest.md),
 [`plot.PostHocTest()`](plot.PostHocTest.md), [`postHoc`](postHoc.md),
 [`scheffeTest()`](scheffeTest.md), [`signifDiff()`](signifDiff.md),
 [`steelTest()`](steelTest.md),
@@ -128,6 +129,8 @@ Other test.posthoc: [`conoverTest()`](conoverTest.md),
 
 ``` r
 gamesHowellTest(breaks ~ tension, data = warpbreaks)
+#> 
+#>   Posthoc multiple comparisons of means : Games-Howell 
 #>     95% family-wise confidence level
 #> 
 #> Fit: gamesHowellTest.formula(breaks ~ tension, data = warpbreaks)
