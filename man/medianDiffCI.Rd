@@ -29,7 +29,8 @@ be analogue to a hypothesis of \code{"greater"} in a \code{t.test}.}
 
 \item{method}{a character string, either \code{"bonett-price"} (default) or
 \code{"boot"}. The bootstrap type can be provided by the dots, see
-\code{\link[boot:boot.ci]{boot::boot.ci()}}.}
+\code{\link[boot:boot.ci]{boot::boot.ci()}}. The default is \code{"bca"}, or \code{"perc"} if there are more
+observations than replicates \code{R}.}
 
 \item{paired}{a logical indicating whether \code{x} and \code{y} are paired.
 Defaults to \code{FALSE}. Requires \code{method = "boot"}.}
@@ -116,6 +117,7 @@ Other ci.location:
 \code{\link[=meanCI]{meanCI()}},
 \code{\link[=meanCIn]{meanCIn()}},
 \code{\link[=meanDiffCI]{meanDiffCI()}},
+\code{\link[=meanRatioCI]{meanRatioCI()}},
 \code{\link[=medianCI]{medianCI()}},
 \code{\link[=quantileCI]{quantileCI()}},
 \code{\link[=sumCI]{sumCI()}}

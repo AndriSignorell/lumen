@@ -41,6 +41,7 @@ Other ci.location:
 \code{\link[=meanCI]{meanCI()}},
 \code{\link[=meanCIn]{meanCIn()}},
 \code{\link[=meanDiffCI]{meanDiffCI()}},
+\code{\link[=meanRatioCI]{meanRatioCI()}},
 \code{\link[=medianCI]{medianCI()}},
 \code{\link[=medianDiffCI]{medianDiffCI()}},
 \code{\link[=quantileCI]{quantileCI()}}

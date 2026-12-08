@@ -107,9 +107,12 @@ export(corTest)
 export(coxStuartTest)
 export(cramerVonMisesTest)
 export(dbenford)
+export(dbetabinom)
 export(ddirichlet)
 export(dextreme)
 export(dfrechet)
+export(dgb2)
+export(dgengamma)
 export(dgev)
 export(dgompertz)
 export(dgpd)
@@ -121,9 +124,11 @@ export(drevgumbel)
 export(drevweibull)
 export(dscfTest)
 export(dtri)
+export(dtrunc)
 export(dunnTest)
 export(dunnettTest)
 export(durbinWatsonTest)
+export(dzinfl)
 export(fisherZ)
 export(fisherZInv)
 export(gTest)
@@ -144,17 +149,21 @@ export(madRatioCI)
 export(mantelTrendTest)
 export(mbenford)
 export(mbeta)
+export(mbetabinom)
 export(mbinom)
 export(mchisq)
 export(meanCI)
 export(meanCIn)
 export(meanDiffCI)
+export(meanRatioCI)
 export(medianCI)
 export(medianDiffCI)
 export(mexp)
 export(mf)
 export(mfrechet)
 export(mgamma)
+export(mgb2)
+export(mgengamma)
 export(mgeom)
 export(mgev)
 export(mgompertz)
@@ -176,10 +185,13 @@ export(nemenyiTest)
 export(pAD)
 export(pageTest)
 export(pbenford)
+export(pbetabinom)
 export(pdirichlet)
 export(pearsonChisqTest)
 export(pextreme)
 export(pfrechet)
+export(pgb2)
+export(pgengamma)
 export(pgev)
 export(pgompertz)
 export(pgpd)
@@ -192,14 +204,20 @@ export(poissonRatioCI)
 export(porder)
 export(postHocTest)
 export(powerChisqTest)
+export(prevCI)
 export(prevgumbel)
 export(prevweibull)
 export(ptri)
+export(ptrunc)
+export(pzinfl)
 export(qAD)
 export(qbenford)
+export(qbetabinom)
 export(qdirichlet)
 export(qextreme)
 export(qfrechet)
+export(qgb2)
+export(qgengamma)
 export(qgev)
 export(qgompertz)
 export(qgpd)
@@ -210,11 +228,16 @@ export(qrevgumbel)
 export(qrevgumbelExp)
 export(qrevweibull)
 export(qtri)
+export(qtrunc)
 export(quantileCI)
+export(qzinfl)
 export(rbenford)
+export(rbetabinom)
 export(rdirichlet)
 export(rextreme)
 export(rfrechet)
+export(rgb2)
+export(rgengamma)
 export(rgev)
 export(rgompertz)
 export(rgpd)
@@ -226,7 +249,9 @@ export(rrevgumbel)
 export(rrevweibull)
 export(rsum1)
 export(rtri)
+export(rtrunc)
 export(runsTest)
+export(rzinfl)
 export(scheffeTest)
 export(scores)
 export(shapiroFranciaTest)
@@ -235,6 +260,7 @@ export(signTest)
 export(signifDiff)
 export(skillingsMackTest)
 export(sphericityEps)
+export(stdRateCI)
 export(steelTest)
 export(stuartMaxwellTest)
 export(sumCI)
@@ -294,6 +320,7 @@ importFrom(stats,
   dchisq,
   df,
   dhyper,
+  dlnorm,
   dt,
   embed,
   filter,
@@ -322,7 +349,10 @@ importFrom(stats,
   pbinom,
   pchisq,
   pf,
+  pgamma,
   phyper,
+  plnorm,
+  plogis,
   pnorm,
   poisson.test,
   ppoints,
@@ -335,11 +365,14 @@ importFrom(stats,
   qchisq,
   qexp,
   qf,
+  qgamma,
+  qlnorm,
   qnorm,
   qt,
   qtukey,
   quantile,
   rbeta,
+  rbinom,
   residuals,
   rexp,
   rgamma,

@@ -15,7 +15,7 @@ univariate and bivariate statistics."><meta property="og:image" content="/logo.p
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -97,8 +97,9 @@ be analogue to a hypothesis of <code>"greater"</code> in a <code>t.test</code>.<
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>further arguments. The bootstrap options are taken out first,
 as in the other interval functions of the package: <code>type</code>, the interval
-type passed to <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code>, one of <code>"bca"</code> (default), <code>"perc"</code>,
-<code>"basic"</code>, <code>"norm"</code> or <code>"stud"</code>, and <code>parallel</code> and <code>ncpus</code>, passed to
+type passed to <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code>, one of <code>"bca"</code>, <code>"perc"</code>,
+<code>"basic"</code>, <code>"norm"</code> or <code>"stud"</code> (default is <code>"bca"</code>, or <code>"perc"</code> if there are
+more observations than replicates <code>R</code>), and <code>parallel</code> and <code>ncpus</code>, passed to
 <code><a href="https://rdrr.io/pkg/boot/man/boot.html" class="external-link">boot::boot()</a></code>. Everything else is passed to <code>FUN</code>.</p></dd>
 
 </dl></div>

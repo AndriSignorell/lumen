@@ -22,7 +22,8 @@
 #' @param method a vector of character strings representing the type of
 #' intervals required. The value should be any subset of the values
 #' `"classic"`, `"boot"`. Bootstrap type can be provided by the dots.
-#' See [boot::boot.ci()].
+#' See [boot::boot.ci()]. The default is `"bca"`, or `"perc"` if there are more
+#' observations than replicates `R`.
 #' @param paired a logical indicating whether you want confidence intervals for
 #' a paired design. Defaults to `FALSE`.
 #' @param var.equal a logical variable indicating whether to treat the two
@@ -176,7 +177,8 @@ meanDiffCI <- function(x,
                              paired = FALSE,
                              ...) {
   
-  args <- .extractBootArgs(list(...))
+  args <- .extractBootArgs(list(...),
+                           n = if (paired) length(x) else length(x) + length(y))
   
   if (args$type == "stud")
     stop("bootstrap type 'stud' is not supported by meanDiffCI(): ",
@@ -234,7 +236,8 @@ meanDiffCI <- function(x,
   ci <- boot::boot.ci(
     boot.fun,
     conf = conf.level,
-    type = args$type
+    type = args$type,
+    L    = .bootInfluence(boot.fun, args$type)
   )
   
   # by name, not ci[[4]]: boot.ci() drops a component it cannot compute

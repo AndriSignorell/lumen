@@ -47,9 +47,8 @@ stripped before the computation proceeds. Defaults to FALSE.}
 Supported arguments are \code{type} (\code{"norm"}, \code{"basic"},
 \code{"stud"}, \code{"perc"}, \code{"bca"}), \code{parallel} and the number
 of bootstrap replicates \code{R}. If not defined those will be set to their
-defaults, being \code{"basic"} for \code{type}, option
-\code{"boot.parallel"} (and if that is not set, \code{"no"}) for
-\code{parallel} and \code{999} for \code{R}.}
+defaults, being \code{"bca"} for \code{type} (\code{"perc"} if there are more
+observations than replicates), \code{"no"} for \code{parallel} and \code{999} for \code{R}.}
 }
 \value{
 A named numeric vector with elements:
@@ -112,6 +111,7 @@ testing} Elsevier Academic Press
 Other ci.location:
 \code{\link[=meanCIn]{meanCIn()}},
 \code{\link[=meanDiffCI]{meanDiffCI()}},
+\code{\link[=meanRatioCI]{meanRatioCI()}},
 \code{\link[=medianCI]{medianCI()}},
 \code{\link[=medianDiffCI]{medianDiffCI()}},
 \code{\link[=quantileCI]{quantileCI()}},

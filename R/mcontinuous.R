@@ -7,9 +7,14 @@
 #' @param mean mean of the normal distribution.
 #' @param sd standard deviation of the normal distribution.
 #' @param rate rate parameter (1/mean) of the exponential distribution.
-#' @param shape shape parameter of the gamma distribution.
+#' @param shape shape parameter of the gamma and the generalized gamma
+#'   distribution.
+#' @param mu,sigma location and scale parameter of the generalized gamma
+#'   distribution, see [dgengamma()].
+#' @param scale,shape3 scale and third shape parameter of the GB2
+#'   distribution, see [dgb2()].
 #' @param shape1,shape2 shape parameters of the beta distribution 
-#'   (\eqn{\alpha} and \eqn{\beta}).
+#'   (\eqn{\alpha} and \eqn{\beta}), and of the GB2 distribution.
 #' @param meanlog,sdlog mean and standard deviation on the log scale 
 #'   (log-normal distribution).
 #' @param df degrees of freedom (chi-squared and t-distribution).
@@ -60,6 +65,14 @@
 #'
 #' 
 #'
+#' The moments of the GB2 distribution with \eqn{a} = `shape1`, \eqn{b} =
+#' `scale`, \eqn{p} = `shape2` and \eqn{q} = `shape3` are
+#' \deqn{E(X^k) = b^k\,\frac{B(p + k/a,\, q - k/a)}{B(p, q)}, \quad k < aq}
+#' and those of the generalized gamma distribution with \eqn{Q} = `shape` and
+#' \eqn{m = Q^{-2}}
+#' \deqn{E(X^k) = e^{k\mu}\,\frac{\Gamma(m + k\sigma/Q)}{\Gamma(m)}\,
+#'   m^{-k\sigma/Q}, \quad k\sigma Q > -1}
+#'
 #' @seealso [dnorm()], [dexp()],
 #'   [dgamma()], [dlnorm()],
 #'   [dbeta()], [dchisq()],
@@ -89,6 +102,8 @@
 #' mf(df1 = 5, df2 = 10)
 #' mtri(min = 0, max = 1, mode = 0.5)
 #' mtri(min = 2, max = 10, mode = 4)
+#' mgb2(shape1 = 2, scale = 1, shape2 = 0.8, shape3 = 1.5)
+#' mgengamma(mu = 1, sigma = 0.8, shape = 0.5)
 #'
 #' @name cont-moments
 NULL
@@ -199,3 +214,50 @@ mtri <- function(min = 0, max = 1, mode = 0.5) {
                   min*max - min*mode - max*mode) / 18)
 }
 
+
+#' @rdname cont-moments
+#' @export
+mgb2 <- function(shape1 = 1, scale = 1, shape2 = 1, shape3 = 1) {
+
+  .assertScalar(shape1, lower = 0, strictLower = TRUE)
+  .assertScalar(scale,  lower = 0, strictLower = TRUE)
+  .assertScalar(shape2, lower = 0, strictLower = TRUE)
+  .assertScalar(shape3, lower = 0, strictLower = TRUE)
+
+  m <- function(k)
+    if (k < shape1 * shape3)
+      exp(k * log(scale) + lbeta(shape2 + k / shape1, shape3 - k / shape1) -
+            lbeta(shape2, shape3))
+    else
+      NA_real_
+
+  c(mean     = m(1),
+    variance = m(2) - m(1)^2)
+}
+
+
+#' @rdname cont-moments
+#' @export
+mgengamma <- function(mu = 0, sigma = 1, shape = 1) {
+
+  .assertScalar(mu)
+  .assertScalar(sigma, lower = 0, strictLower = TRUE)
+  .assertScalar(shape)
+
+  if (.isLnorm(shape))
+    return(mlnorm(mu, sigma))
+
+  k <- 1 / shape^2
+
+  # log E(X^j)
+  lm <- function(j) {
+    h <- j * sigma / shape
+    if (k + h <= 0) return(NA_real_)
+    j * mu + .lgammaRatio(k, h)
+  }
+
+  # expm1: the variance is the small difference of large numbers for a
+  # small sigma
+  c(mean     = exp(lm(1)),
+    variance = exp(2 * lm(1)) * expm1(lm(2) - 2 * lm(1)))
+}

@@ -3,6 +3,7 @@
 \name{disc-moments}
 \alias{disc-moments}
 \alias{mbinom}
+\alias{mbetabinom}
 \alias{mpois}
 \alias{mgeom}
 \alias{mnbinom}
@@ -11,6 +12,8 @@
 \title{Mean and Variance of Discrete Distributions}
 \usage{
 mbinom(size, prob)
+
+mbetabinom(size, prob, rho = 0)
 
 mpois(lambda)
 
@@ -23,10 +26,12 @@ mhyper(m, n, k)
 mbenford(nDigits = 1)
 }
 \arguments{
-\item{size}{number of trials (binomial, negative binomial).}
+\item{size}{number of trials (binomial, beta-binomial, negative binomial).}
 
-\item{prob}{probability of success on each trial (binomial, geometric,
-negative binomial).}
+\item{prob}{probability of success on each trial (binomial,
+beta-binomial, geometric, negative binomial).}
+
+\item{rho}{intraclass correlation (beta-binomial), see \code{\link[=dbetabinom]{dbetabinom()}}.}
 
 \item{lambda}{mean (Poisson).}
 
@@ -54,6 +59,9 @@ their parameters.
 Binomial \tab
 \eqn{np} \tab
 \eqn{np(1-p)} \cr
+Beta-binomial \tab
+\eqn{np} \tab
+\eqn{np(1-p)[1 + (n-1)\rho]} \cr
 Poisson \tab
 \eqn{\lambda} \tab
 \eqn{\lambda} \cr
@@ -71,7 +79,7 @@ Benford \tab
 \eqn{\sum_d d^2\log_{10}\left(1 + \frac{1}{d}\right) - \mu^2} \cr
 }
 
-For the binomial distribution, \eqn{n} = \code{size}; for the negative
+For the binomial and beta-binomial distribution, \eqn{n} = \code{size}; for the negative
 binomial distribution, \eqn{r} = \code{size}; and for the hypergeometric
 distribution, \eqn{N = m + n}. For Benford's distribution, the sum runs
 over \eqn{d \in \{1,\ldots,9\}} for \code{nDigits = 1} and
@@ -80,6 +88,7 @@ closed-form solution, the moments are computed numerically.
 }
 \examples{
 mbinom(size = 10, prob = 0.5)
+mbetabinom(size = 10, prob = 0.5, rho = 0.1)
 mpois(lambda = 3)
 mgeom(prob = 0.3)
 mnbinom(size = 5, prob = 0.3)

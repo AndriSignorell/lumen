@@ -8,10 +8,11 @@ quantileCI(
   x,
   conf.level = 0.95,
   sides = c("two.sided", "left", "right"),
-  method = c("exact", "boot", "hd"),
+  method = c("exact", "boot", "hd", "woodruff"),
   probs = seq(0, 1, 0.25),
   na.rm = FALSE,
-  ...
+  ...,
+  weights = NULL
 )
 }
 \arguments{
@@ -25,8 +26,8 @@ interval, must be one of \code{"two.sided"} (default), \code{"left"} or
 to a \code{"greater"} hypothesis in a \code{t.test}.}
 
 \item{method}{defining the type of interval that should be calculated (one
-out of \code{"exact"}, \code{"boot"}, \code{"hd"}). Default is \code{"exact"}. See
-Details.}
+out of \code{"exact"}, \code{"boot"}, \code{"hd"}, \code{"woodruff"}). Default is \code{"exact"},
+with \code{weights} it is \code{"woodruff"}. See Details.}
 
 \item{probs}{numeric vector of probabilities with values in \emph{\verb{[0,1]}}.
 Values up to \code{2e-14} outside that range are accepted and moved to the
@@ -37,6 +38,9 @@ nearby endpoint.}
 
 \item{\dots}{bootstrap arguments for the methods \code{"boot"} and \code{"hd"}:
 \code{R}, \code{type}, \code{parallel} and \code{ncpus}. See \code{\link[boot:boot.ci]{boot::boot.ci()}} for details.}
+
+\item{weights}{optional numeric vector of non-negative sampling weights,
+as long as \code{x}. See Details.}
 }
 \value{
 A numeric matrix with one row per element of \code{probs} and
@@ -50,7 +54,8 @@ columns:
 
 For the \code{"exact"} method, the attribute
 \code{conf.level} reports the achieved coverage (which may differ from the
-requested level).
+requested level). With \code{weights} the attribute \code{nEff} holds the effective
+sample size for each element of \code{probs} (method \code{"woodruff"} only).
 }
 \description{
 Calculates the confidence interval for any quantile. Although bootstrapping
@@ -63,7 +68,7 @@ The \code{"exact"} method searches the order statistics near the binomial
 quantiles for the interval whose coverage is closest to, but not below,
 \code{conf.level}; the achieved coverage is reported. \cr The boot confidence interval type is
 calculated by means of \code{\link[boot:boot.ci]{boot::boot.ci()}} with default type
-\code{"bca"}.
+\code{"bca"}, or \code{"perc"} if there are more observations than replicates \code{R}.
 
 \code{method = "hd"} uses the Harrell-Davis estimator (Harrell & Davis 1982)
 instead of the sample quantile, both for the point estimate in \code{est}
@@ -77,6 +82,23 @@ computed once and each resample costs one sort. \code{type} may be \code{"perc"}
 (default), \code{"basic"}, \code{"norm"} or \code{"bca"}; \code{R} defaults to 999.
 At \code{probs} 0 and 1 the estimate is the sample extreme and no bootstrap
 interval exists; \code{lci} and \code{uci} are \code{NA} there.
+
+With \code{weights} the estimate is the weighted quantile, i.e. the smallest
+value at which the weighted empirical distribution function reaches
+\code{probs} (type 2 of \code{\link[=quantile]{quantile()}}, averaging at the steps). The interval is
+that of Woodruff (1952): an interval for the distribution function at the
+quantile is translated to the scale of \code{x}. As in the unweighted
+\code{"exact"} method the interval for the distribution function is the binomial
+one, with the sample size replaced by the effective one. The effective
+sample size is \eqn{F(1-F)/V}, with \eqn{V} the linearized variance of the
+weighted proportion \eqn{F}. If the weights are unrelated to \code{x}, this is
+about Kish's \eqn{(\sum w)^2/\sum w^2}, otherwise it differs between the
+quantiles. Note that the weights are taken as sampling weights,
+i.e. inverse selection probabilities, and only their proportions matter;
+they are not frequencies. Clusters and strata are not accounted for. If the
+weights have been calibrated to known population totals, the interval is
+mostly somewhat too wide. \code{method = "boot"} resamples the observations
+together with their weights; \code{"hd"} does not support weights.
 }
 \examples{
 
@@ -98,6 +120,11 @@ quantileCI(x, method = "hd", probs = c(0.1, 0.5, 0.9))
 set.seed(1)
 quantileCI(round(x), method = "hd", probs = 0.5, R = 1999)
 
+# sampling weights
+set.seed(1)
+w <- runif(length(x), 1, 10)
+quantileCI(x, probs = c(0.25, 0.5, 0.75), weights = w)
+
 }
 \references{
 Harrell, F. E. and Davis, C. E. (1982). A new distribution-free quantile
@@ -105,6 +132,10 @@ estimator. \emph{Biometrika}, 69(3), 635–640. \doi{10.1093/biomet/69.3.635}
 
 Wilcox, R. R. (2022) \emph{Introduction to Robust Estimation and Hypothesis
 Testing}, 5th ed. Academic Press.
+
+Woodruff, R. S. (1952). Confidence intervals for medians and other position
+measures. \emph{Journal of the American Statistical Association}, 47(260),
+635-646.
 }
 \seealso{
 \code{DescToolsX::quantileX}, \code{\link[=quantile]{quantile()}},
@@ -113,6 +144,7 @@ Other ci.location:
 \code{\link[=meanCI]{meanCI()}},
 \code{\link[=meanCIn]{meanCIn()}},
 \code{\link[=meanDiffCI]{meanDiffCI()}},
+\code{\link[=meanRatioCI]{meanRatioCI()}},
 \code{\link[=medianCI]{medianCI()}},
 \code{\link[=medianDiffCI]{medianDiffCI()}},
 \code{\link[=sumCI]{sumCI()}}

@@ -10,7 +10,7 @@
 #' quantiles for the interval whose coverage is closest to, but not below,
 #' `conf.level`; the achieved coverage is reported. \cr The boot confidence interval type is
 #' calculated by means of [boot::boot.ci()] with default type
-#' `"bca"`.
+#' `"bca"`, or `"perc"` if there are more observations than replicates `R`.
 #'
 #' `method = "hd"` uses the Harrell-Davis estimator (Harrell & Davis 1982)
 #' instead of the sample quantile, both for the point estimate in `est`
@@ -24,6 +24,23 @@
 #' (default), `"basic"`, `"norm"` or `"bca"`; `R` defaults to 999.
 #' At `probs` 0 and 1 the estimate is the sample extreme and no bootstrap
 #' interval exists; `lci` and `uci` are `NA` there.
+#'
+#' With `weights` the estimate is the weighted quantile, i.e. the smallest
+#' value at which the weighted empirical distribution function reaches
+#' `probs` (type 2 of [quantile()], averaging at the steps). The interval is
+#' that of Woodruff (1952): an interval for the distribution function at the
+#' quantile is translated to the scale of `x`. As in the unweighted
+#' `"exact"` method the interval for the distribution function is the binomial
+#' one, with the sample size replaced by the effective one. The effective
+#' sample size is \eqn{F(1-F)/V}, with \eqn{V} the linearized variance of the
+#' weighted proportion \eqn{F}. If the weights are unrelated to `x`, this is
+#' about Kish's \eqn{(\sum w)^2/\sum w^2}, otherwise it differs between the
+#' quantiles. Note that the weights are taken as sampling weights,
+#' i.e. inverse selection probabilities, and only their proportions matter;
+#' they are not frequencies. Clusters and strata are not accounted for. If the
+#' weights have been calibrated to known population totals, the interval is
+#' mostly somewhat too wide. `method = "boot"` resamples the observations
+#' together with their weights; `"hd"` does not support weights.
 #' 
 #' @param x a (non-empty) numeric vector of data values.
 #' @param conf.level confidence level of the interval.
@@ -32,11 +49,13 @@
 #' `"right"` (abbreviations allowed). \cr`"left"` would be analogue
 #' to a `"greater"` hypothesis in a `t.test`.
 #' @param method defining the type of interval that should be calculated (one
-#' out of `"exact"`, `"boot"`, `"hd"`). Default is `"exact"`. See
-#' Details.
+#' out of `"exact"`, `"boot"`, `"hd"`, `"woodruff"`). Default is `"exact"`,
+#' with `weights` it is `"woodruff"`. See Details.
 #' @param probs numeric vector of probabilities with values in \emph{\verb{[0,1]}}.
 #' Values up to `2e-14` outside that range are accepted and moved to the
 #' nearby endpoint.
+#' @param weights optional numeric vector of non-negative sampling weights,
+#' as long as `x`. See Details.
 #' @param na.rm logical. Should missing values be removed? Defaults to
 #' `FALSE`.
 #' @param \dots bootstrap arguments for the methods `"boot"` and `"hd"`:
@@ -53,7 +72,8 @@
 #' 
 #' For the `"exact"` method, the attribute
 #' `conf.level` reports the achieved coverage (which may differ from the
-#' requested level).
+#' requested level). With `weights` the attribute `nEff` holds the effective
+#' sample size for each element of `probs` (method `"woodruff"` only).
 #'  
 #' @examples
 #' 
@@ -75,6 +95,11 @@
 #' set.seed(1)
 #' quantileCI(round(x), method = "hd", probs = 0.5, R = 1999)
 #'
+#' # sampling weights
+#' set.seed(1)
+#' w <- runif(length(x), 1, 10)
+#' quantileCI(x, probs = c(0.25, 0.5, 0.75), weights = w)
+#'
 #' @references
 #' Harrell, F. E. and Davis, C. E. (1982). A new distribution-free quantile
 #' estimator. *Biometrika*, 69(3), 635–640. \doi{10.1093/biomet/69.3.635}
@@ -82,6 +107,9 @@
 #' Wilcox, R. R. (2022) *Introduction to Robust Estimation and Hypothesis
 #' Testing*, 5th ed. Academic Press.
 #'
+#' Woodruff, R. S. (1952). Confidence intervals for medians and other position
+#' measures. *Journal of the American Statistical Association*, 47(260),
+#' 635-646.
 #'
 #' @seealso `DescToolsX::quantileX`, [quantile()],
 #' 
@@ -95,15 +123,29 @@
 quantileCI <- function(x,
                        conf.level = 0.95,
                        sides = c("two.sided", "left", "right"),
-                       method = c("exact", "boot", "hd"),
+                       method = c("exact", "boot", "hd", "woodruff"),
                        probs = seq(0, 1, .25),
                        na.rm = FALSE,
-                       ...) {
+                       ...,
+                       weights = NULL) {
   
-  if (na.rm)
-    x <- na.omit(x)
+  # resolved here, as the default depends on the weights
+  method <- .quantileCIMethod(method, missing(method), weights)
+
+  if (!is.null(weights))
+    .checkSamplingWeights(weights, x)
+
+  if (na.rm) {
+    if (is.null(weights)) {
+      x <- na.omit(x)
+    } else {
+      ok <- complete.cases(x, weights)
+      x <- x[ok]
+      weights <- weights[ok]
+    }
+  }
   
-  if (anyNA(x))
+  if (anyNA(x) || anyNA(weights))
     stop(
       "missing values and NaN's not allowed if 'na.rm' is FALSE"
     )
@@ -126,11 +168,10 @@ quantileCI <- function(x,
 
   .checkSidedLevel(conf.level, sides)
   
-  method <- match.arg(
-    arg = method,
-    choices = c("exact", "boot", "hd")
-  )
-  
+  if (!is.null(weights))
+    return(.quantileCI.weighted(x, weights, probs, conf.level, sides,
+                                method, ...))
+
   r <- switch(
     
     method,
@@ -341,7 +382,7 @@ quantileCI <- function(x,
   if (sides != "two.sided")
     conf.level <- 1 - 2 * (1 - conf.level)
   
-  args <- .extractBootArgs(list(...))
+  args <- .extractBootArgs(list(...), n = length(x))
   
   res <- t(sapply(
     
@@ -368,7 +409,8 @@ quantileCI <- function(x,
       ci <- boot::boot.ci(
         boot.fun,
         conf = conf.level,
-        type = args$type
+        type = args$type,
+        L    = .bootInfluence(boot.fun, args$type)
       )
       
       bnd <- .bootCIBounds(ci, args$type)
@@ -433,7 +475,8 @@ quantileCI <- function(x,
   res <- t(vapply(seq_along(probs), function(j) {
     if (probs[j] <= 0 || probs[j] >= 1)
       return(c(NA_real_, NA_real_))
-    ci <- boot::boot.ci(b, conf = conf.level, type = args$type, index = j)
+    ci <- boot::boot.ci(b, conf = conf.level, type = args$type, index = j,
+                        L = .bootInfluence(b, args$type, j))
     .bootCIBounds(ci, args$type)
   }, numeric(2)))
 
@@ -444,6 +487,153 @@ quantileCI <- function(x,
   } else if (sides == "right") {
     res[, "lci"] <- -Inf
   }
+
+  res
+}
+
+
+# 'exact' and 'hd' have no weighted version and 'woodruff' is one; a method
+# that was named is refused, not replaced
+#' @noRd
+.quantileCIMethod <- function(method, isDefault, weights) {
+
+  if (isDefault)
+    return(if (is.null(weights)) "exact" else "woodruff")
+
+  method <- match.arg(method, c("exact", "boot", "hd", "woodruff"))
+
+  if (is.null(weights) && method == "woodruff")
+    stop("method \"woodruff\" needs 'weights'", call. = FALSE)
+  if (!is.null(weights) && method %in% c("exact", "hd"))
+    stop(gettextf("method \"%s\" does not support 'weights'", method),
+         call. = FALSE, domain = NA)
+
+  method
+}
+
+
+#' @noRd
+.checkSamplingWeights <- function(weights, x) {
+
+  if (!is.numeric(weights) || length(weights) != length(x))
+    stop("'weights' must be a numeric vector of the same length as 'x'",
+         call. = FALSE)
+  if (any(weights < 0, na.rm = TRUE) || any(is.infinite(weights)))
+    stop("'weights' must be non-negative and finite", call. = FALSE)
+
+  invisible(weights)
+}
+
+
+# Weighted quantile, type 2 (Eurostat), as DescToolsX::quantileX(type = 2)
+#' @noRd
+.wtdQuantile <- function(x, w, probs) {
+
+  o  <- order(x)
+  x  <- x[o]
+  n  <- length(x)
+  rw <- cumsum(w[o]) / sum(w)
+  rw[n] <- 1                          # not 1 - eps
+  x  <- as.double(x)                  # the mean of two large integers
+
+  tol <- 1e-12
+
+  # first position at which the distribution function reaches p
+  i <- pmin(findInterval(probs - tol, rw, left.open = TRUE) + 1L, n)
+
+  # exactly on a step: average with the next one
+  j <- ifelse(abs(rw[i] - probs) < tol & i < n, i + 1L, i)
+
+  res <- x[i] / 2 + x[j] / 2
+
+  # the ends are the extremes, however small their weight is against tol
+  res[probs <= 0] <- x[1L]
+  res[probs >= 1] <- x[n]
+  res
+}
+
+
+# Kish's effective sample size
+#' @noRd
+.nEffKish <- function(w) sum(w)^2 / sum(w^2)
+
+
+# x, w without missing values, arguments validated
+#' @noRd
+.quantileCI.weighted <- function(x, w, probs, conf.level, sides, method, ...) {
+
+  keep <- w > 0
+  x <- as.vector(x)[keep]
+  w <- w[keep]
+
+  if (length(x) < 2L)
+    stop("Need at least two observations with positive weight", call. = FALSE)
+
+  est <- .wtdQuantile(x, w, probs)
+
+  if (method == "woodruff") {
+
+    sw   <- sum(w)
+    kish <- .nEffKish(w)
+
+    nEff <- vapply(seq_along(probs), function(j) {
+      I <- x <= est[j]
+      f <- sum(w[I]) / sw
+      v <- sum(w^2 * (I - f)^2) / sw^2
+      # at the extremes the proportion is 0 or 1 and has no variance
+      if (f <= 0 || f >= 1 || v <= 0) kish else f * (1 - f) / v
+    }, numeric(1))
+
+    a <- if (sides == "two.sided") (1 - conf.level) / 2 else 1 - conf.level
+
+    ci <- t(vapply(seq_along(probs), function(j) {
+
+      p <- probs[j]
+
+      # order statistics in a sample of the effective size, as for
+      # unweighted data. The l-th of m covers the probabilities from
+      # (l - 1)/m to l/m: its midpoint is looked up.
+      m <- max(1, floor(nEff[j] + 1e-8))
+      l <- stats::qbinom(a, m, p)
+      u <- stats::qbinom(a, m, p, lower.tail = FALSE) + 1
+
+      c(if (l < 1) -Inf else .wtdQuantile(x, w, (l - 0.5) / m),
+        if (u > m)  Inf else .wtdQuantile(x, w, (u - 0.5) / m))
+    }, numeric(2)))
+
+  } else {
+
+    args  <- .extractBootArgs(list(...),
+                              types = c("norm", "basic", "perc", "bca"),
+                              n = length(x))
+    level <- if (sides == "two.sided") conf.level else 2 * conf.level - 1
+
+    ci <- t(vapply(probs, function(p) {
+      # the sample extremes, see .quantileCI.hd()
+      if (p <= 0 || p >= 1)
+        return(c(NA_real_, NA_real_))
+      b <- boot::boot(x, function(v, i) .wtdQuantile(v[i], w[i], p),
+                      R = args$R, parallel = args$parallel,
+                      ncpus = args$ncpus)
+      # no spread: the interval is a point, boot.ci() has none
+      if (all(b$t == b$t0))
+        return(rep(b$t0, 2L))
+      .bootCIBounds(boot::boot.ci(b, conf = level, type = args$type,
+                                  L = .bootInfluence(b, args$type)),
+                    args$type)
+    }, numeric(2)))
+  }
+
+  if (sides == "left")
+    ci[, 2L] <- Inf
+  else if (sides == "right")
+    ci[, 1L] <- -Inf
+
+  res <- cbind(est = est, lci = ci[, 1L], uci = ci[, 2L])
+  rownames(res) <- names(quantile(0, probs = probs, names = TRUE))
+
+  if (method == "woodruff")
+    attr(res, "nEff") <- nEff
 
   res
 }

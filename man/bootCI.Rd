@@ -33,8 +33,9 @@ be analogue to a hypothesis of \code{"greater"} in a \code{t.test}.}
 
 \item{...}{further arguments. The bootstrap options are taken out first,
 as in the other interval functions of the package: \code{type}, the interval
-type passed to \code{\link[boot:boot.ci]{boot::boot.ci()}}, one of \code{"bca"} (default), \code{"perc"},
-\code{"basic"}, \code{"norm"} or \code{"stud"}, and \code{parallel} and \code{ncpus}, passed to
+type passed to \code{\link[boot:boot.ci]{boot::boot.ci()}}, one of \code{"bca"}, \code{"perc"},
+\code{"basic"}, \code{"norm"} or \code{"stud"} (default is \code{"bca"}, or \code{"perc"} if there are
+more observations than replicates \code{R}), and \code{parallel} and \code{ncpus}, passed to
 \code{\link[boot:boot]{boot::boot()}}. Everything else is passed to \code{FUN}.}
 }
 \value{

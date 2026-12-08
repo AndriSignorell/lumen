@@ -34,10 +34,27 @@ general-purpose \code{q} slot -- use \code{\link[=qrevgumbel]{qrevgumbel()}} for
 \tabular{lll}{
    \strong{Distribution} \tab \strong{d-p-q-r} \tab \strong{Moments} \cr
    Benford \tab \link{dpqr-benford} \tab \code{\link[=mbenford]{mbenford()}} \cr
+   Beta-binomial \tab \link{dpqr-betabinom} \tab \code{\link[=mbetabinom]{mbetabinom()}} \cr
    Dirichlet \tab \link{dpqr-dirichlet} \tab \code{-} \cr
+   Gen. Beta II (GB2) \tab \link{dpqr-gb2} \tab \code{\link[=mgb2]{mgb2()}} \cr
+   Gen. Gamma \tab \link{dpqr-gengamma} \verb{  } \tab \code{\link[=mgengamma]{mgengamma()}} \cr
    Gompertz \tab \link{dpqr-gompertz} \verb{  } \tab \code{\link[=mgompertz]{mgompertz()}} \cr
    Gen. Pareto \verb{  } \tab \link{dpqr-gpd} \tab \code{\link[=mgpd]{mgpd()}} \cr
    Triangular \tab \link{dpqr-tri} \tab \code{\link[=mtri]{mtri()}} \cr
+}
+
+
+The GB2 distribution includes the Burr XII, Dagum and Lomax distributions,
+the generalized gamma the Weibull, gamma and log-normal distributions.
+}
+
+\section{Modified distributions}{
+
+These take any other distribution, from lumen, base R or elsewhere.\tabular{lll}{
+   \strong{Modification} \tab \strong{d-p-q-r} \tab \strong{Moments} \cr
+   Truncated \tab \link{dpqr-trunc} \tab \code{-} \cr
+   Zero-inflated \verb{  } \tab \link{dpqr-zinfl} \verb{  } \tab \code{-} \cr
+   Maximum, minimum \tab \link{dpqr-extreme} \tab \code{-} \cr
 }
 }
 

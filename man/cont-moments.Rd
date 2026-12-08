@@ -11,6 +11,8 @@
 \alias{mt}
 \alias{mf}
 \alias{mtri}
+\alias{mgb2}
+\alias{mgengamma}
 \title{Mean and Variance of Continuous Distributions}
 \usage{
 mnorm(mean = 0, sd = 1)
@@ -30,6 +32,10 @@ mt(df)
 mf(df1, df2)
 
 mtri(min = 0, max = 1, mode = 0.5)
+
+mgb2(shape1 = 1, scale = 1, shape2 = 1, shape3 = 1)
+
+mgengamma(mu = 0, sigma = 1, shape = 1)
 }
 \arguments{
 \item{mean}{mean of the normal distribution.}
@@ -38,13 +44,14 @@ mtri(min = 0, max = 1, mode = 0.5)
 
 \item{rate}{rate parameter (1/mean) of the exponential distribution.}
 
-\item{shape}{shape parameter of the gamma distribution.}
+\item{shape}{shape parameter of the gamma and the generalized gamma
+distribution.}
 
 \item{meanlog, sdlog}{mean and standard deviation on the log scale
 (log-normal distribution).}
 
 \item{shape1, shape2}{shape parameters of the beta distribution
-(\eqn{\alpha} and \eqn{\beta}).}
+(\eqn{\alpha} and \eqn{\beta}), and of the GB2 distribution.}
 
 \item{df}{degrees of freedom (chi-squared and t-distribution).}
 
@@ -56,6 +63,12 @@ mtri(min = 0, max = 1, mode = 0.5)
 \item{max}{upper limit of the triangular distribution.}
 
 \item{mode}{mode of the triangular distribution.}
+
+\item{scale, shape3}{scale and third shape parameter of the GB2
+distribution, see \code{\link[=dgb2]{dgb2()}}.}
+
+\item{mu, sigma}{location and scale parameter of the generalized gamma
+distribution, see \code{\link[=dgengamma]{dgengamma()}}.}
 }
 \value{
 A named numeric vector with elements \code{mean} and
@@ -100,6 +113,14 @@ Triangular \tab
 \eqn{\frac{a^2 + b^2 + c^2 - ab - ac - bc}{18}} \cr
 \tab   where \eqn{a} = \code{min}, \eqn{b} = \code{max} and \eqn{c} = \code{mode}\cr
 }
+
+The moments of the GB2 distribution with \eqn{a} = \code{shape1}, \eqn{b} =
+\code{scale}, \eqn{p} = \code{shape2} and \eqn{q} = \code{shape3} are
+\deqn{E(X^k) = b^k\,\frac{B(p + k/a,\, q - k/a)}{B(p, q)}, \quad k < aq}
+and those of the generalized gamma distribution with \eqn{Q} = \code{shape} and
+\eqn{m = Q^{-2}}
+\deqn{E(X^k) = e^{k\mu}\,\frac{\Gamma(m + k\sigma/Q)}{\Gamma(m)}\,
+  m^{-k\sigma/Q}, \quad k\sigma Q > -1}
 }
 \examples{
 mnorm(mean = 0, sd = 1)
@@ -112,6 +133,8 @@ mt(df = 5)
 mf(df1 = 5, df2 = 10)
 mtri(min = 0, max = 1, mode = 0.5)
 mtri(min = 2, max = 10, mode = 4)
+mgb2(shape1 = 2, scale = 1, shape2 = 0.8, shape3 = 1.5)
+mgengamma(mu = 1, sigma = 0.8, shape = 0.5)
 
 }
 \references{

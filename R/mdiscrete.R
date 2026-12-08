@@ -9,6 +9,9 @@
 #'   Binomial \tab
 #'     \eqn{np} \tab
 #'     \eqn{np(1-p)} \cr
+#'   Beta-binomial \tab
+#'     \eqn{np} \tab
+#'     \eqn{np(1-p)[1 + (n-1)\rho]} \cr
 #'   Poisson \tab
 #'     \eqn{\lambda} \tab
 #'     \eqn{\lambda} \cr
@@ -26,16 +29,17 @@
 #'     \eqn{\sum_d d^2\log_{10}\left(1 + \frac{1}{d}\right) - \mu^2} \cr
 #' }
 #'
-#' For the binomial distribution, \eqn{n} = `size`; for the negative
+#' For the binomial and beta-binomial distribution, \eqn{n} = `size`; for the negative
 #' binomial distribution, \eqn{r} = `size`; and for the hypergeometric
 #' distribution, \eqn{N = m + n}. For Benford's distribution, the sum runs
 #' over \eqn{d \in \{1,\ldots,9\}} for `nDigits = 1` and
 #' \eqn{d \in \{10,\ldots,99\}} for `nDigits = 2`. As there is no
 #' closed-form solution, the moments are computed numerically.
 #' 
-#' @param size number of trials (binomial, negative binomial).
-#' @param prob probability of success on each trial (binomial, geometric, 
-#'   negative binomial).
+#' @param size number of trials (binomial, beta-binomial, negative binomial).
+#' @param prob probability of success on each trial (binomial, 
+#'   beta-binomial, geometric, negative binomial).
+#' @param rho intraclass correlation (beta-binomial), see [dbetabinom()].
 #' @param lambda mean (Poisson).
 #' @param m number of white balls in the urn (hypergeometric).
 #' @param n number of black balls in the urn (hypergeometric).
@@ -63,6 +67,7 @@
 #'
 #' @examples
 #' mbinom(size = 10, prob = 0.5)
+#' mbetabinom(size = 10, prob = 0.5, rho = 0.1)
 #' mpois(lambda = 3)
 #' mgeom(prob = 0.3)
 #' mnbinom(size = 5, prob = 0.3)
@@ -82,6 +87,18 @@ mbinom <- function(size, prob) {
 
   c(mean     = size * prob,
     variance = size * prob * (1 - prob))
+}
+
+#' @rdname disc-moments
+#' @export
+mbetabinom <- function(size, prob, rho = 0) {
+
+  .assertScalar(size, lower = 0, integerValued = TRUE)
+  .assertScalar(prob, lower = 0, upper = 1)
+  .assertScalar(rho,  lower = 0, upper = 1, strictUpper = TRUE)
+
+  c(mean     = size * prob,
+    variance = size * prob * (1 - prob) * max(1 + (size - 1) * rho, 0))
 }
 
 #' @rdname disc-moments

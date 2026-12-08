@@ -6,9 +6,11 @@
 #' The `"exact"` method is the way SAS is said to calculate the confidence
 #' interval. This is also implemented in [signTest()]. The boot
 #' confidence interval type is calculated by means of [boot::boot.ci()]
-#' with default type `"bca"`.\cr `method = "hd"` reports the
+#' with default type `"bca"`, or `"perc"` if there are more observations than
+#' replicates `R`.\cr `method = "hd"` reports the
 #' Harrell-Davis estimate of the median with a percentile bootstrap
-#' interval, see [quantileCI()]. \cr Use [sapply()],
+#' interval, see [quantileCI()]. \cr With `weights` the weighted median and
+#' its Woodruff interval are reported, see [quantileCI()]. \cr Use [sapply()],
 #' resp.[apply()], to get the confidence intervals from a data.frame
 #' or from a matrix.
 #' 
@@ -25,8 +27,11 @@
 #' `FALSE`.
 #' 
 #' @param method defining the type of interval that should be calculated (one
-#' out of `"exact"`, `"boot"`, `"hd"`). Default is `"exact"`. See
-#' Details.
+#' out of `"exact"`, `"boot"`, `"hd"`, `"woodruff"`). Default is `"exact"`,
+#' with `weights` it is `"woodruff"`. See Details.
+#' 
+#' @param weights optional numeric vector of non-negative sampling weights,
+#' as long as `x`. See [quantileCI()].
 #' 
 #' @param \dots the dots are passed on to [boot::boot.ci()]. In particular,
 #' the type of bootstrap confidence interval can be defined via this. The
@@ -67,6 +72,9 @@
 #'
 #' # Harrell-Davis median
 #' medianCI(x, method="hd")
+#'
+#' # sampling weights
+#' medianCI(x, weights=runif(length(x), 1, 10))
 #' 
 #' 
 #' @seealso [wilcox.test()], 
@@ -80,9 +88,27 @@
 #' @export
 medianCI <- function(x, 
                      conf.level=0.95, sides = c("two.sided","left","right"), 
-                     method=c("exact","boot","hd"),
-                     na.rm=FALSE, ...) {
+                     method=c("exact","boot","hd","woodruff"),
+                     na.rm=FALSE, ..., weights=NULL) {
   
+  method <- .quantileCIMethod(method, missing(method), weights)
+
+  if (!is.null(weights)) {
+
+    .checkSamplingWeights(weights, x)
+    sides <- match.arg(sides)
+    .checkSidedLevel(conf.level, sides)
+
+    ok <- complete.cases(x, weights)
+    if ((!all(ok) && !na.rm) || !any(ok))
+      return(c(median = NA_real_, lci = NA_real_, uci = NA_real_))
+
+    r <- .quantileCI.weighted(x[ok], weights[ok], probs = 0.5,
+                              conf.level = conf.level, sides = sides,
+                              method = method, ...)
+    return(setNames(r[1L, ], c("median", "lci", "uci")))
+  }
+
   if(na.rm) x <- na.omit(x)
 
   sides <- match.arg(sides, choices = c("two.sided","left","right"), several.ok = FALSE)
@@ -93,8 +119,6 @@ medianCI <- function(x,
   # meanCI/meanDiffCI/multinomCI: .medianCI.binom() computes one-sided
   # binomial CIs natively (see below), and .medianCI.boot() applies its
   # own transform internally -- applying it here too would double it.
-
-  method <- match.arg(arg=method, choices=c("exact","boot","hd"))
 
   switch( method
           , "exact" = { # this is the SAS-way to do it
@@ -182,7 +206,7 @@ medianCI <- function(x,
     conf.level <- 1 - 2 * (1 - conf.level)
   
   dots <- list(...)
-  boot_args <- .extractBootArgs(dots)
+  boot_args <- .extractBootArgs(dots, n = length(x))
   
   if (!(boot_args$type %in% c("norm", "basic", "perc", "bca"))) {
     warning(gettextf("bootstrap type '%s' is not supported", boot_args$type))
@@ -205,7 +229,8 @@ medianCI <- function(x,
   res <- boot::boot.ci(
     boot.out = boot.med,
     conf     = conf.level,
-    type     = boot_args$type
+    type     = boot_args$type,
+    L        = .bootInfluence(boot.med, boot_args$type)
   )
   
   # by name, not res[[4]]: boot.ci() drops a component it cannot compute

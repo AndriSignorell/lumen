@@ -211,7 +211,9 @@ Other ci.proportion:
 \code{\link[=binomPairedDiffCI]{binomPairedDiffCI()}},
 \code{\link[=binomRatioCI]{binomRatioCI()}},
 \code{\link[=hyperCI]{hyperCI()}},
-\code{\link[=multinomCI]{multinomCI()}}
+\code{\link[=multinomCI]{multinomCI()}},
+\code{\link[=prevCI]{prevCI()}},
+\code{\link[=stdRateCI]{stdRateCI()}}
 }
 \concept{binary-outcome}
 \concept{ci.proportion}

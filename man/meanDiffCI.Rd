@@ -31,7 +31,8 @@ be analogue to a hypothesis of \code{"greater"} in a \code{t.test}.}
 \item{method}{a vector of character strings representing the type of
 intervals required. The value should be any subset of the values
 \code{"classic"}, \code{"boot"}. Bootstrap type can be provided by the dots.
-See \code{\link[boot:boot.ci]{boot::boot.ci()}}.}
+See \code{\link[boot:boot.ci]{boot::boot.ci()}}. The default is \code{"bca"}, or \code{"perc"} if there are more
+observations than replicates \code{R}.}
 
 \item{paired}{a logical indicating whether you want confidence intervals for
 a paired design. Defaults to \code{FALSE}.}
@@ -97,6 +98,7 @@ with(mtcars, with(split(mpg, am),
 Other ci.location:
 \code{\link[=meanCI]{meanCI()}},
 \code{\link[=meanCIn]{meanCIn()}},
+\code{\link[=meanRatioCI]{meanRatioCI()}},
 \code{\link[=medianCI]{medianCI()}},
 \code{\link[=medianDiffCI]{medianDiffCI()}},
 \code{\link[=quantileCI]{quantileCI()}},

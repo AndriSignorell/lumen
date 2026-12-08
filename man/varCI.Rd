@@ -26,7 +26,8 @@ would be analogue to a hypothesis of \code{"greater"} in a \code{t.test}.}
 \item{method}{vector of character strings representing the type of intervals
 required.  The value should be any subset of the values \code{"classic"},
 \code{"bonett"}, \code{"norm"}, \code{"boot"}. Bootstrap type can be set by
-the ... arguments.  See \code{\link[boot:boot.ci]{boot::boot.ci()}}.}
+the ... arguments, see \code{\link[boot:boot.ci]{boot::boot.ci()}}. The default is \code{"bca"}, or
+\code{"perc"} if there are more observations than replicates \code{R}.}
 
 \item{na.rm}{logical. Should missing values be removed? Defaults to FALSE.}
 

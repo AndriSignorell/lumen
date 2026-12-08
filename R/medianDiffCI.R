@@ -36,7 +36,8 @@
 #'   be analogue to a hypothesis of `"greater"` in a `t.test`.
 #' @param method a character string, either `"bonett-price"` (default) or
 #'   `"boot"`. The bootstrap type can be provided by the dots, see
-#'   [boot::boot.ci()].
+#'   [boot::boot.ci()]. The default is `"bca"`, or `"perc"` if there are more
+#'   observations than replicates `R`.
 #' @param paired a logical indicating whether `x` and `y` are paired.
 #'   Defaults to `FALSE`. Requires `method = "boot"`.
 #' @param na.rm logical. Should missing values be removed? Defaults to
@@ -182,7 +183,8 @@ medianDiffCI <- function(x,
 #' @keywords internal
 .medianDiffCI.boot <- function(x, y, conf.level, paired = FALSE, ...) {
 
-  args <- .extractBootArgs(list(...))
+  args <- .extractBootArgs(list(...),
+                           n = if (paired) length(x) else length(x) + length(y))
 
   if (args$type == "stud")
     stop("bootstrap type 'stud' is not supported by medianDiffCI(): ",
@@ -218,7 +220,8 @@ medianDiffCI <- function(x,
     )
   }
 
-  ci <- boot::boot.ci(boot.fun, conf = conf.level, type = args$type)
+  ci <- boot::boot.ci(boot.fun, conf = conf.level, type = args$type,
+                      L = .bootInfluence(boot.fun, args$type))
 
   # by name, not ci[[4]]: boot.ci() drops a component it cannot compute
   bnd <- .bootCIBounds(ci, args$type)

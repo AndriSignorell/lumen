@@ -46,6 +46,7 @@ reference:
   - meanCI
   - meanCIn
   - meanDiffCI
+  - meanRatioCI
   - medianDiffCI
   - medianCI
   - quantileCI
@@ -62,10 +63,12 @@ reference:
   - binomRatioCI
   - hyperCI
   - multinomCI
+  - prevCI
   # ci.rate -- Poisson rates
   - poissonCI
   - poissonDiffCI
   - poissonRatioCI
+  - stdRateCI
   # ci.correlation -- Correlation
   - corCI
   # ci.variance -- Dispersion and variance
@@ -185,9 +188,15 @@ reference:
   - extreme-value-moments
   # distributions.general -- General and multivariate distributions
   - dpqr-benford
+  - dpqr-betabinom
   - dpqr-dirichlet
+  - dpqr-gb2
+  - dpqr-gengamma
   - dpqr-gompertz
   - dpqr-tri
+  # distributions.modified -- Modifications of any distribution
+  - dpqr-trunc
+  - dpqr-zinfl
   # distributions.extreme -- Extreme-value distributions
   - dpqr-extreme
   - dpqr-frechet

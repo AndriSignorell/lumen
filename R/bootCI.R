@@ -17,8 +17,9 @@
 #' @param R number of bootstrap replicates, a single positive whole number.
 #' @param ... further arguments. The bootstrap options are taken out first,
 #' as in the other interval functions of the package: `type`, the interval
-#' type passed to [boot::boot.ci()], one of `"bca"` (default), `"perc"`,
-#' `"basic"`, `"norm"` or `"stud"`, and `parallel` and `ncpus`, passed to
+#' type passed to [boot::boot.ci()], one of `"bca"`, `"perc"`,
+#' `"basic"`, `"norm"` or `"stud"` (default is `"bca"`, or `"perc"` if there are
+#' more observations than replicates `R`), and `parallel` and `ncpus`, passed to
 #' [boot::boot()]. Everything else is passed to `FUN`.
 #'
 #' @details
@@ -74,7 +75,7 @@ bootCI <- function(x, y=NULL, FUN, conf.level = 0.95,
   nms <- names(dots)
   if (is.null(nms)) nms <- rep("", length(dots))
   isBoot   <- nms %in% .bootArgNames
-  bootArgs <- .extractBootArgs(c(list(R = R), dots[isBoot]))
+  bootArgs <- .extractBootArgs(c(list(R = R), dots[isBoot]), n = NROW(x))
   dots     <- dots[!isBoot]
 
   if (sides != "two.sided") {
@@ -95,7 +96,8 @@ bootCI <- function(x, y=NULL, FUN, conf.level = 0.95,
   boot.fun <- boot::boot(x, stat, R = bootArgs$R,
                          parallel = bootArgs$parallel, ncpus = bootArgs$ncpus)
 
-  ci <- boot::boot.ci(boot.fun, conf = conf.level, type = bootArgs$type)
+  ci <- boot::boot.ci(boot.fun, conf = conf.level, type = bootArgs$type,
+                      L = .bootInfluence(boot.fun, bootArgs$type))
 
   # by name, not ci[[4]]: a dropped component ('stud' without variances)
   # made the positional access fail with "subscript out of bounds"

@@ -37,9 +37,8 @@
 #' Supported arguments are `type` (`"norm"`, `"basic"`,
 #' `"stud"`, `"perc"`, `"bca"`), `parallel` and the number
 #' of bootstrap replicates `R`. If not defined those will be set to their
-#' defaults, being `"basic"` for `type`, option
-#' `"boot.parallel"` (and if that is not set, `"no"`) for
-#' `parallel` and `999` for `R`.
+#' defaults, being `"bca"` for `type` (`"perc"` if there are more
+#' observations than replicates), `"no"` for `parallel` and `999` for `R`.
 #'
 #' @return A named numeric vector with elements:
 #' \describe{
@@ -248,7 +247,7 @@ meanCI <- function(x,
   # see:
   # http://www.psychology.mcmaster.ca/bennett/boot09/percentileT.pdf
 
-  args <- .extractBootArgs(list(...))
+  args <- .extractBootArgs(list(...), n = length(x))
 
   # we need separate functions for trimmed means and normal means
   if (trim != 0) {
@@ -316,7 +315,8 @@ meanCI <- function(x,
   ci <- boot::boot.ci(
     boot.fun,
     conf = conf.level,
-    type = args$type
+    type = args$type,
+    L    = .bootInfluence(boot.fun, args$type)
   )
 
   # by name, not ci[[4]]: boot.ci() drops a component it cannot compute

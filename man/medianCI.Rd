@@ -8,9 +8,10 @@ medianCI(
   x,
   conf.level = 0.95,
   sides = c("two.sided", "left", "right"),
-  method = c("exact", "boot", "hd"),
+  method = c("exact", "boot", "hd", "woodruff"),
   na.rm = FALSE,
-  ...
+  ...,
+  weights = NULL
 )
 }
 \arguments{
@@ -24,8 +25,8 @@ interval, must be one of \code{"two.sided"} (default), \code{"left"} or
 be analogue to a hypothesis of \code{"greater"} in a \code{t.test}.}
 
 \item{method}{defining the type of interval that should be calculated (one
-out of \code{"exact"}, \code{"boot"}, \code{"hd"}). Default is \code{"exact"}. See
-Details.}
+out of \code{"exact"}, \code{"boot"}, \code{"hd"}, \code{"woodruff"}). Default is \code{"exact"},
+with \code{weights} it is \code{"woodruff"}. See Details.}
 
 \item{na.rm}{logical. Should missing values be removed? Defaults to
 \code{FALSE}.}
@@ -34,6 +35,9 @@ Details.}
 the type of bootstrap confidence interval can be defined via this. The
 defaults are \code{R=999} and \code{type="bca"} for \code{method = "boot"}, \code{type="perc"}
 for \code{method = "hd"}.}
+
+\item{weights}{optional numeric vector of non-negative sampling weights,
+as long as \code{x}. See \code{\link[=quantileCI]{quantileCI()}}.}
 }
 \value{
 A named numeric vector with elements:
@@ -50,9 +54,11 @@ Calculate the confidence interval for the median.
 The \code{"exact"} method is the way SAS is said to calculate the confidence
 interval. This is also implemented in \code{\link[=signTest]{signTest()}}. The boot
 confidence interval type is calculated by means of \code{\link[boot:boot.ci]{boot::boot.ci()}}
-with default type \code{"bca"}.\cr \code{method = "hd"} reports the
+with default type \code{"bca"}, or \code{"perc"} if there are more observations than
+replicates \code{R}.\cr \code{method = "hd"} reports the
 Harrell-Davis estimate of the median with a percentile bootstrap
-interval, see \code{\link[=quantileCI]{quantileCI()}}. \cr Use \code{\link[=sapply]{sapply()}},
+interval, see \code{\link[=quantileCI]{quantileCI()}}. \cr With \code{weights} the weighted median and
+its Woodruff interval are reported, see \code{\link[=quantileCI]{quantileCI()}}. \cr Use \code{\link[=sapply]{sapply()}},
 resp.\code{\link[=apply]{apply()}}, to get the confidence intervals from a data.frame
 or from a matrix.
 }
@@ -84,6 +90,9 @@ medianCI(x, method="boot", sides="right")
 # Harrell-Davis median
 medianCI(x, method="hd")
 
+# sampling weights
+medianCI(x, weights=runif(length(x), 1, 10))
+
 
 }
 \seealso{
@@ -94,6 +103,7 @@ Other ci.location:
 \code{\link[=meanCI]{meanCI()}},
 \code{\link[=meanCIn]{meanCIn()}},
 \code{\link[=meanDiffCI]{meanDiffCI()}},
+\code{\link[=meanRatioCI]{meanRatioCI()}},
 \code{\link[=medianDiffCI]{medianDiffCI()}},
 \code{\link[=quantileCI]{quantileCI()}},
 \code{\link[=sumCI]{sumCI()}}

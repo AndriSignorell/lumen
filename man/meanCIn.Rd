@@ -55,6 +55,7 @@ meanCIn(ci=c(25, 27), sd=5)
 Other ci.location:
 \code{\link[=meanCI]{meanCI()}},
 \code{\link[=meanDiffCI]{meanDiffCI()}},
+\code{\link[=meanRatioCI]{meanRatioCI()}},
 \code{\link[=medianCI]{medianCI()}},
 \code{\link[=medianDiffCI]{medianDiffCI()}},
 \code{\link[=quantileCI]{quantileCI()}},

@@ -18,7 +18,8 @@
 #' @param method vector of character strings representing the type of intervals
 #' required.  The value should be any subset of the values `"classic"`,
 #' `"bonett"`, `"norm"`, `"boot"`. Bootstrap type can be set by
-#' the ... arguments.  See [boot::boot.ci()].
+#' the ... arguments, see [boot::boot.ci()]. The default is `"bca"`, or
+#' `"perc"` if there are more observations than replicates `R`.
 #' @param na.rm logical. Should missing values be removed? Defaults to FALSE.
 #' @param \dots further arguments, can be used to provide further arguments to
 #' the boot function.
@@ -164,7 +165,7 @@ varCI <- function(x,
 #' @keywords internal
 .varCI.boot <- function(x, conf.level, ...) {
   
-  args <- .extractBootArgs(list(...))
+  args <- .extractBootArgs(list(...), n = length(x))
   
   boot.fun <- boot::boot(
     x,
@@ -178,7 +179,8 @@ varCI <- function(x,
   ci <- boot::boot.ci(
     boot.fun,
     conf = conf.level,
-    type = args$type
+    type = args$type,
+    L    = .bootInfluence(boot.fun, args$type)
   )
   
   # by name, not ci[[4]]: boot.ci() drops a component it cannot compute

@@ -160,7 +160,9 @@ Other ci.proportion:
 \code{\link[=binomDiffCI]{binomDiffCI()}},
 \code{\link[=binomRatioCI]{binomRatioCI()}},
 \code{\link[=hyperCI]{hyperCI()}},
-\code{\link[=multinomCI]{multinomCI()}}
+\code{\link[=multinomCI]{multinomCI()}},
+\code{\link[=prevCI]{prevCI()}},
+\code{\link[=stdRateCI]{stdRateCI()}}
 }
 \concept{ci.proportion}
 \concept{confidence-interval}

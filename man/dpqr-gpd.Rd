@@ -53,6 +53,10 @@ parameters \eqn{`loc` = a}, \eqn{`scale` = b} and
 \eqn{`shape` = s} is \deqn{G(z) = 1 - \{1+s(z-a)/b\}^{-1/s}}{ G(z) = 1
 - {1+s(z-a)/b}^(-1/s)} for \eqn{1+s(z-a)/b > 0} and \eqn{z > a}, where
 \eqn{b > 0}.  If \eqn{s = 0} the distribution is defined by continuity.
+
+The Lomax or Pareto II distribution with shape \eqn{\alpha}{alpha} and scale
+\eqn{\lambda}{lambda} is the special case \code{loc = 0}, \code{scale = lambda/alpha},
+\code{shape = 1/alpha}.
 }
 \note{
 Based on code by Alec Stephenson previously published in
