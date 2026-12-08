@@ -8,6 +8,8 @@ their parameters.
 ``` r
 mbinom(size, prob)
 
+mbetabinom(size, prob, rho = 0)
+
 mpois(lambda)
 
 mgeom(prob)
@@ -23,12 +25,17 @@ mbenford(nDigits = 1)
 
 - size:
 
-  number of trials (binomial, negative binomial).
+  number of trials (binomial, beta-binomial, negative binomial).
 
 - prob:
 
-  probability of success on each trial (binomial, geometric, negative
-  binomial).
+  probability of success on each trial (binomial, beta-binomial,
+  geometric, negative binomial).
+
+- rho:
+
+  intraclass correlation (beta-binomial), see
+  [`dbetabinom()`](dpqr-betabinom.md).
 
 - lambda:
 
@@ -61,18 +68,19 @@ A named numeric vector with elements `mean` and `variance`.
 |----|----|----|
 | **Distribution` `** | **Mean` `** | **Variance** |
 | Binomial | \\np\\ | \\np(1-p)\\ |
+| Beta-binomial | \\np\\ | \\np(1-p)\[1 + (n-1)\rho\]\\ |
 | Poisson | \\\lambda\\ | \\\lambda\\ |
 | Geometric | \\\frac{1-p}{p}\\ | \\\frac{1-p}{p^2}\\ |
 | Negative binomial | \\\frac{r(1-p)}{p}\\ | \\\frac{r(1-p)}{p^2}\\ |
 | Hypergeometric | \\\frac{km}{N}\\ | \\\frac{km}{N}\frac{n}{N}\frac{N-k}{N-1}\\ |
 | Benford | \\\sum_d d\log\_{10}\left(1 + \frac{1}{d}\right)\\ | \\\sum_d d^2\log\_{10}\left(1 + \frac{1}{d}\right) - \mu^2\\ |
 
-For the binomial distribution, \\n\\ = `size`; for the negative binomial
-distribution, \\r\\ = `size`; and for the hypergeometric distribution,
-\\N = m + n\\. For Benford's distribution, the sum runs over \\d \in
-\\1,\ldots,9\\\\ for `nDigits = 1` and \\d \in \\10,\ldots,99\\\\ for
-`nDigits = 2`. As there is no closed-form solution, the moments are
-computed numerically.
+For the binomial and beta-binomial distribution, \\n\\ = `size`; for the
+negative binomial distribution, \\r\\ = `size`; and for the
+hypergeometric distribution, \\N = m + n\\. For Benford's distribution,
+the sum runs over \\d \in \\1,\ldots,9\\\\ for `nDigits = 1` and \\d \in
+\\10,\ldots,99\\\\ for `nDigits = 2`. As there is no closed-form
+solution, the moments are computed numerically.
 
 ## References
 
@@ -97,6 +105,9 @@ Univariate Distributions*, Vol. 2. Wiley.
 mbinom(size = 10, prob = 0.5)
 #>     mean variance 
 #>      5.0      2.5 
+mbetabinom(size = 10, prob = 0.5, rho = 0.1)
+#>     mean variance 
+#>     5.00     4.75 
 mpois(lambda = 3)
 #>     mean variance 
 #>        3        3 

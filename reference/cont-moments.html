@@ -15,7 +15,7 @@ their parameters."><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,7 +67,11 @@ their parameters.</p>
 <span></span>
 <span><span class="fu">mf</span><span class="op">(</span><span class="va">df1</span>, <span class="va">df2</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">mtri</span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">1</span>, mode <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">mtri</span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">1</span>, mode <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">mgb2</span><span class="op">(</span>shape1 <span class="op">=</span> <span class="fl">1</span>, scale <span class="op">=</span> <span class="fl">1</span>, shape2 <span class="op">=</span> <span class="fl">1</span>, shape3 <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">mgengamma</span><span class="op">(</span>mu <span class="op">=</span> <span class="fl">0</span>, sigma <span class="op">=</span> <span class="fl">1</span>, shape <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -87,7 +91,8 @@ their parameters.</p>
 
 
 <dt id="arg-shape">shape<a class="anchor" aria-label="anchor" href="#arg-shape"></a></dt>
-<dd><p>shape parameter of the gamma distribution.</p></dd>
+<dd><p>shape parameter of the gamma and the generalized gamma
+distribution.</p></dd>
 
 
 <dt id="arg-meanlog-sdlog">meanlog, sdlog<a class="anchor" aria-label="anchor" href="#arg-meanlog-sdlog"></a></dt>
@@ -97,7 +102,7 @@ their parameters.</p>
 
 <dt id="arg-shape-shape-">shape1, shape2<a class="anchor" aria-label="anchor" href="#arg-shape-shape-"></a></dt>
 <dd><p>shape parameters of the beta distribution
-(\(\alpha\) and \(\beta\)).</p></dd>
+(\(\alpha\) and \(\beta\)), and of the GB2 distribution.</p></dd>
 
 
 <dt id="arg-df">df<a class="anchor" aria-label="anchor" href="#arg-df"></a></dt>
@@ -120,6 +125,16 @@ their parameters.</p>
 <dt id="arg-mode">mode<a class="anchor" aria-label="anchor" href="#arg-mode"></a></dt>
 <dd><p>mode of the triangular distribution.</p></dd>
 
+
+<dt id="arg-scale-shape-">scale, shape3<a class="anchor" aria-label="anchor" href="#arg-scale-shape-"></a></dt>
+<dd><p>scale and third shape parameter of the GB2
+distribution, see <code><a href="dpqr-gb2.html">dgb2()</a></code>.</p></dd>
+
+
+<dt id="arg-mu-sigma">mu, sigma<a class="anchor" aria-label="anchor" href="#arg-mu-sigma"></a></dt>
+<dd><p>location and scale parameter of the generalized gamma
+distribution, see <code><a href="dpqr-gengamma.html">dgengamma()</a></code>.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -132,7 +147,14 @@ their parameters.</p>
 <table class="table table"><tr><td><strong>Distribution <code>    </code> </strong></td><td><strong>Mean <code>               </code></strong></td><td>**Variance   **</td></tr><tr><td>Normal</td><td>\(\mu\)</td><td>\(\sigma^2\)</td></tr><tr><td>Exponential</td><td>\(\frac{1}{\lambda}\)</td><td>\(\frac{1}{\lambda^2}\)</td></tr><tr><td>Gamma</td><td>\(\frac{\alpha}{\beta}\)</td><td>\(\frac{\alpha}{\beta^2}\)</td></tr><tr><td>Log-normal</td><td>\(\exp(\mu_{log} + \frac{1}{2}\sigma_{log}^2)\)</td><td>\((\exp(\sigma_{log}^2) - 1)
       \exp(2\mu_{log} + \sigma_{log}^2)\)</td></tr><tr><td>Beta</td><td>\(\frac{\alpha}{\alpha + \beta}\)</td><td>\(\frac{\alpha\beta}
       {(\alpha+\beta)^2(\alpha+\beta+1)}\)</td></tr><tr><td>Chi-squared</td><td>\(\nu\)</td><td>\(2\nu\)</td></tr><tr><td>t-distribution</td><td>\(0 \quad (\nu &gt; 1)\)</td><td>\(\frac{\nu}{\nu-2} \quad (\nu &gt; 2)\)</td></tr><tr><td>F-distribution</td><td>\(\frac{n_2}{n_2-2} \quad (n_2 &gt; 2)\)</td><td>\(\frac{2n_2^2(n_1+n_2-2)}
-      {n_1(n_2-2)^2(n_2-4)} \quad (n_2 &gt; 4)\)</td></tr><tr><td>Triangular</td><td>\(\frac{a + b + c}{3}\)</td><td>\(\frac{a^2 + b^2 + c^2 - ab - ac - bc}{18}\)</td></tr><tr><td></td><td>where \(a\) = <code>min</code>, \(b\) = <code>max</code> and \(c\) = <code>mode</code></td><td></td></tr></table></div>
+      {n_1(n_2-2)^2(n_2-4)} \quad (n_2 &gt; 4)\)</td></tr><tr><td>Triangular</td><td>\(\frac{a + b + c}{3}\)</td><td>\(\frac{a^2 + b^2 + c^2 - ab - ac - bc}{18}\)</td></tr><tr><td></td><td>where \(a\) = <code>min</code>, \(b\) = <code>max</code> and \(c\) = <code>mode</code></td><td></td></tr></table><p>The moments of the GB2 distribution with \(a\) = <code>shape1</code>, \(b\) =
+<code>scale</code>, \(p\) = <code>shape2</code> and \(q\) = <code>shape3</code> are
+$$E(X^k) = b^k\,\frac{B(p + k/a,\, q - k/a)}{B(p, q)}, \quad k &lt; aq$$
+and those of the generalized gamma distribution with \(Q\) = <code>shape</code> and
+\(m = Q^{-2}\)
+$$E(X^k) = e^{k\mu}\,\frac{\Gamma(m + k\sigma/Q)}{\Gamma(m)}\,
+  m^{-k\sigma/Q}, \quad k\sigma Q &gt; -1$$</p>
+    </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Casella, G. and Berger, R. L. (2002) <em>Statistical Inference</em>.
@@ -182,6 +204,12 @@ Duxbury.</p>
 <span class="r-in"><span><span class="fu">mtri</span><span class="op">(</span>min <span class="op">=</span> <span class="fl">2</span>, max <span class="op">=</span> <span class="fl">10</span>, mode <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     mean variance </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5.333333 2.888889 </span>
+<span class="r-in"><span><span class="fu">mgb2</span><span class="op">(</span>shape1 <span class="op">=</span> <span class="fl">2</span>, scale <span class="op">=</span> <span class="fl">1</span>, shape2 <span class="op">=</span> <span class="fl">0.8</span>, shape3 <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      mean  variance </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.8698346 0.8433878 </span>
+<span class="r-in"><span><span class="fu">mgengamma</span><span class="op">(</span>mu <span class="op">=</span> <span class="fl">1</span>, sigma <span class="op">=</span> <span class="fl">0.8</span>, shape <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     mean variance </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3.034610 6.107885 </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

@@ -38,8 +38,10 @@ varCI(
   vector of character strings representing the type of intervals
   required. The value should be any subset of the values `"classic"`,
   `"bonett"`, `"norm"`, `"boot"`. Bootstrap type can be set by the ...
-  arguments. See
-  [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html).
+  arguments, see
+  [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html). The
+  default is `"bca"`, or `"perc"` if there are more observations than
+  replicates `R`.
 
 - na.rm:
 

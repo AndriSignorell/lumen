@@ -123,7 +123,8 @@ inference, *J.Am. Stat. Assoc.* 22 (1927) 209-212.
 Other ci.proportion: [`binomCI()`](binomCI.md),
 [`binomDiffCI()`](binomDiffCI.md),
 [`binomPairedDiffCI()`](binomPairedDiffCI.md),
-[`binomRatioCI()`](binomRatioCI.md), [`hyperCI()`](hyperCI.md)
+[`binomRatioCI()`](binomRatioCI.md), [`hyperCI()`](hyperCI.md),
+[`prevCI()`](prevCI.md), [`stdRateCI()`](stdRateCI.md)
 
 ## Examples
 

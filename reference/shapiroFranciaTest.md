@@ -88,13 +88,13 @@ shapiroFranciaTest(rnorm(100, mean = 5, sd = 3))
 #>  Shapiro-Francia normality test
 #> 
 #> data:  rnorm(100, mean = 5, sd = 3)
-#> W = 0.99514, p-value = 0.9466
+#> W = 0.992, p-value = 0.7349
 #> 
 shapiroFranciaTest(runif(100, min = 2, max = 4))
 #> 
 #>  Shapiro-Francia normality test
 #> 
 #> data:  runif(100, min = 2, max = 4)
-#> W = 0.94403, p-value = 0.0006466
+#> W = 0.9294, p-value = 0.0001182
 #> 
 ```

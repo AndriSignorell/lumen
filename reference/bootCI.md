@@ -53,8 +53,9 @@ bootCI(
   the other interval functions of the package: `type`, the interval type
   passed to
   [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html), one of
-  `"bca"` (default), `"perc"`, `"basic"`, `"norm"` or `"stud"`, and
-  `parallel` and `ncpus`, passed to
+  `"bca"`, `"perc"`, `"basic"`, `"norm"` or `"stud"` (default is
+  `"bca"`, or `"perc"` if there are more observations than replicates
+  `R`), and `parallel` and `ncpus`, passed to
   [`boot::boot()`](https://rdrr.io/pkg/boot/man/boot.html). Everything
   else is passed to `FUN`.
 

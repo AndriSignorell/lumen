@@ -151,7 +151,8 @@ corresponding test
 
 Other ci.proportion: [`binomCI()`](binomCI.md),
 [`binomDiffCI()`](binomDiffCI.md), [`binomRatioCI()`](binomRatioCI.md),
-[`hyperCI()`](hyperCI.md), [`multinomCI()`](multinomCI.md)
+[`hyperCI()`](hyperCI.md), [`multinomCI()`](multinomCI.md),
+[`prevCI()`](prevCI.md), [`stdRateCI()`](stdRateCI.md)
 
 ## Examples
 

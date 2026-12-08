@@ -23,6 +23,10 @@ mt(df)
 mf(df1, df2)
 
 mtri(min = 0, max = 1, mode = 0.5)
+
+mgb2(shape1 = 1, scale = 1, shape2 = 1, shape3 = 1)
+
+mgengamma(mu = 0, sigma = 1, shape = 1)
 ```
 
 ## Arguments
@@ -41,7 +45,7 @@ mtri(min = 0, max = 1, mode = 0.5)
 
 - shape:
 
-  shape parameter of the gamma distribution.
+  shape parameter of the gamma and the generalized gamma distribution.
 
 - meanlog, sdlog:
 
@@ -50,7 +54,8 @@ mtri(min = 0, max = 1, mode = 0.5)
 
 - shape1, shape2:
 
-  shape parameters of the beta distribution (\\\alpha\\ and \\\beta\\).
+  shape parameters of the beta distribution (\\\alpha\\ and \\\beta\\),
+  and of the GB2 distribution.
 
 - df:
 
@@ -72,6 +77,16 @@ mtri(min = 0, max = 1, mode = 0.5)
 
   mode of the triangular distribution.
 
+- scale, shape3:
+
+  scale and third shape parameter of the GB2 distribution, see
+  [`dgb2()`](dpqr-gb2.md).
+
+- mu, sigma:
+
+  location and scale parameter of the generalized gamma distribution,
+  see [`dgengamma()`](dpqr-gengamma.md).
+
 ## Value
 
 A named numeric vector with elements `mean` and `variance`. Returns `NA`
@@ -92,6 +107,13 @@ where moments do not exist.
 | F-distribution | \\\frac{n_2}{n_2-2} \quad (n_2 \> 2)\\ | \\\frac{2n_2^2(n_1+n_2-2)} {n_1(n_2-2)^2(n_2-4)} \quad (n_2 \> 4)\\ |
 | Triangular | \\\frac{a + b + c}{3}\\ | \\\frac{a^2 + b^2 + c^2 - ab - ac - bc}{18}\\ |
 |  | where \\a\\ = `min`, \\b\\ = `max` and \\c\\ = `mode` |  |
+
+The moments of the GB2 distribution with \\a\\ = `shape1`, \\b\\ =
+`scale`, \\p\\ = `shape2` and \\q\\ = `shape3` are \$\$E(X^k) =
+b^k\\\frac{B(p + k/a,\\ q - k/a)}{B(p, q)}, \quad k \< aq\$\$ and those
+of the generalized gamma distribution with \\Q\\ = `shape` and \\m =
+Q^{-2}\\ \$\$E(X^k) = e^{k\mu}\\\frac{\Gamma(m +
+k\sigma/Q)}{\Gamma(m)}\\ m^{-k\sigma/Q}, \quad k\sigma Q \> -1\$\$
 
 ## References
 
@@ -148,4 +170,10 @@ mtri(min = 0, max = 1, mode = 0.5)
 mtri(min = 2, max = 10, mode = 4)
 #>     mean variance 
 #> 5.333333 2.888889 
+mgb2(shape1 = 2, scale = 1, shape2 = 0.8, shape3 = 1.5)
+#>      mean  variance 
+#> 0.8698346 0.8433878 
+mgengamma(mu = 1, sigma = 0.8, shape = 0.5)
+#>     mean variance 
+#> 3.034610 6.107885 
 ```

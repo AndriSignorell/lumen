@@ -17,7 +17,7 @@ both, normal and trimmed means."><meta property="og:image" content="/logo.png"><
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -116,9 +116,8 @@ stripped before the computation proceeds. Defaults to FALSE.</p></dd>
 Supported arguments are <code>type</code> (<code>"norm"</code>, <code>"basic"</code>,
 <code>"stud"</code>, <code>"perc"</code>, <code>"bca"</code>), <code>parallel</code> and the number
 of bootstrap replicates <code>R</code>. If not defined those will be set to their
-defaults, being <code>"basic"</code> for <code>type</code>, option
-<code>"boot.parallel"</code> (and if that is not set, <code>"no"</code>) for
-<code>parallel</code> and <code>999</code> for <code>R</code>.</p></dd>
+defaults, being <code>"bca"</code> for <code>type</code> (<code>"perc"</code> if there are more
+observations than replicates), <code>"no"</code> for <code>parallel</code> and <code>999</code> for <code>R</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -155,6 +154,7 @@ testing</em> Elsevier Academic Press</p>
 <p>Other ci.location:
 <code><a href="meanCIn.html">meanCIn()</a></code>,
 <code><a href="meanDiffCI.html">meanDiffCI()</a></code>,
+<code><a href="meanRatioCI.html">meanRatioCI()</a></code>,
 <code><a href="medianCI.html">medianCI()</a></code>,
 <code><a href="medianDiffCI.html">medianDiffCI()</a></code>,
 <code><a href="quantileCI.html">quantileCI()</a></code>,

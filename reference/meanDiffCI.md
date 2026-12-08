@@ -45,7 +45,9 @@ meanDiffCI(
   a vector of character strings representing the type of intervals
   required. The value should be any subset of the values `"classic"`,
   `"boot"`. Bootstrap type can be provided by the dots. See
-  [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html).
+  [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html). The
+  default is `"bca"`, or `"perc"` if there are more observations than
+  replicates `R`.
 
 - paired:
 
@@ -103,8 +105,9 @@ per-replicate variance estimate, so requesting it raises an error.
 [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html)
 
 Other ci.location: [`meanCI()`](meanCI.md), [`meanCIn()`](meanCIn.md),
-[`medianCI()`](medianCI.md), [`medianDiffCI()`](medianDiffCI.md),
-[`quantileCI()`](quantileCI.md), [`sumCI()`](sumCI.md)
+[`meanRatioCI()`](meanRatioCI.md), [`medianCI()`](medianCI.md),
+[`medianDiffCI()`](medianDiffCI.md), [`quantileCI()`](quantileCI.md),
+[`sumCI()`](sumCI.md)
 
 ## Examples
 

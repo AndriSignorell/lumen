@@ -17,7 +17,7 @@ Bonett and Price or with the bootstrap."><meta property="og:image" content="/log
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,7 +92,8 @@ be analogue to a hypothesis of <code>"greater"</code> in a <code>t.test</code>.<
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>a character string, either <code>"bonett-price"</code> (default) or
 <code>"boot"</code>. The bootstrap type can be provided by the dots, see
-<code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code>.</p></dd>
+<code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code>. The default is <code>"bca"</code>, or <code>"perc"</code> if there are more
+observations than replicates <code>R</code>.</p></dd>
 
 
 <dt id="arg-paired">paired<a class="anchor" aria-label="anchor" href="#arg-paired"></a></dt>
@@ -164,6 +165,7 @@ Computation and Simulation</em> <strong>72</strong>(2), 119–124.
 <code><a href="meanCI.html">meanCI()</a></code>,
 <code><a href="meanCIn.html">meanCIn()</a></code>,
 <code><a href="meanDiffCI.html">meanDiffCI()</a></code>,
+<code><a href="meanRatioCI.html">meanRatioCI()</a></code>,
 <code><a href="medianCI.html">medianCI()</a></code>,
 <code><a href="quantileCI.html">quantileCI()</a></code>,
 <code><a href="sumCI.html">sumCI()</a></code></p></div>

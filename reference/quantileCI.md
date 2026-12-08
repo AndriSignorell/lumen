@@ -12,10 +12,11 @@ quantileCI(
   x,
   conf.level = 0.95,
   sides = c("two.sided", "left", "right"),
-  method = c("exact", "boot", "hd"),
+  method = c("exact", "boot", "hd", "woodruff"),
   probs = seq(0, 1, 0.25),
   na.rm = FALSE,
-  ...
+  ...,
+  weights = NULL
 )
 ```
 
@@ -39,7 +40,8 @@ quantileCI(
 - method:
 
   defining the type of interval that should be calculated (one out of
-  `"exact"`, `"boot"`, `"hd"`). Default is `"exact"`. See Details.
+  `"exact"`, `"boot"`, `"hd"`, `"woodruff"`). Default is `"exact"`, with
+  `weights` it is `"woodruff"`. See Details.
 
 - probs:
 
@@ -57,6 +59,11 @@ quantileCI(
   `parallel` and `ncpus`. See
   [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html) for
   details.
+
+- weights:
+
+  optional numeric vector of non-negative sampling weights, as long as
+  `x`. See Details.
 
 ## Value
 
@@ -77,7 +84,9 @@ A numeric matrix with one row per element of `probs` and columns:
   upper confidence interval bound.
 
 For the `"exact"` method, the attribute `conf.level` reports the
-achieved coverage (which may differ from the requested level).
+achieved coverage (which may differ from the requested level). With
+`weights` the attribute `nEff` holds the effective sample size for each
+element of `probs` (method `"woodruff"` only).
 
 ## Details
 
@@ -86,7 +95,8 @@ quantiles for the interval whose coverage is closest to, but not below,
 `conf.level`; the achieved coverage is reported.  
 The boot confidence interval type is calculated by means of
 [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html) with
-default type `"bca"`.
+default type `"bca"`, or `"perc"` if there are more observations than
+replicates `R`.
 
 `method = "hd"` uses the Harrell-Davis estimator (Harrell & Davis 1982)
 instead of the sample quantile, both for the point estimate in `est` and
@@ -101,6 +111,25 @@ once and each resample costs one sort. `type` may be `"perc"` (default),
 the estimate is the sample extreme and no bootstrap interval exists;
 `lci` and `uci` are `NA` there.
 
+With `weights` the estimate is the weighted quantile, i.e. the smallest
+value at which the weighted empirical distribution function reaches
+`probs` (type 2 of
+[`quantile()`](https://rdrr.io/r/stats/quantile.html), averaging at the
+steps). The interval is that of Woodruff (1952): an interval for the
+distribution function at the quantile is translated to the scale of `x`.
+As in the unweighted `"exact"` method the interval for the distribution
+function is the binomial one, with the sample size replaced by the
+effective one. The effective sample size is \\F(1-F)/V\\, with \\V\\ the
+linearized variance of the weighted proportion \\F\\. If the weights are
+unrelated to `x`, this is about Kish's \\(\sum w)^2/\sum w^2\\,
+otherwise it differs between the quantiles. Note that the weights are
+taken as sampling weights, i.e. inverse selection probabilities, and
+only their proportions matter; they are not frequencies. Clusters and
+strata are not accounted for. If the weights have been calibrated to
+known population totals, the interval is mostly somewhat too wide.
+`method = "boot"` resamples the observations together with their
+weights; `"hd"` does not support weights.
+
 ## References
 
 Harrell, F. E. and Davis, C. E. (1982). A new distribution-free quantile
@@ -110,14 +139,19 @@ estimator. *Biometrika*, 69(3), 635–640.
 Wilcox, R. R. (2022) *Introduction to Robust Estimation and Hypothesis
 Testing*, 5th ed. Academic Press.
 
+Woodruff, R. S. (1952). Confidence intervals for medians and other
+position measures. *Journal of the American Statistical Association*,
+47(260), 635-646.
+
 ## See also
 
 `DescToolsX::quantileX`,
 [`quantile()`](https://rdrr.io/r/stats/quantile.html),
 
 Other ci.location: [`meanCI()`](meanCI.md), [`meanCIn()`](meanCIn.md),
-[`meanDiffCI()`](meanDiffCI.md), [`medianCI()`](medianCI.md),
-[`medianDiffCI()`](medianDiffCI.md), [`sumCI()`](sumCI.md)
+[`meanDiffCI()`](meanDiffCI.md), [`meanRatioCI()`](meanRatioCI.md),
+[`medianCI()`](medianCI.md), [`medianDiffCI()`](medianDiffCI.md),
+[`sumCI()`](sumCI.md)
 
 ## Examples
 
@@ -178,4 +212,15 @@ set.seed(1)
 quantileCI(round(x), method = "hd", probs = 0.5, R = 1999)
 #>         est      lci     uci
 #> 50% 19.2698 16.90769 21.3325
+
+# sampling weights
+set.seed(1)
+w <- runif(length(x), 1, 10)
+quantileCI(x, probs = c(0.25, 0.5, 0.75), weights = w)
+#>      est  lci  uci
+#> 25% 15.2 10.4 18.1
+#> 50% 19.2 15.5 22.8
+#> 75% 22.8 21.0 32.4
+#> attr(,"nEff")
+#> [1] 26.22067 26.55635 26.15151
 ```

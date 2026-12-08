@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,9 +52,10 @@
 <span>  <span class="va">x</span>,</span>
 <span>  conf.level <span class="op">=</span> <span class="fl">0.95</span>,</span>
 <span>  sides <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"two.sided"</span>, <span class="st">"left"</span>, <span class="st">"right"</span><span class="op">)</span>,</span>
-<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"boot"</span>, <span class="st">"hd"</span><span class="op">)</span>,</span>
+<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"boot"</span>, <span class="st">"hd"</span>, <span class="st">"woodruff"</span><span class="op">)</span>,</span>
 <span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  <span class="va">...</span></span>
+<span>  <span class="va">...</span>,</span>
+<span>  weights <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -79,8 +80,8 @@ be analogue to a hypothesis of <code>"greater"</code> in a <code>t.test</code>.<
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>defining the type of interval that should be calculated (one
-out of <code>"exact"</code>, <code>"boot"</code>, <code>"hd"</code>). Default is <code>"exact"</code>. See
-Details.</p></dd>
+out of <code>"exact"</code>, <code>"boot"</code>, <code>"hd"</code>, <code>"woodruff"</code>). Default is <code>"exact"</code>,
+with <code>weights</code> it is <code>"woodruff"</code>. See Details.</p></dd>
 
 
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>
@@ -93,6 +94,11 @@ Details.</p></dd>
 the type of bootstrap confidence interval can be defined via this. The
 defaults are <code>R=999</code> and <code>type="bca"</code> for <code>method = "boot"</code>, <code>type="perc"</code>
 for <code>method = "hd"</code>.</p></dd>
+
+
+<dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
+<dd><p>optional numeric vector of non-negative sampling weights,
+as long as <code>x</code>. See <code><a href="quantileCI.html">quantileCI()</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -113,9 +119,11 @@ for <code>method = "hd"</code>.</p></dd>
     <p>The <code>"exact"</code> method is the way SAS is said to calculate the confidence
 interval. This is also implemented in <code><a href="signTest.html">signTest()</a></code>. The boot
 confidence interval type is calculated by means of <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code>
-with default type <code>"bca"</code>.<br><code>method = "hd"</code> reports the
+with default type <code>"bca"</code>, or <code>"perc"</code> if there are more observations than
+replicates <code>R</code>.<br><code>method = "hd"</code> reports the
 Harrell-Davis estimate of the median with a percentile bootstrap
-interval, see <code><a href="quantileCI.html">quantileCI()</a></code>. <br> Use <code><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply()</a></code>,
+interval, see <code><a href="quantileCI.html">quantileCI()</a></code>. <br> With <code>weights</code> the weighted median and
+its Woodruff interval are reported, see <code><a href="quantileCI.html">quantileCI()</a></code>. <br> Use <code><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply()</a></code>,
 resp.<code><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply()</a></code>, to get the confidence intervals from a data.frame
 or from a matrix.</p>
     </div>
@@ -127,6 +135,7 @@ or from a matrix.</p>
 <code><a href="meanCI.html">meanCI()</a></code>,
 <code><a href="meanCIn.html">meanCIn()</a></code>,
 <code><a href="meanDiffCI.html">meanDiffCI()</a></code>,
+<code><a href="meanRatioCI.html">meanRatioCI()</a></code>,
 <code><a href="medianDiffCI.html">medianDiffCI()</a></code>,
 <code><a href="quantileCI.html">quantileCI()</a></code>,
 <code><a href="sumCI.html">sumCI()</a></code></p></div>
@@ -191,6 +200,11 @@ or from a matrix.</p>
 <span class="r-in"><span><span class="fu">medianCI</span><span class="op">(</span><span class="va">x</span>, method<span class="op">=</span><span class="st">"hd"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     median        lci        uci </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -0.0360098 -0.3068852  0.1909695 </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># sampling weights</span></span></span>
+<span class="r-in"><span><span class="fu">medianCI</span><span class="op">(</span><span class="va">x</span>, weights<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      median         lci         uci </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -0.06228575 -0.38984747  0.17706651 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

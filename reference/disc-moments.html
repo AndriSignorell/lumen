@@ -15,7 +15,7 @@ their parameters."><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,6 +53,8 @@ their parameters.</p>
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">mbinom</span><span class="op">(</span><span class="va">size</span>, <span class="va">prob</span><span class="op">)</span></span>
 <span></span>
+<span><span class="fu">mbetabinom</span><span class="op">(</span><span class="va">size</span>, <span class="va">prob</span>, rho <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu">mpois</span><span class="op">(</span><span class="va">lambda</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">mgeom</span><span class="op">(</span><span class="va">prob</span><span class="op">)</span></span>
@@ -69,12 +71,16 @@ their parameters.</p>
 
 
 <dl><dt id="arg-size">size<a class="anchor" aria-label="anchor" href="#arg-size"></a></dt>
-<dd><p>number of trials (binomial, negative binomial).</p></dd>
+<dd><p>number of trials (binomial, beta-binomial, negative binomial).</p></dd>
 
 
 <dt id="arg-prob">prob<a class="anchor" aria-label="anchor" href="#arg-prob"></a></dt>
-<dd><p>probability of success on each trial (binomial, geometric,
-negative binomial).</p></dd>
+<dd><p>probability of success on each trial (binomial,
+beta-binomial, geometric, negative binomial).</p></dd>
+
+
+<dt id="arg-rho">rho<a class="anchor" aria-label="anchor" href="#arg-rho"></a></dt>
+<dd><p>intraclass correlation (beta-binomial), see <code><a href="dpqr-betabinom.html">dbetabinom()</a></code>.</p></dd>
 
 
 <dt id="arg-lambda">lambda<a class="anchor" aria-label="anchor" href="#arg-lambda"></a></dt>
@@ -107,7 +113,7 @@ either <code>1</code> (default, support {1,...,9}) or <code>2</code>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
 
-<table class="table table"><tr><td><strong>Distribution<code>       </code> </strong></td><td><strong>Mean<code>                 </code> </strong></td><td><strong>Variance</strong></td></tr><tr><td>Binomial</td><td>\(np\)</td><td>\(np(1-p)\)</td></tr><tr><td>Poisson</td><td>\(\lambda\)</td><td>\(\lambda\)</td></tr><tr><td>Geometric</td><td>\(\frac{1-p}{p}\)</td><td>\(\frac{1-p}{p^2}\)</td></tr><tr><td>Negative binomial</td><td>\(\frac{r(1-p)}{p}\)</td><td>\(\frac{r(1-p)}{p^2}\)</td></tr><tr><td>Hypergeometric</td><td>\(\frac{km}{N}\)</td><td>\(\frac{km}{N}\frac{n}{N}\frac{N-k}{N-1}\)</td></tr><tr><td>Benford</td><td>\(\sum_d d\log_{10}\left(1 + \frac{1}{d}\right)\)</td><td>\(\sum_d d^2\log_{10}\left(1 + \frac{1}{d}\right) - \mu^2\)</td></tr></table><p>For the binomial distribution, \(n\) = <code>size</code>; for the negative
+<table class="table table"><tr><td><strong>Distribution<code>       </code> </strong></td><td><strong>Mean<code>                 </code> </strong></td><td><strong>Variance</strong></td></tr><tr><td>Binomial</td><td>\(np\)</td><td>\(np(1-p)\)</td></tr><tr><td>Beta-binomial</td><td>\(np\)</td><td>\(np(1-p)[1 + (n-1)\rho]\)</td></tr><tr><td>Poisson</td><td>\(\lambda\)</td><td>\(\lambda\)</td></tr><tr><td>Geometric</td><td>\(\frac{1-p}{p}\)</td><td>\(\frac{1-p}{p^2}\)</td></tr><tr><td>Negative binomial</td><td>\(\frac{r(1-p)}{p}\)</td><td>\(\frac{r(1-p)}{p^2}\)</td></tr><tr><td>Hypergeometric</td><td>\(\frac{km}{N}\)</td><td>\(\frac{km}{N}\frac{n}{N}\frac{N-k}{N-1}\)</td></tr><tr><td>Benford</td><td>\(\sum_d d\log_{10}\left(1 + \frac{1}{d}\right)\)</td><td>\(\sum_d d^2\log_{10}\left(1 + \frac{1}{d}\right) - \mu^2\)</td></tr></table><p>For the binomial and beta-binomial distribution, \(n\) = <code>size</code>; for the negative
 binomial distribution, \(r\) = <code>size</code>; and for the hypergeometric
 distribution, \(N = m + n\). For Benford's distribution, the sum runs
 over \(d \in \{1,\ldots,9\}\) for <code>nDigits = 1</code> and
@@ -133,6 +139,9 @@ closed-form solution, the moments are computed numerically.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">mbinom</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">10</span>, prob <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     mean variance </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      5.0      2.5 </span>
+<span class="r-in"><span><span class="fu">mbetabinom</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">10</span>, prob <span class="op">=</span> <span class="fl">0.5</span>, rho <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     mean variance </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     5.00     4.75 </span>
 <span class="r-in"><span><span class="fu">mpois</span><span class="op">(</span>lambda <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     mean variance </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        3        3 </span>

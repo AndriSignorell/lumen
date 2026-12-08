@@ -9,9 +9,10 @@ medianCI(
   x,
   conf.level = 0.95,
   sides = c("two.sided", "left", "right"),
-  method = c("exact", "boot", "hd"),
+  method = c("exact", "boot", "hd", "woodruff"),
   na.rm = FALSE,
-  ...
+  ...,
+  weights = NULL
 )
 ```
 
@@ -35,7 +36,8 @@ medianCI(
 - method:
 
   defining the type of interval that should be calculated (one out of
-  `"exact"`, `"boot"`, `"hd"`). Default is `"exact"`. See Details.
+  `"exact"`, `"boot"`, `"hd"`, `"woodruff"`). Default is `"exact"`, with
+  `weights` it is `"woodruff"`. See Details.
 
 - na.rm:
 
@@ -48,6 +50,11 @@ medianCI(
   particular, the type of bootstrap confidence interval can be defined
   via this. The defaults are `R=999` and `type="bca"` for
   `method = "boot"`, `type="perc"` for `method = "hd"`.
+
+- weights:
+
+  optional numeric vector of non-negative sampling weights, as long as
+  `x`. See [`quantileCI()`](quantileCI.md).
 
 ## Value
 
@@ -71,9 +78,12 @@ The `"exact"` method is the way SAS is said to calculate the confidence
 interval. This is also implemented in [`signTest()`](signTest.md). The
 boot confidence interval type is calculated by means of
 [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html) with
-default type `"bca"`.  
+default type `"bca"`, or `"perc"` if there are more observations than
+replicates `R`.  
 `method = "hd"` reports the Harrell-Davis estimate of the median with a
 percentile bootstrap interval, see [`quantileCI()`](quantileCI.md).  
+With `weights` the weighted median and its Woodruff interval are
+reported, see [`quantileCI()`](quantileCI.md).  
 Use [`sapply()`](https://rdrr.io/r/base/lapply.html),
 resp.[`apply()`](https://rdrr.io/r/base/apply.html), to get the
 confidence intervals from a data.frame or from a matrix.
@@ -85,8 +95,9 @@ confidence intervals from a data.frame or from a matrix.
 `DescToolsX::hodgesLehmann`
 
 Other ci.location: [`meanCI()`](meanCI.md), [`meanCIn()`](meanCIn.md),
-[`meanDiffCI()`](meanDiffCI.md), [`medianDiffCI()`](medianDiffCI.md),
-[`quantileCI()`](quantileCI.md), [`sumCI()`](sumCI.md)
+[`meanDiffCI()`](meanDiffCI.md), [`meanRatioCI()`](meanRatioCI.md),
+[`medianDiffCI()`](medianDiffCI.md), [`quantileCI()`](quantileCI.md),
+[`sumCI()`](sumCI.md)
 
 ## Examples
 
@@ -148,5 +159,10 @@ medianCI(x, method="boot", sides="right")
 medianCI(x, method="hd")
 #>     median        lci        uci 
 #> -0.0360098 -0.3068852  0.1909695 
+
+# sampling weights
+medianCI(x, weights=runif(length(x), 1, 10))
+#>      median         lci         uci 
+#> -0.06228575 -0.38984747  0.17706651 
 
 ```

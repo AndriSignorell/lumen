@@ -44,7 +44,9 @@ medianDiffCI(
 
   a character string, either `"bonett-price"` (default) or `"boot"`. The
   bootstrap type can be provided by the dots, see
-  [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html).
+  [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html). The
+  default is `"bca"`, or `"perc"` if there are more observations than
+  replicates `R`.
 
 - paired:
 
@@ -118,8 +120,9 @@ Computation and Simulation* **72**(2), 119–124.
 [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html)
 
 Other ci.location: [`meanCI()`](meanCI.md), [`meanCIn()`](meanCIn.md),
-[`meanDiffCI()`](meanDiffCI.md), [`medianCI()`](medianCI.md),
-[`quantileCI()`](quantileCI.md), [`sumCI()`](sumCI.md)
+[`meanDiffCI()`](meanDiffCI.md), [`meanRatioCI()`](meanRatioCI.md),
+[`medianCI()`](medianCI.md), [`quantileCI()`](quantileCI.md),
+[`sumCI()`](sumCI.md)
 
 ## Examples
 

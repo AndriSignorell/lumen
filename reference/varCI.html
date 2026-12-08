@@ -15,7 +15,7 @@ classical chi-square, Bonett, or bootstrap methods."><meta property="og:image" c
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -84,7 +84,8 @@ would be analogue to a hypothesis of <code>"greater"</code> in a <code>t.test</c
 <dd><p>vector of character strings representing the type of intervals
 required.  The value should be any subset of the values <code>"classic"</code>,
 <code>"bonett"</code>, <code>"norm"</code>, <code>"boot"</code>. Bootstrap type can be set by
-the ... arguments.  See <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code>.</p></dd>
+the ... arguments, see <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code>. The default is <code>"bca"</code>, or
+<code>"perc"</code> if there are more observations than replicates <code>R</code>.</p></dd>
 
 
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>

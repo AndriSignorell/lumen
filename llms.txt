@@ -229,6 +229,8 @@ and quantiles.
   Confidence Interval for a Mean
 - [`meanDiffCI()`](meanDiffCI.md) : Confidence Interval For Difference
   of Means
+- [`meanRatioCI()`](meanRatioCI.md) : Confidence Interval for the Ratio
+  of Two Means
 - [`medianDiffCI()`](medianDiffCI.md) : Confidence Interval for the
   Difference of Two Medians
 - [`medianCI()`](medianCI.md) : Confidence Interval for the Median
@@ -253,12 +255,15 @@ scale parameters.
   Successes in a Finite Population
 - [`multinomCI()`](multinomCI.md) : Confidence Intervals for Multinomial
   Proportions
+- [`prevCI()`](prevCI.md) : Confidence Intervals for the True Prevalence
 - [`poissonCI()`](poissonCI.md) : Confidence Intervals for a Poisson
   Rate
 - [`poissonDiffCI()`](poissonDiffCI.md) : Confidence Intervals for the
   Difference Between Two Poisson Rates
 - [`poissonRatioCI()`](poissonRatioCI.md) : Confidence Intervals for the
   Ratio of Two Poisson Rates
+- [`stdRateCI()`](stdRateCI.md) : Confidence Intervals for Directly
+  Standardized Rates
 - [`corCI()`](corCI.md) : Confidence Interval for a Pearson Correlation
 - [`madCI()`](mad-confints.md) [`madDiffCI()`](mad-confints.md)
   [`madRatioCI()`](mad-confints.md) : Confidence Intervals for Median
@@ -443,12 +448,14 @@ compositions.
   [`mgamma()`](cont-moments.md) [`mlnorm()`](cont-moments.md)
   [`mbeta()`](cont-moments.md) [`mchisq()`](cont-moments.md)
   [`mt()`](cont-moments.md) [`mf()`](cont-moments.md)
-  [`mtri()`](cont-moments.md) : Mean and Variance of Continuous
+  [`mtri()`](cont-moments.md) [`mgb2()`](cont-moments.md)
+  [`mgengamma()`](cont-moments.md) : Mean and Variance of Continuous
   Distributions
-- [`mbinom()`](disc-moments.md) [`mpois()`](disc-moments.md)
-  [`mgeom()`](disc-moments.md) [`mnbinom()`](disc-moments.md)
-  [`mhyper()`](disc-moments.md) [`mbenford()`](disc-moments.md) : Mean
-  and Variance of Discrete Distributions
+- [`mbinom()`](disc-moments.md) [`mbetabinom()`](disc-moments.md)
+  [`mpois()`](disc-moments.md) [`mgeom()`](disc-moments.md)
+  [`mnbinom()`](disc-moments.md) [`mhyper()`](disc-moments.md)
+  [`mbenford()`](disc-moments.md) : Mean and Variance of Discrete
+  Distributions
 - [`mgumbel()`](extreme-value-moments.md)
   [`mrevgumbel()`](extreme-value-moments.md)
   [`mfrechet()`](extreme-value-moments.md)
@@ -460,16 +467,32 @@ compositions.
 - [`dbenford()`](dpqr-benford.md) [`pbenford()`](dpqr-benford.md)
   [`qbenford()`](dpqr-benford.md) [`rbenford()`](dpqr-benford.md) :
   Benford's Distribution
+- [`dbetabinom()`](dpqr-betabinom.md)
+  [`pbetabinom()`](dpqr-betabinom.md)
+  [`qbetabinom()`](dpqr-betabinom.md)
+  [`rbetabinom()`](dpqr-betabinom.md) : Beta-Binomial Distribution
 - [`ddirichlet()`](dpqr-dirichlet.md)
   [`pdirichlet()`](dpqr-dirichlet.md)
   [`rdirichlet()`](dpqr-dirichlet.md)
   [`qdirichlet()`](dpqr-dirichlet.md) : Dirichlet Distribution
+- [`dgb2()`](dpqr-gb2.md) [`pgb2()`](dpqr-gb2.md)
+  [`qgb2()`](dpqr-gb2.md) [`rgb2()`](dpqr-gb2.md) : Generalized Beta
+  Distribution of the Second Kind
+- [`dgengamma()`](dpqr-gengamma.md) [`pgengamma()`](dpqr-gengamma.md)
+  [`qgengamma()`](dpqr-gengamma.md) [`rgengamma()`](dpqr-gengamma.md) :
+  Generalized Gamma Distribution
 - [`dgompertz()`](dpqr-gompertz.md) [`pgompertz()`](dpqr-gompertz.md)
   [`qgompertz()`](dpqr-gompertz.md) [`rgompertz()`](dpqr-gompertz.md) :
   Gompertz Distribution
 - [`dtri()`](dpqr-tri.md) [`ptri()`](dpqr-tri.md)
   [`qtri()`](dpqr-tri.md) [`rtri()`](dpqr-tri.md) : Triangular
   Distribution
+- [`dtrunc()`](dpqr-trunc.md) [`ptrunc()`](dpqr-trunc.md)
+  [`qtrunc()`](dpqr-trunc.md) [`rtrunc()`](dpqr-trunc.md) : Truncated
+  Distributions
+- [`dzinfl()`](dpqr-zinfl.md) [`pzinfl()`](dpqr-zinfl.md)
+  [`qzinfl()`](dpqr-zinfl.md) [`rzinfl()`](dpqr-zinfl.md) :
+  Zero-Inflated Distributions
 - [`dextreme()`](dpqr-extreme.md) [`pextreme()`](dpqr-extreme.md)
   [`qextreme()`](dpqr-extreme.md) [`rextreme()`](dpqr-extreme.md) :
   Distributions of Maxima and Minima

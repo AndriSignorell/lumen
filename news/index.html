@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,7 +45,19 @@
 <h2 class="pkg-version" data-toc-text="0.1.8" id="lumen-018">lumen 0.1.8<a class="anchor" aria-label="anchor" href="#lumen-018"></a></h2>
 <div class="section level3">
 <h3 id="new-features-0-1-8">New features<a class="anchor" aria-label="anchor" href="#new-features-0-1-8"></a></h3>
-<ul><li>
+<ul><li>New distributions: generalized beta of the second kind (<code><a href="../reference/dpqr-gb2.html">dgb2()</a></code>), generalized gamma (<code><a href="../reference/dpqr-gengamma.html">dgengamma()</a></code>) and beta-binomial (<code><a href="../reference/dpqr-betabinom.html">dbetabinom()</a></code>), with the p, q, r and m functions.</li>
+<li>
+<code><a href="../reference/dpqr-trunc.html">dtrunc()</a></code> and <code><a href="../reference/dpqr-zinfl.html">dzinfl()</a></code>, with the p, q and r functions, truncate any distribution and add zeros to it.</li>
+<li>
+<code><a href="../reference/stdRateCI.html">stdRateCI()</a></code> gives directly standardized rates with gamma intervals (Fay-Feuer, Tiwari), and extrapolates counts from a stratified sample to a population, optionally as a finite one (<code>fpc</code>).</li>
+<li>
+<code><a href="../reference/prevCI.html">prevCI()</a></code> estimates the true prevalence from the results of an imperfect test (Rogan-Gladen), with the interval of Lang and Reiczigel.</li>
+<li>
+<code><a href="../reference/meanRatioCI.html">meanRatioCI()</a></code> gives the ratio of two means for independent and paired samples (Fieller, log-Wald, bootstrap).</li>
+<li>
+<code><a href="../reference/quantileCI.html">quantileCI()</a></code> and <code><a href="../reference/medianCI.html">medianCI()</a></code> gain <code>weights</code> for sampling weights, with the interval of Woodruff.</li>
+<li>Bootstrap intervals no longer fail with “estimated adjustment ‘a’ is NA” if there are more observations than replicates. The default type is then <code>"perc"</code> instead of <code>"bca"</code>. An explicit <code>type = "bca"</code> is computed with jackknife influence values, which is slow for large samples.</li>
+<li>
 <code><a href="../reference/compactLetters.html">compactLetters()</a></code> gives the compact letter display of pairwise comparisons: levels sharing a letter are not significantly different.</li>
 <li>
 <code><a href="../reference/signifDiff.html">signifDiff()</a></code> supports the rank based tests <code><a href="../reference/dunnTest.html">dunnTest()</a></code>, <code><a href="../reference/conoverTest.html">conoverTest()</a></code>, <code><a href="../reference/nemenyiTest.html">nemenyiTest()</a></code> and <code><a href="../reference/dscfTest.html">dscfTest()</a></code>.</li>

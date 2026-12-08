@@ -67,9 +67,9 @@ meanCI(
   [`boot::boot()`](https://rdrr.io/pkg/boot/man/boot.html) function.
   Supported arguments are `type` (`"norm"`, `"basic"`, `"stud"`,
   `"perc"`, `"bca"`), `parallel` and the number of bootstrap replicates
-  `R`. If not defined those will be set to their defaults, being
-  `"basic"` for `type`, option `"boot.parallel"` (and if that is not
-  set, `"no"`) for `parallel` and `999` for `R`.
+  `R`. If not defined those will be set to their defaults, being `"bca"`
+  for `type` (`"perc"` if there are more observations than replicates),
+  `"no"` for `parallel` and `999` for `R`.
 
 ## Value
 
@@ -110,9 +110,9 @@ testing* Elsevier Academic Press
 [`t.test()`](https://rdrr.io/r/stats/t.test.html), [`varCI()`](varCI.md)
 
 Other ci.location: [`meanCIn()`](meanCIn.md),
-[`meanDiffCI()`](meanDiffCI.md), [`medianCI()`](medianCI.md),
-[`medianDiffCI()`](medianDiffCI.md), [`quantileCI()`](quantileCI.md),
-[`sumCI()`](sumCI.md)
+[`meanDiffCI()`](meanDiffCI.md), [`meanRatioCI()`](meanRatioCI.md),
+[`medianCI()`](medianCI.md), [`medianDiffCI()`](medianDiffCI.md),
+[`quantileCI()`](quantileCI.md), [`sumCI()`](sumCI.md)
 
 ## Examples
 

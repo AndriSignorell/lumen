@@ -19,7 +19,7 @@ characterized by an exponentially increasing hazard rate."><meta property="og:im
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -157,7 +157,7 @@ and Epidemiological Tables</em>. Stata Press.</p>
 <span class="r-in"><span><span class="fu">qgompertz</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0.9</span>, <span class="fl">0.6</span>, <span class="op">-</span><span class="fl">0.1</span><span class="op">)</span>, shape <span class="op">=</span> <span class="fl">0.1</span>, rate <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 7.660688 5.904049 4.712444 3.771653</span>
 <span class="r-in"><span><span class="fu">rgompertz</span><span class="op">(</span><span class="fl">6</span>, shape <span class="op">=</span> <span class="fl">0.1</span>, rate <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.32919735 0.03655073 9.11096610 4.91622943 1.51676067 5.19308535</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6.659868 4.018626 1.105457 4.438424 9.801977 7.263063</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## for shape = 0 the Gompertz reduces to the exponential distribution</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu">pgompertz</span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, shape <span class="op">=</span> <span class="fl">0</span>, rate <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">pexp</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, rate <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span></span></span>

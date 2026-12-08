@@ -19,7 +19,7 @@ one."><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,10 +61,11 @@ one.</p>
 <span>  <span class="va">x</span>,</span>
 <span>  conf.level <span class="op">=</span> <span class="fl">0.95</span>,</span>
 <span>  sides <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"two.sided"</span>, <span class="st">"left"</span>, <span class="st">"right"</span><span class="op">)</span>,</span>
-<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"boot"</span>, <span class="st">"hd"</span><span class="op">)</span>,</span>
+<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"boot"</span>, <span class="st">"hd"</span>, <span class="st">"woodruff"</span><span class="op">)</span>,</span>
 <span>  probs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0.25</span><span class="op">)</span>,</span>
 <span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  <span class="va">...</span></span>
+<span>  <span class="va">...</span>,</span>
+<span>  weights <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -89,8 +90,8 @@ to a <code>"greater"</code> hypothesis in a <code>t.test</code>.</p></dd>
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>defining the type of interval that should be calculated (one
-out of <code>"exact"</code>, <code>"boot"</code>, <code>"hd"</code>). Default is <code>"exact"</code>. See
-Details.</p></dd>
+out of <code>"exact"</code>, <code>"boot"</code>, <code>"hd"</code>, <code>"woodruff"</code>). Default is <code>"exact"</code>,
+with <code>weights</code> it is <code>"woodruff"</code>. See Details.</p></dd>
 
 
 <dt id="arg-probs">probs<a class="anchor" aria-label="anchor" href="#arg-probs"></a></dt>
@@ -107,6 +108,11 @@ nearby endpoint.</p></dd>
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>bootstrap arguments for the methods <code>"boot"</code> and <code>"hd"</code>:
 <code>R</code>, <code>type</code>, <code>parallel</code> and <code>ncpus</code>. See <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code> for details.</p></dd>
+
+
+<dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
+<dd><p>optional numeric vector of non-negative sampling weights,
+as long as <code>x</code>. See Details.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -125,7 +131,8 @@ columns:</p><dl><dt><code>est</code></dt>
 
 </dl><p>For the <code>"exact"</code> method, the attribute
 <code>conf.level</code> reports the achieved coverage (which may differ from the
-requested level).</p>
+requested level). With <code>weights</code> the attribute <code>nEff</code> holds the effective
+sample size for each element of <code>probs</code> (method <code>"woodruff"</code> only).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -133,7 +140,7 @@ requested level).</p>
 quantiles for the interval whose coverage is closest to, but not below,
 <code>conf.level</code>; the achieved coverage is reported. <br> The boot confidence interval type is
 calculated by means of <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code> with default type
-<code>"bca"</code>.</p>
+<code>"bca"</code>, or <code>"perc"</code> if there are more observations than replicates <code>R</code>.</p>
 <p><code>method = "hd"</code> uses the Harrell-Davis estimator (Harrell &amp; Davis 1982)
 instead of the sample quantile, both for the point estimate in <code>est</code>
 and for the interval. The estimator is a weighted average of all order
@@ -146,6 +153,22 @@ computed once and each resample costs one sort. <code>type</code> may be <code>"
 (default), <code>"basic"</code>, <code>"norm"</code> or <code>"bca"</code>; <code>R</code> defaults to 999.
 At <code>probs</code> 0 and 1 the estimate is the sample extreme and no bootstrap
 interval exists; <code>lci</code> and <code>uci</code> are <code>NA</code> there.</p>
+<p>With <code>weights</code> the estimate is the weighted quantile, i.e. the smallest
+value at which the weighted empirical distribution function reaches
+<code>probs</code> (type 2 of <code><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile()</a></code>, averaging at the steps). The interval is
+that of Woodruff (1952): an interval for the distribution function at the
+quantile is translated to the scale of <code>x</code>. As in the unweighted
+<code>"exact"</code> method the interval for the distribution function is the binomial
+one, with the sample size replaced by the effective one. The effective
+sample size is \(F(1-F)/V\), with \(V\) the linearized variance of the
+weighted proportion \(F\). If the weights are unrelated to <code>x</code>, this is
+about Kish's \((\sum w)^2/\sum w^2\), otherwise it differs between the
+quantiles. Note that the weights are taken as sampling weights,
+i.e. inverse selection probabilities, and only their proportions matter;
+they are not frequencies. Clusters and strata are not accounted for. If the
+weights have been calibrated to known population totals, the interval is
+mostly somewhat too wide. <code>method = "boot"</code> resamples the observations
+together with their weights; <code>"hd"</code> does not support weights.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -153,6 +176,9 @@ interval exists; <code>lci</code> and <code>uci</code> are <code>NA</code> there
 estimator. <em>Biometrika</em>, 69(3), 635–640. <a href="https://doi.org/10.1093/biomet/69.3.635" class="external-link">doi:10.1093/biomet/69.3.635</a></p>
 <p>Wilcox, R. R. (2022) <em>Introduction to Robust Estimation and Hypothesis
 Testing</em>, 5th ed. Academic Press.</p>
+<p>Woodruff, R. S. (1952). Confidence intervals for medians and other position
+measures. <em>Journal of the American Statistical Association</em>, 47(260),
+635-646.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -161,6 +187,7 @@ Testing</em>, 5th ed. Academic Press.</p>
 <code><a href="meanCI.html">meanCI()</a></code>,
 <code><a href="meanCIn.html">meanCIn()</a></code>,
 <code><a href="meanDiffCI.html">meanDiffCI()</a></code>,
+<code><a href="meanRatioCI.html">meanRatioCI()</a></code>,
 <code><a href="medianCI.html">medianCI()</a></code>,
 <code><a href="medianDiffCI.html">medianDiffCI()</a></code>,
 <code><a href="sumCI.html">sumCI()</a></code></p></div>
@@ -224,6 +251,17 @@ Testing</em>, 5th ed. Academic Press.</p>
 <span class="r-in"><span><span class="fu">quantileCI</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"hd"</span>, probs <span class="op">=</span> <span class="fl">0.5</span>, R <span class="op">=</span> <span class="fl">1999</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         est      lci     uci</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 50% 19.2698 16.90769 21.3325</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># sampling weights</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fl">10</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">quantileCI</span><span class="op">(</span><span class="va">x</span>, probs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span><span class="op">)</span>, weights <span class="op">=</span> <span class="va">w</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      est  lci  uci</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25% 15.2 10.4 18.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50% 19.2 15.5 22.8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 75% 22.8 21.0 32.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"nEff")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 26.22067 26.55635 26.15151</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

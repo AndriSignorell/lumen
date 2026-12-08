@@ -163,7 +163,8 @@ population, [`phyper()`](https://rdrr.io/r/stats/Hypergeometric.html)
 Other ci.proportion: [`binomCI()`](binomCI.md),
 [`binomDiffCI()`](binomDiffCI.md),
 [`binomPairedDiffCI()`](binomPairedDiffCI.md),
-[`binomRatioCI()`](binomRatioCI.md), [`multinomCI()`](multinomCI.md)
+[`binomRatioCI()`](binomRatioCI.md), [`multinomCI()`](multinomCI.md),
+[`prevCI()`](prevCI.md), [`stdRateCI()`](stdRateCI.md)
 
 ## Examples
 

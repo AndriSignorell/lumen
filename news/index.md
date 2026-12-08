@@ -4,6 +4,32 @@
 
 ### New features
 
+- New distributions: generalized beta of the second kind
+  ([`dgb2()`](../reference/dpqr-gb2.md)), generalized gamma
+  ([`dgengamma()`](../reference/dpqr-gengamma.md)) and beta-binomial
+  ([`dbetabinom()`](../reference/dpqr-betabinom.md)), with the p, q, r
+  and m functions.
+- [`dtrunc()`](../reference/dpqr-trunc.md) and
+  [`dzinfl()`](../reference/dpqr-zinfl.md), with the p, q and r
+  functions, truncate any distribution and add zeros to it.
+- [`stdRateCI()`](../reference/stdRateCI.md) gives directly standardized
+  rates with gamma intervals (Fay-Feuer, Tiwari), and extrapolates
+  counts from a stratified sample to a population, optionally as a
+  finite one (`fpc`).
+- [`prevCI()`](../reference/prevCI.md) estimates the true prevalence
+  from the results of an imperfect test (Rogan-Gladen), with the
+  interval of Lang and Reiczigel.
+- [`meanRatioCI()`](../reference/meanRatioCI.md) gives the ratio of two
+  means for independent and paired samples (Fieller, log-Wald,
+  bootstrap).
+- [`quantileCI()`](../reference/quantileCI.md) and
+  [`medianCI()`](../reference/medianCI.md) gain `weights` for sampling
+  weights, with the interval of Woodruff.
+- Bootstrap intervals no longer fail with “estimated adjustment ‘a’ is
+  NA” if there are more observations than replicates. The default type
+  is then `"perc"` instead of `"bca"`. An explicit `type = "bca"` is
+  computed with jackknife influence values, which is slow for large
+  samples.
 - [`compactLetters()`](../reference/compactLetters.md) gives the compact
   letter display of pairwise comparisons: levels sharing a letter are
   not significantly different.

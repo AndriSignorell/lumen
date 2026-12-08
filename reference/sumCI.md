@@ -43,8 +43,9 @@ A named numeric vector with elements:
 [`binomCI()`](binomCI.md)
 
 Other ci.location: [`meanCI()`](meanCI.md), [`meanCIn()`](meanCIn.md),
-[`meanDiffCI()`](meanDiffCI.md), [`medianCI()`](medianCI.md),
-[`medianDiffCI()`](medianDiffCI.md), [`quantileCI()`](quantileCI.md)
+[`meanDiffCI()`](meanDiffCI.md), [`meanRatioCI()`](meanRatioCI.md),
+[`medianCI()`](medianCI.md), [`medianDiffCI()`](medianDiffCI.md),
+[`quantileCI()`](quantileCI.md)
 
 ## Examples
 

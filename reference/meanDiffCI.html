@@ -15,7 +15,7 @@ the classical way or with the bootstrap approach."><meta property="og:image" con
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -91,7 +91,8 @@ be analogue to a hypothesis of <code>"greater"</code> in a <code>t.test</code>.<
 <dd><p>a vector of character strings representing the type of
 intervals required. The value should be any subset of the values
 <code>"classic"</code>, <code>"boot"</code>. Bootstrap type can be provided by the dots.
-See <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code>.</p></dd>
+See <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code>. The default is <code>"bca"</code>, or <code>"perc"</code> if there are more
+observations than replicates <code>R</code>.</p></dd>
 
 
 <dt id="arg-paired">paired<a class="anchor" aria-label="anchor" href="#arg-paired"></a></dt>
@@ -145,6 +146,7 @@ per-replicate variance estimate, so requesting it raises an error.</p>
 <p>Other ci.location:
 <code><a href="meanCI.html">meanCI()</a></code>,
 <code><a href="meanCIn.html">meanCIn()</a></code>,
+<code><a href="meanRatioCI.html">meanRatioCI()</a></code>,
 <code><a href="medianCI.html">medianCI()</a></code>,
 <code><a href="medianDiffCI.html">medianDiffCI()</a></code>,
 <code><a href="quantileCI.html">quantileCI()</a></code>,

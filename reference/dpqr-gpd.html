@@ -19,7 +19,7 @@ of threshold excesses."><meta property="og:image" content="/logo.png"></head><bo
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -112,6 +112,9 @@ scale and shape parameters.</p>
 parameters \(`loc` = a\), \(`scale` = b\) and
 \(`shape` = s\) is $$G(z) = 1 - \{1+s(z-a)/b\}^{-1/s}$$ for \(1+s(z-a)/b &gt; 0\) and \(z &gt; a\), where
 \(b &gt; 0\).  If \(s = 0\) the distribution is defined by continuity.</p>
+<p>The Lomax or Pareto II distribution with shape \(\alpha\) and scale
+\(\lambda\) is the special case <code>loc = 0</code>, <code>scale = lambda/alpha</code>,
+<code>shape = 1/alpha</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
@@ -139,7 +142,7 @@ peaks-over-threshold models</p></div>
 <span class="r-in"><span><span class="fu">qgpd</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0.9</span>, <span class="fl">0.6</span>, <span class="op">-</span><span class="fl">0.1</span><span class="op">)</span>, <span class="fl">2</span>, <span class="fl">0.5</span>, <span class="fl">0.8</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5.318483 3.639936 3.012506 2.675864</span>
 <span class="r-in"><span><span class="fu">rgpd</span><span class="op">(</span><span class="fl">6</span>, <span class="fl">1</span>, <span class="fl">0.5</span>, <span class="fl">0.8</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.073178 1.729300 1.188356 2.335112 1.259598 1.012437</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.019800 1.528844 5.454324 1.070902 2.650201 1.406486</span>
 <span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">9</span><span class="op">)</span><span class="op">/</span><span class="fl">10</span></span></span>
 <span class="r-in"><span><span class="fu">pgpd</span><span class="op">(</span><span class="fu">qgpd</span><span class="op">(</span><span class="va">p</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">0.8</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">0.8</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9</span>

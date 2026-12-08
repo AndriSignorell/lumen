@@ -160,7 +160,8 @@ risk. *Biometrika*, 62(2), 371-374.
 Other ci.proportion: [`binomCI()`](binomCI.md),
 [`binomDiffCI()`](binomDiffCI.md),
 [`binomPairedDiffCI()`](binomPairedDiffCI.md),
-[`hyperCI()`](hyperCI.md), [`multinomCI()`](multinomCI.md)
+[`hyperCI()`](hyperCI.md), [`multinomCI()`](multinomCI.md),
+[`prevCI()`](prevCI.md), [`stdRateCI()`](stdRateCI.md)
 
 ## Examples
 

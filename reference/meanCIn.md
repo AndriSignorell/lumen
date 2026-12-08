@@ -63,9 +63,9 @@ might be interested in exact results.
 [`binomCIn()`](binomCI.md)
 
 Other ci.location: [`meanCI()`](meanCI.md),
-[`meanDiffCI()`](meanDiffCI.md), [`medianCI()`](medianCI.md),
-[`medianDiffCI()`](medianDiffCI.md), [`quantileCI()`](quantileCI.md),
-[`sumCI()`](sumCI.md)
+[`meanDiffCI()`](meanDiffCI.md), [`meanRatioCI()`](meanRatioCI.md),
+[`medianCI()`](medianCI.md), [`medianDiffCI()`](medianDiffCI.md),
+[`quantileCI()`](quantileCI.md), [`sumCI()`](sumCI.md)
 
 ## Examples
 

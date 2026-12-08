@@ -32,10 +32,28 @@ that.
 |----|----|----|
 | **Distribution** | **d-p-q-r** | **Moments** |
 | Benford | [dpqr-benford](dpqr-benford.md) | [`mbenford()`](disc-moments.md) |
+| Beta-binomial | [dpqr-betabinom](dpqr-betabinom.md) | [`mbetabinom()`](disc-moments.md) |
 | Dirichlet | [dpqr-dirichlet](dpqr-dirichlet.md) | `-` |
+| Gen. Beta II (GB2) | [dpqr-gb2](dpqr-gb2.md) | [`mgb2()`](cont-moments.md) |
+| Gen. Gamma | [dpqr-gengamma](dpqr-gengamma.md) ` ` | [`mgengamma()`](cont-moments.md) |
 | Gompertz | [dpqr-gompertz](dpqr-gompertz.md) ` ` | [`mgompertz()`](extreme-value-moments.md) |
 | Gen. Pareto ` ` | [dpqr-gpd](dpqr-gpd.md) | [`mgpd()`](extreme-value-moments.md) |
 | Triangular | [dpqr-tri](dpqr-tri.md) | [`mtri()`](cont-moments.md) |
+
+The GB2 distribution includes the Burr XII, Dagum and Lomax
+distributions, the generalized gamma the Weibull, gamma and log-normal
+distributions.
+
+## Modified distributions
+
+These take any other distribution, from lumen, base R or elsewhere.
+
+|                   |                                 |             |
+|-------------------|---------------------------------|-------------|
+| **Modification**  | **d-p-q-r**                     | **Moments** |
+| Truncated         | [dpqr-trunc](dpqr-trunc.md)     | `-`         |
+| Zero-inflated ` ` | [dpqr-zinfl](dpqr-zinfl.md) ` ` | `-`         |
+| Maximum, minimum  | [dpqr-extreme](dpqr-extreme.md) | `-`         |
 
 ## Moments for base R distributions
 

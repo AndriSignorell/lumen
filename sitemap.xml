@@ -32,9 +32,12 @@
 <url><loc>/reference/dot-sidesAlpha.html</loc></url>
 <url><loc>/reference/dpqr-RevGumbel.html</loc></url>
 <url><loc>/reference/dpqr-benford.html</loc></url>
+<url><loc>/reference/dpqr-betabinom.html</loc></url>
 <url><loc>/reference/dpqr-dirichlet.html</loc></url>
 <url><loc>/reference/dpqr-extreme.html</loc></url>
 <url><loc>/reference/dpqr-frechet.html</loc></url>
+<url><loc>/reference/dpqr-gb2.html</loc></url>
+<url><loc>/reference/dpqr-gengamma.html</loc></url>
 <url><loc>/reference/dpqr-gev.html</loc></url>
 <url><loc>/reference/dpqr-gompertz.html</loc></url>
 <url><loc>/reference/dpqr-gpd.html</loc></url>
@@ -43,6 +46,8 @@
 <url><loc>/reference/dpqr-order.html</loc></url>
 <url><loc>/reference/dpqr-revweibull.html</loc></url>
 <url><loc>/reference/dpqr-tri.html</loc></url>
+<url><loc>/reference/dpqr-trunc.html</loc></url>
+<url><loc>/reference/dpqr-zinfl.html</loc></url>
 <url><loc>/reference/dscfTest.html</loc></url>
 <url><loc>/reference/dunnTest.html</loc></url>
 <url><loc>/reference/dunnettTest.html</loc></url>
@@ -68,6 +73,7 @@
 <url><loc>/reference/meanCI.html</loc></url>
 <url><loc>/reference/meanCIn.html</loc></url>
 <url><loc>/reference/meanDiffCI.html</loc></url>
+<url><loc>/reference/meanRatioCI.html</loc></url>
 <url><loc>/reference/medianCI.html</loc></url>
 <url><loc>/reference/medianDiffCI.html</loc></url>
 <url><loc>/reference/moodMedianTest.html</loc></url>
@@ -83,6 +89,7 @@
 <url><loc>/reference/poissonRatioCI.html</loc></url>
 <url><loc>/reference/postHoc.html</loc></url>
 <url><loc>/reference/powerChisqTest.html</loc></url>
+<url><loc>/reference/prevCI.html</loc></url>
 <url><loc>/reference/print.rankTest.html</loc></url>
 <url><loc>/reference/quantileCI.html</loc></url>
 <url><loc>/reference/rsum1.html</loc></url>
@@ -95,6 +102,7 @@
 <url><loc>/reference/signifDiff.html</loc></url>
 <url><loc>/reference/skillingsMackTest.html</loc></url>
 <url><loc>/reference/sphericityEps.html</loc></url>
+<url><loc>/reference/stdRateCI.html</loc></url>
 <url><loc>/reference/steelTest.html</loc></url>
 <url><loc>/reference/stuartMaxwellTest.html</loc></url>
 <url><loc>/reference/sumCI.html</loc></url>

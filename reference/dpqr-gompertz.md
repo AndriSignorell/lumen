@@ -116,7 +116,7 @@ pgompertz(1:3, shape = 0.1, rate = 0.2)
 qgompertz(seq(0.9, 0.6, -0.1), shape = 0.1, rate = 0.2)
 #> [1] 7.660688 5.904049 4.712444 3.771653
 rgompertz(6, shape = 0.1, rate = 0.2)
-#> [1] 1.32919735 0.03655073 9.11096610 4.91622943 1.51676067 5.19308535
+#> [1] 6.659868 4.018626 1.105457 4.438424 9.801977 7.263063
 
 ## for shape = 0 the Gompertz reduces to the exponential distribution
 all.equal(pgompertz(1:3, shape = 0, rate = 0.2), pexp(1:3, rate = 0.2))

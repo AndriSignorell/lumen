@@ -181,7 +181,8 @@ independent proportions. *Statistics in Medicine*, 17, 873-890.
 Other ci.proportion: [`binomCI()`](binomCI.md),
 [`binomPairedDiffCI()`](binomPairedDiffCI.md),
 [`binomRatioCI()`](binomRatioCI.md), [`hyperCI()`](hyperCI.md),
-[`multinomCI()`](multinomCI.md)
+[`multinomCI()`](multinomCI.md), [`prevCI()`](prevCI.md),
+[`stdRateCI()`](stdRateCI.md)
 
 ## Examples
 

@@ -121,7 +121,7 @@ pextreme(2:4, distn = "exp", rate = 1.2, mlen = 2)
 qextreme(seq(0.9, 0.6, -0.1), distn = "exp", rate = 1.2, mlen = 2)
 #> [1] 2.474783 1.873629 1.509935 1.241553
 rextreme(5, qgamma, shape = 1, mlen = 10)
-#> [1] 2.624579 4.592664 1.719339 1.870533 2.646311
+#> [1] 3.092069 2.610688 3.281145 3.402177 1.965526
 
 p <- (1:9)/10
 pexp(qextreme(p, distn = "exp", rate = 1.2, mlen = 1), rate = 1.2)

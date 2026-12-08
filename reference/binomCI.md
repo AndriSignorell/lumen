@@ -310,7 +310,8 @@ Witting H. (1985) *Mathematische Statistik I*. Stuttgart: Teubner.
 Other ci.proportion: [`binomDiffCI()`](binomDiffCI.md),
 [`binomPairedDiffCI()`](binomPairedDiffCI.md),
 [`binomRatioCI()`](binomRatioCI.md), [`hyperCI()`](hyperCI.md),
-[`multinomCI()`](multinomCI.md)
+[`multinomCI()`](multinomCI.md), [`prevCI()`](prevCI.md),
+[`stdRateCI()`](stdRateCI.md)
 
 ## Examples
 

@@ -64,6 +64,10 @@ parameters \\\`loc\` = a\\, \\\`scale\` = b\\ and \\\`shape\` = s\\ is
 \> a\\, where \\b \> 0\\. If \\s = 0\\ the distribution is defined by
 continuity.
 
+The Lomax or Pareto II distribution with shape \\\alpha\\ and scale
+\\\lambda\\ is the special case `loc = 0`, `scale = lambda/alpha`,
+`shape = 1/alpha`.
+
 ## Note
 
 Based on code by Alec Stephenson previously published in the evd
@@ -90,7 +94,7 @@ pgpd(2:4, 1, 0.5, 0.8)
 qgpd(seq(0.9, 0.6, -0.1), 2, 0.5, 0.8)
 #> [1] 5.318483 3.639936 3.012506 2.675864
 rgpd(6, 1, 0.5, 0.8)
-#> [1] 1.073178 1.729300 1.188356 2.335112 1.259598 1.012437
+#> [1] 1.019800 1.528844 5.454324 1.070902 2.650201 1.406486
 p <- (1:9)/10
 pgpd(qgpd(p, 1, 2, 0.8), 1, 2, 0.8)
 #> [1] 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9
