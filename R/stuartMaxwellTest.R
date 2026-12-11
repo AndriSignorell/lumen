@@ -76,15 +76,15 @@
 #' @examples
 #'
 #' # Hypothetical 3 x 3 contingency table
-#' hyp <- as.table(matrix(c(20,3,0,10,30,5,5,15,40), nrow=3))
-#' stuartMaxwellTest(hyp)
+#' hypTab <- as.table(matrix(c(20,3,0,10,30,5,5,15,40), nrow=3))
+#' stuartMaxwellTest(hypTab)
 #'
 #' # same as defined with two vectors
-#' d.hyp <- expand.grid(c("A","B","C"), c("A","B","C"))[
-#'                      rep(1:9, times = hyp), ]
-#' row.names(d.hyp) <- NULL
+#' Hyp <- expand.grid(c("A","B","C"), c("A","B","C"))[
+#'                      rep(1:9, times = hypTab), ]
+#' row.names(Hyp) <- NULL
 #'
-#' stuartMaxwellTest(x=d.hyp[,1], y=d.hyp[,2])
+#' stuartMaxwellTest(x=Hyp[,1], y=Hyp[,2])
 #'
 #'
 #' mc <- as.table(matrix(c(

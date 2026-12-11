@@ -1,5 +1,16 @@
 # lumen 0.1.8
 
+## Bug fixes
+
+- `binomRatioCI(method = "koopman")` gave too wide upper bounds when
+  `x1 == n1` (e.g. 14/14 vs. 99/478: 10.37 instead of 5.77), could return
+  `[0, Inf]` there, and produced NaN warnings in `uniroot()` on arm64. The
+  score statistic is now summed term by term at the restricted MLE, which
+  stays valid at the boundary `p1 = 1` or `p2 = 1`; the roots are searched on
+  the log scale with a widening bracket (`1/1 vs. 1/1` now gives
+  0.207–4.84 instead of `[0, Inf]`). Results agree with
+  `PropCIs::riskscoreci()`.
+
 ## New features
 
 - New distributions: generalized beta of the second kind (`dgb2()`),

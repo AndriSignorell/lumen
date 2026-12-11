@@ -39,7 +39,8 @@ Partial matching is allowed.}
 \code{"noether"}.}
 
 \item{tol}{desired accuracy (convergence tolerance) for the iterative
-root-finding procedure used by the Koopman interval.}
+root-finding procedure used by the Koopman interval. The roots are
+searched on the log scale, so \code{tol} is the relative accuracy of a bound.}
 }
 \value{
 If recycling yields a single case, a named numeric vector with

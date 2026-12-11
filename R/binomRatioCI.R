@@ -75,7 +75,8 @@
 #'   `"sinh-1"`,
 #'   `"noether"`.
 #' @param tol desired accuracy (convergence tolerance) for the iterative
-#'   root-finding procedure used by the Koopman interval.
+#'   root-finding procedure used by the Koopman interval. The roots are
+#'   searched on the log scale, so `tol` is the relative accuracy of a bound.
 #'
 #' @return If recycling yields a single case, a named numeric vector with
 #' elements:
@@ -507,95 +508,40 @@ binomRatioCI <- function(
   lower.start <- rr.adj * exp(-z * sqrt(varhat)) / 4
   upper.start <- rr.adj * exp(+z * sqrt(varhat)) * 4
   
+  # Koopman statistic U(r) = sum_i (x_i - n_i p_i)^2 / (n_i p_i (1 - p_i)) at
+  # the restricted MLE p1 = r p2. p1 is the smaller root of
+  # (n1 + n2) p^2 - A p + r (x1 + x2), written without the cancellation of
+  # A - sqrt(D); it lies in (0, min(1, r)]. U is summed term by term: the
+  # shortened single-term form holds only for an interior root and fails at
+  # the boundary p1 = 1 (x1 = n1) or p2 = 1 (x2 = n2), where it gave wrong
+  # upper bounds and 0/0. For x_i = n_i the term reduces to n_i (1 - p_i) / p_i.
+  score.term <- function(x, n, p){
+    if (x == n) n * (1 - p) / p
+    else if (p >= 1) .Machine$double.xmax
+    else (x - n * p)^2 / (n * p * (1 - p))
+  }
+
   score.fun <- function(r){
-    
-    p.hat <- (
-      r * (n1 + x2) + x1 + n2 -
-        sqrt(
-          (r * (n1 + x2) + x1 + n2)^2 -
-            4 * r * (n1 + n2) * (x1 + x2)
-        )
-    ) / (2 * (n1 + n2))
-    
-    (
-      ((x1 - n1 * p.hat)^2) /
-        (n1 * p.hat * (1 - p.hat))
-    ) *
-      (
-        1 + (n1 * (r - p.hat)) /
-          (n2 * (1 - p.hat))
-      ) -
-      x2q
-    
+    A <- r * (n1 + x2) + x1 + n2
+    p1 <- 2 * r * (x1 + x2) / (A + sqrt(max(A^2 - 4 * r * (n1 + n2) * (x1 + x2), 0)))
+    p1 <- min(p1, 1, r)
+    min(score.term(x1, n1, p1) + score.term(x2, n2, p1 / r), .Machine$double.xmax) - x2q
   }
-  
-  # ============================================================
-  # x1 = 0
-  
-  if(x1 == 0 && x2 != n2){
-    
-    upper <- tryCatch(
-      uniroot(
-        score.fun,
-        c(rr.adj, upper.start),
-        tol = tol
-      )$root,
-      error = function(e) Inf
+
+  # U is 0 at rr.adj and increases away from it; the roots are searched on
+  # the log scale (relative accuracy tol), and the bracket is widened if the
+  # start values do not enclose them.
+  root <- function(lo, hi, ext, fail)
+    tryCatch(
+      exp(uniroot(function(lr) score.fun(exp(lr)), log(c(lo, hi)),
+                  extendInt = ext, tol = tol)$root),
+      error = function(e) fail
     )
-    
-    return(c(
-      lci = 0,
-      uci = upper
-    ))
-    
-  }
-  
-  # ============================================================
-  # x2 = 0
-  
-  if(x2 == 0 && x1 != 0){
-    
-    lower <- tryCatch(
-      uniroot(
-        score.fun,
-        c(lower.start, rr.adj),
-        tol = tol
-      )$root,
-      error = function(e) 0
-    )
-    
-    return(c(
-      lci = lower,
-      uci = Inf
-    ))
-    
-  }
-  
-  # ============================================================
-  # interior solution
-  
-  lower <- tryCatch(
-    uniroot(
-      score.fun,
-      c(lower.start, rr.adj),
-      tol = tol
-    )$root,
-    error = function(e) 0
-  )
-  
-  upper <- tryCatch(
-    uniroot(
-      score.fun,
-      c(rr.adj, upper.start),
-      tol = tol
-    )$root,
-    error = function(e) Inf
-  )
-  
+
   c(
-    lci = lower,
-    uci = upper
+    lci = if (x1 == 0) 0 else root(lower.start, rr.adj, "downX", 0),
+    uci = if (x2 == 0) Inf else root(rr.adj, upper.start, "upX", Inf)
   )
-  
+
 }
 

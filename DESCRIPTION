@@ -1,6 +1,6 @@
 Package: lumen
 Title: Statistical Tests, Confidence Intervals, and Distributions
-Version: 0.1.9  
+Version: 0.1.11  
 Authors@R: c(
   person(given="Andri", family="Signorell",  
          email = "andri@signorell.net", 
@@ -84,4 +84,4 @@ Config/testthat/edition: 3
 URL: https://andrisignorell.github.io/lumen/,
             https://github.com/AndriSignorell/lumen/
 BugReports: https://github.com/AndriSignorell/lumen/issues
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
