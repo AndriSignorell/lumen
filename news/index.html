@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,11 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.8" id="lumen-018">lumen 0.1.8<a class="anchor" aria-label="anchor" href="#lumen-018"></a></h2>
 <div class="section level3">
+<h3 id="bug-fixes-0-1-8">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-1-8"></a></h3>
+<ul><li>
+<code>binomRatioCI(method = "koopman")</code> gave too wide upper bounds when <code>x1 == n1</code> (e.g. 14/14 vs. 99/478: 10.37 instead of 5.77), could return <code>[0, Inf]</code> there, and produced NaN warnings in <code><a href="https://rdrr.io/r/stats/uniroot.html" class="external-link">uniroot()</a></code> on arm64. The score statistic is now summed term by term at the restricted MLE, which stays valid at the boundary <code>p1 = 1</code> or <code>p2 = 1</code>; the roots are searched on the log scale with a widening bracket (<code>1/1 vs. 1/1</code> now gives 0.207–4.84 instead of <code>[0, Inf]</code>). Results agree with <code>PropCIs::riskscoreci()</code>.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="new-features-0-1-8">New features<a class="anchor" aria-label="anchor" href="#new-features-0-1-8"></a></h3>
 <ul><li>New distributions: generalized beta of the second kind (<code><a href="../reference/dpqr-gb2.html">dgb2()</a></code>), generalized gamma (<code><a href="../reference/dpqr-gengamma.html">dgengamma()</a></code>) and beta-binomial (<code><a href="../reference/dpqr-betabinom.html">dbetabinom()</a></code>), with the p, q, r and m functions.</li>
 <li>
@@ -63,7 +68,7 @@
 <code><a href="../reference/signifDiff.html">signifDiff()</a></code> supports the rank based tests <code><a href="../reference/dunnTest.html">dunnTest()</a></code>, <code><a href="../reference/conoverTest.html">conoverTest()</a></code>, <code><a href="../reference/nemenyiTest.html">nemenyiTest()</a></code> and <code><a href="../reference/dscfTest.html">dscfTest()</a></code>.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-0-1-8">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-1-8"></a></h3>
+<h3 id="bug-fixes-0-1-8-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-1-8-1"></a></h3>
 <ul><li>
 <code><a href="../reference/signifDiff.html">signifDiff()</a></code> could return a wrong table for user-defined contrasts in <code><a href="../reference/scheffeTest.html">scheffeTest()</a></code>; it now stops, as these are no complete pairwise comparisons.</li>
 <li>

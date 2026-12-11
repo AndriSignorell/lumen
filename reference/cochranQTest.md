@@ -172,17 +172,17 @@ Other test.categorical: [`barnardTest()`](barnardTest.md),
 # pp. S. 1824
 
 # create the dataset
-d.frm <- expand.grid(A=c("F","U"), B=c("F","U"), C=c("F","U"))[
-            rep(1:8, c(6,2,2,6,16,4,4,6)), ]
-row.names(d.frm) <- NULL
+Dat <- expand.grid(A=c("F","U"), B=c("F","U"), C=c("F","U"))[
+                   rep(1:8, c(6,2,2,6,16,4,4,6)), ]
+row.names(Dat) <- NULL
 
 # rearrange to long shape
-d.long <- reshape(d.frm, varying=1:3, times=names(d.frm)[c(1:3)],
-                  v.names="resp", direction="long")
+Long <- reshape(Dat, varying=1:3, times=names(Dat)[c(1:3)],
+                v.names="resp", direction="long")
 
 # after having done the hard work of data organisation,
 # performing the test is a piece of cake....
-cochranQTest(resp ~ time | id, data=d.long)
+cochranQTest(resp ~ time | id, data=Long)
 #> Warning: coercing factor to binary (0/1): using 'U' as '1'
 #> 
 #>  Cochran's Q test (asymptotic)
@@ -192,7 +192,7 @@ cochranQTest(resp ~ time | id, data=d.long)
 #> 
 
 # subset, evaluated in data
-cochranQTest(resp ~ time | id, data=d.long, subset = id <= 30)
+cochranQTest(resp ~ time | id, data=Long, subset = id <= 30)
 #> Warning: coercing factor to binary (0/1): using 'U' as '1'
 #> 
 #>  Cochran's Q test (asymptotic)
@@ -202,7 +202,7 @@ cochranQTest(resp ~ time | id, data=d.long, subset = id <= 30)
 #> 
 
 # and let's perform a post hoc analysis using mcnemar's test
-z <- split(d.long, f=d.long$time)
+z <- split(Long, f=Long$time)
 pairwise.table(function(i, j) {
     mcnemar.test(z[[i]]$resp, z[[j]]$resp, correct=FALSE)$p.value
   },

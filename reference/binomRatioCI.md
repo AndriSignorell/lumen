@@ -56,7 +56,9 @@ binomRatioCI(
 - tol:
 
   desired accuracy (convergence tolerance) for the iterative
-  root-finding procedure used by the Koopman interval.
+  root-finding procedure used by the Koopman interval. The roots are
+  searched on the log scale, so `tol` is the relative accuracy of a
+  bound.
 
 ## Value
 
@@ -178,7 +180,7 @@ binomRatioCI(
   x1 = 36, n1 = 40, 
   x2 = 16, n2 = 80,   method = "koopman")
 #>      est      lci      uci 
-#> 4.500000 2.939581 7.152209 
+#> 4.500000 2.939580 7.152222 
 
 # Compare several methods
 meths <- c("katz-log", "adj-log", "bailey", "koopman", "noether", "sinh-1")
@@ -189,7 +191,7 @@ binomRatioCI(
 #> 1 2.5 1.2678712 4.929523 25 100 10 100       0.95 two.sided katz-log
 #> 2 2.5 1.2509950 4.714614 25 100 10 100       0.95 two.sided  adj-log
 #> 3 2.5 1.3076711 5.171624 25 100 10 100       0.95 two.sided   bailey
-#> 4 2.5 1.2953219 4.907144 25 100 10 100       0.95 two.sided  koopman
+#> 4 2.5 1.2953153 4.907173 25 100 10 100       0.95 two.sided  koopman
 #> 5 2.5 0.8026214 4.197379 25 100 10 100       0.95 two.sided  noether
 #> 6 2.5 1.2837004 4.868737 25 100 10 100       0.95 two.sided   sinh-1
 #>            tol
@@ -208,7 +210,7 @@ binomRatioCI(
 #> 1 Inf 0.07103723 Inf  1 20  0 20       0.95 two.sided katz-log 0.0001220703
 #> 2 Inf 0.12965188 Inf  1 20  0 20       0.95 two.sided  adj-log 0.0001220703
 #> 3 Inf 0.05677804 Inf  1 20  0 20       0.95 two.sided   bailey 0.0001220703
-#> 4 Inf 0.27072686 Inf  1 20  0 20       0.95 two.sided  koopman 0.0001220703
+#> 4 Inf 0.27073203 Inf  1 20  0 20       0.95 two.sided  koopman 0.0001220703
 #> 5 Inf 0.00000000 Inf  1 20  0 20       0.95 two.sided  noether 0.0001220703
 #> 6 Inf 0.07008511 Inf  1 20  0 20       0.95 two.sided   sinh-1 0.0001220703
   

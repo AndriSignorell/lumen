@@ -17,7 +17,7 @@ from the hypothesized median."><meta property="og:image" content="/logo.png"></h
 
     <a class="navbar-brand me-2" href="../index.html">lumen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -199,13 +199,13 @@ in the package <span class="pkg">BSDA</span> (reporting approximative confidence
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">d.light</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span> </span></span>
+<span class="r-in"><span><span class="va">Light</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span> </span></span>
 <span class="r-in"><span>  black <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">25.85</span>,<span class="fl">28.84</span>,<span class="fl">32.05</span>,<span class="fl">25.74</span>,<span class="fl">20.89</span>,<span class="fl">41.05</span>,<span class="fl">25.01</span>,<span class="fl">24.96</span>,<span class="fl">27.47</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  white <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">18.23</span>,<span class="fl">20.84</span>,<span class="fl">22.96</span>,<span class="fl">19.68</span>,<span class="fl">19.5</span>,<span class="fl">24.98</span>,<span class="fl">16.61</span>,<span class="fl">16.07</span>,<span class="fl">24.59</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  d     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7.62</span>,<span class="fl">8</span>,<span class="fl">9.09</span>,<span class="fl">6.06</span>,<span class="fl">1.39</span>,<span class="fl">16.07</span>,<span class="fl">8.4</span>,<span class="fl">8.89</span>,<span class="fl">2.88</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">d.light</span><span class="op">$</span><span class="va">d</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">Light</span><span class="op">$</span><span class="va">d</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">signTest</span><span class="op">(</span>x<span class="op">=</span><span class="va">d</span>, mu <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -288,7 +288,7 @@ in the package <span class="pkg">BSDA</span> (reporting approximative confidence
 <span class="r-out co"><span class="r-pr">#&gt;</span>           7.81 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">d.light</span>, <span class="fu">signTest</span><span class="op">(</span><span class="va">black</span>, <span class="va">white</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">Light</span>, <span class="fu">signTest</span><span class="op">(</span><span class="va">black</span>, <span class="va">white</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	Dependent-samples Sign-Test</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -302,7 +302,7 @@ in the package <span class="pkg">BSDA</span> (reporting approximative confidence
 <span class="r-out co"><span class="r-pr">#&gt;</span>                         8 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># same as:</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">d.light</span>, <span class="fu">signTest</span><span class="op">(</span><span class="va">black</span> <span class="op">-</span> <span class="va">white</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">Light</span>, <span class="fu">signTest</span><span class="op">(</span><span class="va">black</span> <span class="op">-</span> <span class="va">white</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	One-sample Sign-Test</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>

@@ -169,13 +169,13 @@ wilcox.test(x, y, paired = TRUE)
 #> 
 
 
-d.light <- data.frame( 
+Light <- data.frame( 
   black = c(25.85,28.84,32.05,25.74,20.89,41.05,25.01,24.96,27.47),
   white = c(18.23,20.84,22.96,19.68,19.5,24.98,16.61,16.07,24.59),
   d     = c(7.62,8,9.09,6.06,1.39,16.07,8.4,8.89,2.88)
 )
 
-d <- d.light$d
+d <- Light$d
 
 signTest(x=d, mu = 4)
 #> 
@@ -258,7 +258,7 @@ wilcox.test(x=d, mu = 4, conf.int = TRUE, alternative="greater")
 #>           7.81 
 #> 
 
-with(d.light, signTest(black, white))
+with(Light, signTest(black, white))
 #> 
 #>  Dependent-samples Sign-Test
 #> 
@@ -272,7 +272,7 @@ with(d.light, signTest(black, white))
 #>                         8 
 #> 
 # same as:
-with(d.light, signTest(black - white))
+with(Light, signTest(black - white))
 #> 
 #>  One-sample Sign-Test
 #> 
