@@ -214,3 +214,23 @@ test_that("binomRatioCI: 500 random configurations stay well defined", {
 
   expect_identical(bad, character())
 })
+
+test_that("koopman handles x1 = n1 and x2 = n2 (boundary of the restricted MLE)", {
+  # reference: Koopman statistic with numerically maximised restricted
+  # likelihood; agrees with PropCIs::riskscoreci to its search step 1e-4
+  ref <- rbind(
+    c(14, 14,  99, 478, 3.701874, 5.774016),
+    c(42, 42, 117, 247, 1.866096, 2.425441),
+    c(39, 39, 131, 175, 1.209456, 1.471831),
+    c( 5, 40,  30,  30, 0.054595, 0.261121),
+    c(20, 20,  30,  30, 0.838875, 1.128049),
+    c( 1,  1,   1,   1, 0.206549, 4.841459)
+  )
+  for (i in seq_len(nrow(ref))) {
+    a <- ref[i, ]
+    expect_no_warning(
+      ci <- binomRatioCI(a[1], a[2], a[3], a[4], method = "koopman")
+    )
+    expect_equal(unname(ci[c("lci", "uci")]), a[5:6], tolerance = 1e-4)
+  }
+})
